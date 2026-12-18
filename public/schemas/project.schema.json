@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://open-game-atlas.dev/schemas/project.schema.json",
+  "$id": "https://the-last-architects.github.io/open-game-atlas/schemas/project.schema.json",
   "title": "Open Game Atlas project",
   "type": "object",
   "required": [

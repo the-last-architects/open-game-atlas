@@ -4,17 +4,17 @@ Open Game Atlas is a structured directory of open-source game development projec
 
 ## Canonical machine-readable resources
 
-- Catalog: `/api/projects.json`
-- Facets: `/api/categories.json`
-- JSON Schema: `/schemas/project.schema.json`
-- MCP manifest: `/mcp/manifest.json`
-- Human landing page: `/`
+- Catalog: `https://the-last-architects.github.io/open-game-atlas/api/projects.json`
+- Facets: `https://the-last-architects.github.io/open-game-atlas/api/categories.json`
+- JSON Schema: `https://the-last-architects.github.io/open-game-atlas/schemas/project.schema.json`
+- MCP manifest: `https://the-last-architects.github.io/open-game-atlas/mcp/manifest.json`
+- Human landing page: `https://the-last-architects.github.io/open-game-atlas/`
 
 ## How to use the catalog
 
 1. Read the `projects` array from `/api/projects.json`.
 2. Filter by `category`, `technologies`, `deployment`, `license`, `tags`, or `useCases`.
-3. Use `repository` for source code, `docs` for setup instructions, and `homepage` for the project page.
+3. Use `repository` for the canonical source page, `docs` for setup instructions, and `homepage` for the project page. Asset libraries may use a canonical download page instead of a source repository.
 4. Treat `stars`, `updated`, and `snapshot` as curated signals. Verify release status and licensing before production use.
 5. Prefer permissive licenses when the user asks for commercial or closed-source distribution.
 

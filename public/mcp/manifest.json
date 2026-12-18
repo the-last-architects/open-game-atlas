@@ -4,7 +4,7 @@
   "displayName": "Open Game Atlas",
   "description": "Discover open-source game development projects through a structured catalog.",
   "transport": "stdio-or-streamable-http",
-  "catalog": "/api/projects.json",
+  "catalog": "https://the-last-architects.github.io/open-game-atlas/api/projects.json",
   "tools": [
     {
       "name": "atlas.list_projects",
