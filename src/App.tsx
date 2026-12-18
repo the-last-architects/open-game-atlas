@@ -17,6 +17,8 @@ import {
   Layers3,
   Menu,
   PackageCheck,
+  PanelLeftClose,
+  PanelLeftOpen,
   Rocket,
   Search,
   Server,
@@ -44,7 +46,7 @@ const atlasThemes: AtlasTheme[] = [
     vars: {
       '--bg': '#0e130f', '--bg-soft': '#111811', '--surface': '#151d16', '--surface-raised': '#1a241b', '--surface-warm': '#202b20',
       '--line': '#2a382b', '--line-strong': '#3a4b3b', '--text': '#eef4e9', '--muted': '#9aa79a', '--muted-deep': '#6f7d70',
-      '--lime': '#c9f768', '--lime-soft': '#e2ff9d', '--orange': '#ffb96e', '--theme-glow': 'rgba(119, 160, 76, .11)', '--theme-grid': 'rgba(201, 247, 104, .035)',
+      '--lime': '#c9f768', '--lime-soft': '#e2ff9d', '--orange': '#ffb96e', '--theme-grid': 'rgba(201, 247, 104, .035)',
       '--ai-bg': '#101810', '--terminal-bg': '#0b100c', '--terminal-line': '#334733', '--terminal-text': '#cfe5c6', '--terminal-muted': '#59715b',
       '--card-radius': '7px', '--control-radius': '10px', '--shadow': '0 24px 70px rgba(0, 0, 0, .28)',
     },
@@ -55,7 +57,7 @@ const atlasThemes: AtlasTheme[] = [
     vars: {
       '--bg': '#0d0f18', '--bg-soft': '#111421', '--surface': '#171b2a', '--surface-raised': '#1d2436', '--surface-warm': '#252e45',
       '--line': '#2a3550', '--line-strong': '#405277', '--text': '#eef3ff', '--muted': '#9ca9c5', '--muted-deep': '#6d7a98',
-      '--lime': '#8be9ff', '--lime-soft': '#c7f5ff', '--orange': '#ff8edb', '--theme-glow': 'rgba(70, 120, 255, .16)', '--theme-grid': 'rgba(139, 233, 255, .045)',
+      '--lime': '#8be9ff', '--lime-soft': '#c7f5ff', '--orange': '#ff8edb', '--theme-grid': 'rgba(139, 233, 255, .045)',
       '--ai-bg': '#101421', '--terminal-bg': '#0a0d16', '--terminal-line': '#2f4265', '--terminal-text': '#c9e6ff', '--terminal-muted': '#53698d',
       '--card-radius': '4px', '--control-radius': '7px', '--shadow': '0 24px 70px rgba(49, 102, 255, .18)',
     },
@@ -66,7 +68,7 @@ const atlasThemes: AtlasTheme[] = [
     vars: {
       '--bg': '#17110e', '--bg-soft': '#1d1511', '--surface': '#251b16', '--surface-raised': '#30221a', '--surface-warm': '#3b2a20',
       '--line': '#493329', '--line-strong': '#64473a', '--text': '#fff2e6', '--muted': '#c4a99a', '--muted-deep': '#8f7264',
-      '--lime': '#ffc96a', '--lime-soft': '#ffe5ae', '--orange': '#ff8c70', '--theme-glow': 'rgba(255, 131, 77, .14)', '--theme-grid': 'rgba(255, 201, 106, .04)',
+      '--lime': '#ffc96a', '--lime-soft': '#ffe5ae', '--orange': '#ff8c70', '--theme-grid': 'rgba(255, 201, 106, .04)',
       '--ai-bg': '#1b130f', '--terminal-bg': '#100b08', '--terminal-line': '#5b3b2a', '--terminal-text': '#ffe1c1', '--terminal-muted': '#8e6049',
       '--card-radius': '12px', '--control-radius': '9px', '--shadow': '0 24px 70px rgba(255, 131, 77, .16)',
     },
@@ -77,7 +79,7 @@ const atlasThemes: AtlasTheme[] = [
     vars: {
       '--bg': '#120e1c', '--bg-soft': '#171225', '--surface': '#211932', '--surface-raised': '#2a2040', '--surface-warm': '#352951',
       '--line': '#3f315b', '--line-strong': '#594579', '--text': '#f7f0ff', '--muted': '#b3a5c4', '--muted-deep': '#827493',
-      '--lime': '#d7a6ff', '--lime-soft': '#f0d7ff', '--orange': '#ff9fc6', '--theme-glow': 'rgba(163, 106, 255, .15)', '--theme-grid': 'rgba(215, 166, 255, .04)',
+      '--lime': '#d7a6ff', '--lime-soft': '#f0d7ff', '--orange': '#ff9fc6', '--theme-grid': 'rgba(215, 166, 255, .04)',
       '--ai-bg': '#160f23', '--terminal-bg': '#0d0915', '--terminal-line': '#503a70', '--terminal-text': '#e4d4ff', '--terminal-muted': '#72578e',
       '--card-radius': '14px', '--control-radius': '11px', '--shadow': '0 24px 70px rgba(163, 106, 255, .2)',
     },
@@ -88,7 +90,7 @@ const atlasThemes: AtlasTheme[] = [
     vars: {
       '--bg': '#0a1518', '--bg-soft': '#0d1b20', '--surface': '#12242a', '--surface-raised': '#183039', '--surface-warm': '#203d48',
       '--line': '#24454e', '--line-strong': '#35616b', '--text': '#e9fcfa', '--muted': '#9ab9bb', '--muted-deep': '#66898e',
-      '--lime': '#8ef1db', '--lime-soft': '#c8fff3', '--orange': '#ffba8d', '--theme-glow': 'rgba(59, 187, 186, .16)', '--theme-grid': 'rgba(142, 241, 219, .04)',
+      '--lime': '#8ef1db', '--lime-soft': '#c8fff3', '--orange': '#ffba8d', '--theme-grid': 'rgba(142, 241, 219, .04)',
       '--ai-bg': '#0d1c21', '--terminal-bg': '#081114', '--terminal-line': '#2c5960', '--terminal-text': '#c8f4ef', '--terminal-muted': '#4c7f83',
       '--card-radius': '9px', '--control-radius': '8px', '--shadow': '0 24px 70px rgba(59, 187, 186, .18)',
     },
@@ -143,6 +145,7 @@ function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [copied, setCopied] = useState(false)
   const searchRef = useRef<HTMLInputElement>(null)
 
@@ -189,6 +192,8 @@ function App() {
     })
   }, [activeCategory, deployment, query, sort, technology])
 
+  const featuredProjects = useMemo(() => projects.filter((project) => project.featured), [])
+
   const activeFilterCount = Number(Boolean(technology)) + Number(Boolean(deployment))
 
   const clearFilters = () => {
@@ -212,12 +217,15 @@ function App() {
 
   return (
     <div className="app-shell" data-theme={theme.id} style={theme.vars as CSSProperties}>
-      <aside className={`sidebar ${mobileNavOpen ? 'sidebar--open' : ''}`}>
+      <aside className={`sidebar ${mobileNavOpen ? 'sidebar--open' : ''} ${sidebarCollapsed ? 'sidebar--collapsed' : ''}`}>
         <div className="sidebar-top">
           <a className="brand" href="#top" aria-label="Open Game Atlas 首页">
             <span className="brand-mark">OG</span>
             <span className="brand-name">Open Game <em>Atlas</em></span>
           </a>
+          <button className="icon-button sidebar-collapse" onClick={() => setSidebarCollapsed(!sidebarCollapsed)} aria-label={sidebarCollapsed ? '展开侧栏' : '收起侧栏'} aria-expanded={!sidebarCollapsed}>
+            {sidebarCollapsed ? <PanelLeftOpen size={17} /> : <PanelLeftClose size={17} />}
+          </button>
           <button className="icon-button sidebar-close" onClick={() => setMobileNavOpen(false)} aria-label="关闭导航">
             <X size={18} />
           </button>
@@ -241,6 +249,7 @@ function App() {
                 style={{ '--category-accent': category.accent } as CSSProperties}
                 onClick={() => selectCategory(category.id)}
                 aria-current={isActive ? 'page' : undefined}
+                title={sidebarCollapsed ? category.label : undefined}
               >
                 <span className="category-link__left"><Icon size={16} strokeWidth={isActive ? 2.2 : 1.8} /><span>{category.label}</span></span>
                 <span className="category-count">{count.toString().padStart(2, '0')}</span>
@@ -248,6 +257,16 @@ function App() {
             )
           })}
         </nav>
+
+        <FilterPanel
+          sidebar
+          open
+          technology={technology}
+          deployment={deployment}
+          setTechnology={setTechnology}
+          setDeployment={setDeployment}
+          clearFilters={clearFilters}
+        />
 
         <div className="sidebar-spacer" />
         <div className="sidebar-bottom">
@@ -272,7 +291,6 @@ function App() {
           <section className="hero section-pad" aria-labelledby="hero-title">
             <div className="hero-grid">
               <div className="hero-copy">
-                <div className="eyebrow"><span className="eyebrow-line" /> OPEN GAME ATLAS</div>
                 <h1 id="hero-title">好项目，<span>组成好游戏。</span></h1>
                 <p className="hero-description">找到你的游戏栈。</p>
                 <div className="hero-actions">
@@ -288,8 +306,8 @@ function App() {
               <span className="search-hint"><Command size={12} /> K</span>
             </div>
             <div className="quick-filters" aria-label="快速筛选">
-              <span className="quick-label">TRY A LENS</span>
-              {['3D', 'WebGPU', '程序化', '多人', 'CC0'].map((tag) => (
+              <span className="quick-label">快速筛选</span>
+              {['3D', 'WebGPU', 'CC0'].map((tag) => (
                 <button key={tag} className={`quick-chip ${technology === tag ? 'quick-chip--active' : ''}`} onClick={() => setTechnology(technology === tag ? null : tag)}>{tag}</button>
               ))}
             </div>
@@ -298,8 +316,21 @@ function App() {
           <section className="stats-row section-pad" aria-label="目录统计">
             <div className="stat"><span className="stat-label">INDEXED PROJECTS</span><strong>{projects.length.toString().padStart(2, '0')}</strong><span className="stat-note">active</span></div>
             <div className="stat"><span className="stat-label">OPEN LICENSES</span><strong>09</strong><span className="stat-note">MIT · Apache · CC0</span></div>
-            <div className="stat"><span className="stat-label">AI READY</span><strong>100<span className="stat-unit">%</span></strong><span className="stat-note">JSON · MCP</span></div>
+            <div className="stat"><span className="stat-label">DATA ACCESS</span><strong>100<span className="stat-unit">%</span></strong><span className="stat-note">JSON · MCP</span></div>
             <div className="stat stat--accent"><span className="stat-label">LAST CURATED</span><strong>DEC 18</strong><span className="stat-note"><span className="status-light" /> v0.2</span></div>
+          </section>
+
+          <section className="featured-section section-pad" aria-labelledby="featured-title">
+            <div className="featured-heading">
+              <div>
+                <div className="eyebrow"><span className="eyebrow-line" /> RECOMMENDED</div>
+                <h2 id="featured-title">先看这些</h2>
+              </div>
+              <span className="featured-hint">横向滚动</span>
+            </div>
+            <div className="featured-rail">
+              {featuredProjects.map((project) => <FeaturedCard key={project.id} project={project} onOpen={() => setSelectedProject(project)} />)}
+            </div>
           </section>
 
           <section className="explorer section-pad" id="explore" aria-labelledby="explorer-title">
@@ -344,9 +375,9 @@ function App() {
           <section className="ai-access section-pad" id="ai-access" aria-labelledby="ai-title">
             <div className="ai-access__glow" />
             <div className="ai-access__copy">
-              <div className="eyebrow eyebrow--lime"><span className="eyebrow-line" /> BUILT FOR HUMANS + AGENTS</div>
-              <h2 id="ai-title">AI 的<br /><span>入口。</span></h2>
-              <p>结构化目录，方便 agent 查询、筛选、部署。</p>
+              <div className="eyebrow eyebrow--lime"><span className="eyebrow-line" /> OPEN DATA</div>
+              <h2 id="ai-title">给人看，<br /><span>给工具用。</span></h2>
+              <p>同一份目录，供人浏览，也供 agent 查询。</p>
               <div className="ai-links"><a href={publicPath('llms.txt')} target="_blank" rel="noreferrer"><FileJson size={15} /> llms.txt <ArrowUpRight size={13} /></a><a href={publicPath('api/projects.json')} target="_blank" rel="noreferrer"><Code2 size={15} /> JSON <ArrowUpRight size={13} /></a><a href="#protocol"><Zap size={15} /> MCP <ArrowUpRight size={13} /></a></div>
             </div>
             <div className="terminal-card" id="protocol">
@@ -370,6 +401,7 @@ function App() {
 }
 
 function FilterPanel({
+  sidebar = false,
   open,
   technology,
   deployment,
@@ -377,6 +409,7 @@ function FilterPanel({
   setDeployment,
   clearFilters,
 }: {
+  sidebar?: boolean
   open: boolean
   technology: string | null
   deployment: string | null
@@ -385,11 +418,11 @@ function FilterPanel({
   clearFilters: () => void
 }) {
   return (
-    <aside className={`filter-panel ${open ? 'filter-panel--open' : ''}`} aria-label="项目筛选">
+    <div className={`filter-panel ${sidebar ? 'filter-panel--sidebar' : ''} ${open ? 'filter-panel--open' : ''}`} aria-label="项目筛选">
       <div className="filter-panel__heading"><span>筛选</span><button onClick={clearFilters}>重置</button></div>
       <div className="filter-group"><span className="filter-label">TECHNOLOGY</span><div className="filter-options">{technologyOptions.map((option) => <button key={option} className={`filter-option ${technology === option ? 'filter-option--active' : ''}`} onClick={() => setTechnology(technology === option ? null : option)}><span className="filter-check">{technology === option && <Check size={11} />}</span>{option}</button>)}</div></div>
       <div className="filter-group"><span className="filter-label">CAN RUN ON</span><div className="filter-options">{deploymentOptions.map((option) => <button key={option.id} className={`filter-option ${deployment === option.id ? 'filter-option--active' : ''}`} onClick={() => setDeployment(deployment === option.id ? null : option.id)}><span className="filter-check">{deployment === option.id && <Check size={11} />}</span>{option.label}</button>)}</div></div>
-    </aside>
+    </div>
   )
 }
 
@@ -402,9 +435,22 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
         <div className="matrix-tile__image" style={{ backgroundImage: `url("${coverPath(project)}")` }}>
           <div className="matrix-tile__wash" />
           <div className="matrix-tile__top"><span className="matrix-tile__category">{project.categoryLabel}</span><span className="matrix-tile__mark">{project.mark}</span></div>
-          <div className="matrix-tile__hover"><span className="matrix-tile__eyebrow">{project.license}</span><h3>{project.name}</h3><p>{project.tagline}</p><span className="matrix-tile__open">查看项目 <ArrowUpRight size={14} /></span></div>
+          <div className="matrix-tile__hover"><span className="matrix-tile__eyebrow">{project.license}</span><h3>{project.name}</h3><p>{project.tagline}</p></div>
           <div className="matrix-tile__mobile-label"><strong>{project.name}</strong><span>{project.categoryLabel}</span></div>
         </div>
+      </button>
+    </article>
+  )
+}
+
+function FeaturedCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
+  return (
+    <article className="featured-card" style={{ '--card-accent': project.accent } as CSSProperties}>
+      <button className="featured-card__button" onClick={onOpen} aria-label={`查看 ${project.name} 详情`}>
+        <div className="featured-card__image" style={{ backgroundImage: `url("${coverPath(project)}")` }} />
+        <div className="featured-card__veil" />
+        <div className="featured-card__meta"><span>{project.categoryLabel}</span><span>{project.license}</span></div>
+        <div className="featured-card__copy"><h3>{project.name}</h3><p>{project.tagline}</p></div>
       </button>
     </article>
   )
