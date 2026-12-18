@@ -1,10 +1,18 @@
 {
-  "schemaVersion": "0.1.0",
+  "schemaVersion": "0.2.0",
   "name": "open-game-atlas",
   "displayName": "Open Game Atlas",
   "description": "Discover open-source game development projects through a structured catalog.",
   "transport": "stdio-or-streamable-http",
   "catalog": "https://the-last-architects.github.io/open-game-atlas/api/projects.json",
+  "local": {
+    "command": "pnpm",
+    "args": ["mcp:stdio"]
+  },
+  "remote": {
+    "path": "/mcp",
+    "transport": "streamable-http"
+  },
   "tools": [
     {
       "name": "atlas.list_projects",

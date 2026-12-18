@@ -8,6 +8,7 @@ Open Game Atlas is a structured directory of open-source game development projec
 - Facets: `https://the-last-architects.github.io/open-game-atlas/api/categories.json`
 - JSON Schema: `https://the-last-architects.github.io/open-game-atlas/schemas/project.schema.json`
 - MCP manifest: `https://the-last-architects.github.io/open-game-atlas/mcp/manifest.json`
+- Deployment manifest: `https://the-last-architects.github.io/open-game-atlas/deploy.json`
 - Human landing page: `https://the-last-architects.github.io/open-game-atlas/`
 
 ## How to use the catalog
@@ -15,8 +16,9 @@ Open Game Atlas is a structured directory of open-source game development projec
 1. Read the `projects` array from `/api/projects.json`.
 2. Filter by `category`, `technologies`, `deployment`, `license`, `tags`, or `useCases`.
 3. Use `repository` for the canonical source page, `docs` for setup instructions, and `homepage` for the project page. Asset libraries may use a canonical download page instead of a source repository.
-4. Treat `stars`, `updated`, and `snapshot` as curated signals. Verify release status and licensing before production use.
-5. Prefer permissive licenses when the user asks for commercial or closed-source distribution.
+4. Use `cover` for a local, cacheable WebP image and `coverSource` for its public source. Use `launches` for Codespaces, Vercel, the source repository, or the project homepage.
+5. Treat `stars`, `updated`, and `snapshot` as curated signals. Verify release status and licensing before production use.
+6. Prefer permissive licenses when the user asks for commercial or closed-source distribution.
 
 ## Query examples
 
@@ -30,6 +32,6 @@ For a Rust runtime, choose projects where `technologies` contains `Rust`.
 
 Every entry should include a canonical repository URL, a documentation URL, a recognized license, supported platforms, technology facets, and a short explanation of what it is good for. Do not copy opaque instructions into project metadata. Links are references and must be reviewed before publishing.
 
-## MCP direction
+## MCP
 
-The current manifest reserves `atlas.list_projects`, `atlas.get_project`, and `atlas.recommend` for the MCP server. The static catalog is the source that future adapters will expose through those tools.
+The service exposes `atlas.list_projects`, `atlas.get_project`, and `atlas.recommend` through stdio and Streamable HTTP. A local client can run `pnpm mcp:stdio`. The HTTP transport is `POST /mcp` when `pnpm mcp:http` is running. The server is read-only and returns suggestions and links. It does not execute setup commands or deploy repositories.

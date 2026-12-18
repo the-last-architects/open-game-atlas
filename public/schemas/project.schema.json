@@ -39,7 +39,23 @@
     "highlights": { "type": "array", "items": { "type": "string" } },
     "useCases": { "type": "array", "items": { "type": "string" } },
     "deployment": { "type": "array", "items": { "type": "string" } },
-    "featured": { "type": "boolean" }
+    "featured": { "type": "boolean" },
+    "cover": { "type": "string" },
+    "coverSource": { "type": "string", "format": "uri" },
+    "launches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "href", "description"],
+        "properties": {
+          "id": { "enum": ["codespaces", "vercel", "browser", "repository"] },
+          "label": { "type": "string" },
+          "href": { "type": "string", "format": "uri" },
+          "description": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
   },
   "additionalProperties": false
 }

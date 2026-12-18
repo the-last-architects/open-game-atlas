@@ -17,7 +17,7 @@ public/api/projects.json  --->  browser filters
 public/api/categories.json
         |
         +--> llms.txt guidance
-        +--> future REST / MCP adapters
+        +--> MCP stdio / Streamable HTTP
 ```
 
 `src/types.ts` is the TypeScript contract used by the UI. `public/schemas/project.schema.json` is the public contract used by external tooling. Changes to the entity should update both together.
@@ -32,11 +32,11 @@ public/api/categories.json
 
 ## Future adapters
 
-The repository is ready for three adapters.
+The repository is ready for three next adapters.
 
 1. A metadata refresher can update community signals and release timestamps.
 2. A compatibility service can calculate edges between engines, tools, assets and infrastructure.
-3. An MCP server can expose `atlas.list_projects`, `atlas.get_project`, and `atlas.recommend` while keeping the static catalog as a cacheable fallback.
+3. A compatibility-aware MCP extension can add richer graph queries while keeping the current `atlas.list_projects`, `atlas.get_project`, and `atlas.recommend` tools stable.
 
 The adapters should remain outside the presentation layer. The site should continue to work if the live services are unavailable.
 

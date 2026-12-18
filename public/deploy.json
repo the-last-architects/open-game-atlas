@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "0.2.0",
+  "name": "open-game-atlas",
+  "repository": "https://github.com/the-last-architects/open-game-atlas",
+  "launchers": [
+    {
+      "id": "vercel",
+      "label": "Deploy to Vercel",
+      "url": "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fthe-last-architects%2Fopen-game-atlas",
+      "description": "Clone and deploy the static atlas with one click."
+    },
+    {
+      "id": "github-pages",
+      "label": "GitHub Pages",
+      "url": "https://github.com/the-last-architects/open-game-atlas/actions/workflows/deploy.yml",
+      "description": "Push to main and publish through the included workflow."
+    },
+    {
+      "id": "codespaces",
+      "label": "GitHub Codespaces",
+      "url": "https://codespaces.new/the-last-architects/open-game-atlas?quickstart=1",
+      "description": "Open a browser-based development workspace."
+    }
+  ],
+  "mcp": {
+    "stdio": "pnpm mcp:stdio",
+    "http": "pnpm mcp:http",
+    "endpoint": "/mcp"
+  }
+}

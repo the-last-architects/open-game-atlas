@@ -3,7 +3,6 @@ import type { CSSProperties } from 'react'
 import {
   ArrowUpRight,
   Bot,
-  Braces,
   Check,
   ChevronDown,
   CircleDot,
@@ -18,23 +17,105 @@ import {
   Layers3,
   Menu,
   PackageCheck,
-  Plus,
   Rocket,
   Search,
   Server,
   SlidersHorizontal,
-  Sparkles,
-  Star,
   Terminal,
   X,
   Zap,
 } from 'lucide-react'
 import { categories, deploymentOptions, projects, technologyOptions } from './data/projects'
+import { getAtlasDeployUrl, getLaunchOptions } from './lib/project-actions'
 import type { CategoryId, Project } from './types'
 
 type SortOption = 'relevance' | 'stars' | 'name'
 
+type AtlasTheme = {
+  id: 'meadow' | 'neon' | 'ember' | 'violet' | 'tide'
+  label: string
+  vars: Record<string, string>
+}
+
+const atlasThemes: AtlasTheme[] = [
+  {
+    id: 'meadow',
+    label: 'MEADOW',
+    vars: {
+      '--bg': '#0e130f', '--bg-soft': '#111811', '--surface': '#151d16', '--surface-raised': '#1a241b', '--surface-warm': '#202b20',
+      '--line': '#2a382b', '--line-strong': '#3a4b3b', '--text': '#eef4e9', '--muted': '#9aa79a', '--muted-deep': '#6f7d70',
+      '--lime': '#c9f768', '--lime-soft': '#e2ff9d', '--orange': '#ffb96e', '--theme-glow': 'rgba(119, 160, 76, .11)', '--theme-grid': 'rgba(201, 247, 104, .035)',
+      '--ai-bg': '#101810', '--terminal-bg': '#0b100c', '--terminal-line': '#334733', '--terminal-text': '#cfe5c6', '--terminal-muted': '#59715b',
+      '--card-radius': '7px', '--control-radius': '10px', '--shadow': '0 24px 70px rgba(0, 0, 0, .28)',
+    },
+  },
+  {
+    id: 'neon',
+    label: 'NEON',
+    vars: {
+      '--bg': '#0d0f18', '--bg-soft': '#111421', '--surface': '#171b2a', '--surface-raised': '#1d2436', '--surface-warm': '#252e45',
+      '--line': '#2a3550', '--line-strong': '#405277', '--text': '#eef3ff', '--muted': '#9ca9c5', '--muted-deep': '#6d7a98',
+      '--lime': '#8be9ff', '--lime-soft': '#c7f5ff', '--orange': '#ff8edb', '--theme-glow': 'rgba(70, 120, 255, .16)', '--theme-grid': 'rgba(139, 233, 255, .045)',
+      '--ai-bg': '#101421', '--terminal-bg': '#0a0d16', '--terminal-line': '#2f4265', '--terminal-text': '#c9e6ff', '--terminal-muted': '#53698d',
+      '--card-radius': '4px', '--control-radius': '7px', '--shadow': '0 24px 70px rgba(49, 102, 255, .18)',
+    },
+  },
+  {
+    id: 'ember',
+    label: 'EMBER',
+    vars: {
+      '--bg': '#17110e', '--bg-soft': '#1d1511', '--surface': '#251b16', '--surface-raised': '#30221a', '--surface-warm': '#3b2a20',
+      '--line': '#493329', '--line-strong': '#64473a', '--text': '#fff2e6', '--muted': '#c4a99a', '--muted-deep': '#8f7264',
+      '--lime': '#ffc96a', '--lime-soft': '#ffe5ae', '--orange': '#ff8c70', '--theme-glow': 'rgba(255, 131, 77, .14)', '--theme-grid': 'rgba(255, 201, 106, .04)',
+      '--ai-bg': '#1b130f', '--terminal-bg': '#100b08', '--terminal-line': '#5b3b2a', '--terminal-text': '#ffe1c1', '--terminal-muted': '#8e6049',
+      '--card-radius': '12px', '--control-radius': '9px', '--shadow': '0 24px 70px rgba(255, 131, 77, .16)',
+    },
+  },
+  {
+    id: 'violet',
+    label: 'VIOLET',
+    vars: {
+      '--bg': '#120e1c', '--bg-soft': '#171225', '--surface': '#211932', '--surface-raised': '#2a2040', '--surface-warm': '#352951',
+      '--line': '#3f315b', '--line-strong': '#594579', '--text': '#f7f0ff', '--muted': '#b3a5c4', '--muted-deep': '#827493',
+      '--lime': '#d7a6ff', '--lime-soft': '#f0d7ff', '--orange': '#ff9fc6', '--theme-glow': 'rgba(163, 106, 255, .15)', '--theme-grid': 'rgba(215, 166, 255, .04)',
+      '--ai-bg': '#160f23', '--terminal-bg': '#0d0915', '--terminal-line': '#503a70', '--terminal-text': '#e4d4ff', '--terminal-muted': '#72578e',
+      '--card-radius': '14px', '--control-radius': '11px', '--shadow': '0 24px 70px rgba(163, 106, 255, .2)',
+    },
+  },
+  {
+    id: 'tide',
+    label: 'TIDE',
+    vars: {
+      '--bg': '#0a1518', '--bg-soft': '#0d1b20', '--surface': '#12242a', '--surface-raised': '#183039', '--surface-warm': '#203d48',
+      '--line': '#24454e', '--line-strong': '#35616b', '--text': '#e9fcfa', '--muted': '#9ab9bb', '--muted-deep': '#66898e',
+      '--lime': '#8ef1db', '--lime-soft': '#c8fff3', '--orange': '#ffba8d', '--theme-glow': 'rgba(59, 187, 186, .16)', '--theme-grid': 'rgba(142, 241, 219, .04)',
+      '--ai-bg': '#0d1c21', '--terminal-bg': '#081114', '--terminal-line': '#2c5960', '--terminal-text': '#c8f4ef', '--terminal-muted': '#4c7f83',
+      '--card-radius': '9px', '--control-radius': '8px', '--shadow': '0 24px 70px rgba(59, 187, 186, .18)',
+    },
+  },
+]
+
+const pickAtlasTheme = () => {
+  let previous = -1
+  try {
+    previous = Number(window.sessionStorage.getItem('open-game-atlas-theme'))
+  } catch {
+    // Private browsing can disable session storage. A random theme still works.
+  }
+
+  let index = Math.floor(Math.random() * atlasThemes.length)
+  if (atlasThemes.length > 1 && index === previous) index = (index + 1) % atlasThemes.length
+
+  try {
+    window.sessionStorage.setItem('open-game-atlas-theme', String(index))
+  } catch {
+    // The theme is visual state only, so storage failure is safe to ignore.
+  }
+  return atlasThemes[index]
+}
+
 const publicPath = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
+const coverPath = (project: Project) => publicPath(project.cover ?? `covers/${project.id}.webp`)
 
 const categoryIcon: Record<string, typeof Layers3> = {
   all: Layers3,
@@ -47,6 +128,7 @@ const categoryIcon: Record<string, typeof Layers3> = {
 }
 
 function App() {
+  const [theme] = useState<AtlasTheme>(pickAtlasTheme)
   const [query, setQuery] = useState('')
   const [activeCategory, setActiveCategory] = useState<'all' | CategoryId>('all')
   const [technology, setTechnology] = useState<string | null>(null)
@@ -59,6 +141,7 @@ function App() {
   const searchRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme.vars['--bg'])
     const handleKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
@@ -71,7 +154,7 @@ function App() {
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [])
+  }, [theme])
 
   const filteredProjects = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase()
@@ -122,7 +205,7 @@ function App() {
   }
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-theme={theme.id} style={theme.vars as CSSProperties}>
       <aside className={`sidebar ${mobileNavOpen ? 'sidebar--open' : ''}`}>
         <div className="sidebar-top">
           <a className="brand" href="#top" aria-label="Open Game Atlas 首页">
@@ -135,12 +218,12 @@ function App() {
         </div>
 
         <div className="sidebar-intro">
-          <span className="eyebrow eyebrow--muted"><span className="pulse-dot" /> OPEN DIRECTORY / 01</span>
-          <p>给人和 AI 都好用的<br /><strong>开源游戏开发地图</strong></p>
+          <span className="eyebrow eyebrow--muted"><span className="pulse-dot" /> OPEN DIRECTORY</span>
+          <p>一张地图，找到你的游戏栈。</p>
         </div>
 
         <nav className="category-nav" aria-label="项目分类">
-          <div className="nav-label">Explore the stack</div>
+          <div className="nav-label">Explore</div>
           {categories.map((category) => {
             const Icon = categoryIcon[category.id]
             const count = category.id === 'all' ? projects.length : projects.filter((project) => project.category === category.id).length
@@ -149,6 +232,7 @@ function App() {
               <button
                 key={category.id}
                 className={`category-link ${isActive ? 'category-link--active' : ''}`}
+                style={{ '--category-accent': category.accent } as CSSProperties}
                 onClick={() => selectCategory(category.id)}
                 aria-current={isActive ? 'page' : undefined}
               >
@@ -161,15 +245,7 @@ function App() {
 
         <div className="sidebar-spacer" />
         <div className="sidebar-bottom">
-          <div className="signal-card">
-            <span className="signal-card__icon"><Sparkles size={16} /></span>
-            <div>
-              <strong>缺一个项目？</strong>
-              <span>提交到 Atlas</span>
-            </div>
-            <ArrowUpRight size={14} />
-          </div>
-          <div className="sidebar-meta"><span>v0.1 / FOUNDATION</span><span className="status-light" /> <span>LIVE DATA SOON</span></div>
+          <div className="sidebar-meta"><span>27 PROJECTS</span><span className="status-light" /> <span>CURATED</span></div>
         </div>
       </aside>
 
@@ -181,8 +257,8 @@ function App() {
           <div className="breadcrumbs"><span>Atlas</span><span className="breadcrumb-slash">/</span><span className="breadcrumbs-current">Directory</span></div>
           <div className="topbar-actions">
             <a className="topbar-link" href="https://github.com/the-last-architects" target="_blank" rel="noreferrer"><GitBranch size={15} /> <span>GitHub</span></a>
-            <a className="topbar-link topbar-link--quiet" href="#ai-access"><Braces size={15} /> <span>For AI</span></a>
-            <a className="button button--small button--lime" href="https://github.com/the-last-architects/open-game-atlas" target="_blank" rel="noreferrer"><Plus size={15} /> Add project</a>
+            <span className="theme-label"><span className="status-light" /> {theme.label}</span>
+            <a className="button button--small button--lime" href={getAtlasDeployUrl()} target="_blank" rel="noreferrer"><Rocket size={14} /> Deploy Atlas</a>
           </div>
         </header>
 
@@ -190,21 +266,14 @@ function App() {
           <section className="hero section-pad" aria-labelledby="hero-title">
             <div className="hero-grid">
               <div className="hero-copy">
-                <div className="eyebrow"><span className="eyebrow-line" /> THE OPEN GAME STACK</div>
-                <h1 id="hero-title">从想法到可玩的游戏，<span>找到下一块基石。</span></h1>
-                <p className="hero-description">Open Game Atlas 收集、整理并连接开源的引擎、工具、资产与基础设施，让每一个游戏想法都能从正确的起点开始。</p>
+                <div className="eyebrow"><span className="eyebrow-line" /> OPEN GAME ATLAS</div>
+                <h1 id="hero-title">好项目，<span>组成好游戏。</span></h1>
+                <p className="hero-description">找到你的游戏栈。</p>
                 <div className="hero-actions">
-                  <button className="button button--lime" onClick={() => document.getElementById('explore')?.scrollIntoView({ behavior: 'smooth' })}><Rocket size={16} /> 开始探索 <ArrowUpRight size={14} /></button>
-                  <a className="text-link" href="#ai-access"><Bot size={16} /> 给 AI 的入口 <ArrowUpRight size={13} /></a>
+                  <button className="button button--lime" onClick={() => document.getElementById('explore')?.scrollIntoView({ behavior: 'smooth' })}>探索 <ArrowUpRight size={14} /></button>
                 </div>
               </div>
-              <div className="hero-signal" aria-label="目录状态">
-                <div className="orbital orbital--one" />
-                <div className="orbital orbital--two" />
-                <div className="hero-signal__core"><span>OGA</span><small>OPEN<br />STACK</small></div>
-                <span className="signal-node signal-node--a" /><span className="signal-node signal-node--b" /><span className="signal-node signal-node--c" />
-                <div className="hero-signal__caption"><span className="status-light" /> <strong>INDEXING THE OPEN WEB</strong><span> / </span><span>14 PROJECTS READY</span></div>
-              </div>
+              <div className="hero-mosaic" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /><span /><span /></div>
             </div>
 
             <div className="search-command" role="search">
@@ -221,22 +290,22 @@ function App() {
           </section>
 
           <section className="stats-row section-pad" aria-label="目录统计">
-            <div className="stat"><span className="stat-label">INDEXED PROJECTS</span><strong>{projects.length.toString().padStart(2, '0')}</strong><span className="stat-note">and growing</span></div>
+            <div className="stat"><span className="stat-label">INDEXED PROJECTS</span><strong>{projects.length.toString().padStart(2, '0')}</strong><span className="stat-note">active</span></div>
             <div className="stat"><span className="stat-label">OPEN LICENSES</span><strong>09</strong><span className="stat-note">MIT · Apache · CC0</span></div>
-            <div className="stat"><span className="stat-label">AI READY</span><strong>100<span className="stat-unit">%</span></strong><span className="stat-note">JSON · llms.txt · MCP</span></div>
-            <div className="stat stat--accent"><span className="stat-label">LAST CURATED</span><strong>DEC 18</strong><span className="stat-note"><span className="status-light" /> v0.1 foundation</span></div>
+            <div className="stat"><span className="stat-label">AI READY</span><strong>100<span className="stat-unit">%</span></strong><span className="stat-note">JSON · MCP</span></div>
+            <div className="stat stat--accent"><span className="stat-label">LAST CURATED</span><strong>DEC 18</strong><span className="stat-note"><span className="status-light" /> v0.2</span></div>
           </section>
 
           <section className="explorer section-pad" id="explore" aria-labelledby="explorer-title">
             <div className="section-heading">
               <div>
                 <div className="eyebrow"><span className="eyebrow-line" /> DIRECTORY</div>
-                <h2 id="explorer-title">找到适合你的栈</h2>
+                <h2 id="explorer-title">选择你的栈</h2>
               </div>
-              <div className="heading-meta"><span className="live-dot" /> {filteredProjects.length} 个结果 · 手工策展</div>
+              <div className="heading-meta"><span className="live-dot" /> {filteredProjects.length} 项目</div>
             </div>
             <div className="explorer-toolbar">
-              <button className={`filter-toggle ${filtersOpen ? 'filter-toggle--active' : ''}`} onClick={() => setFiltersOpen(!filtersOpen)}><Filter size={15} /> 筛选器 {activeFilterCount > 0 && <span>{activeFilterCount}</span>}</button>
+              <button className={`filter-toggle ${filtersOpen ? 'filter-toggle--active' : ''}`} onClick={() => setFiltersOpen(!filtersOpen)}><Filter size={15} /> 筛选 {activeFilterCount > 0 && <span>{activeFilterCount}</span>}</button>
               <div className="active-pills">
                 {technology && <button className="active-pill" onClick={() => setTechnology(null)}>{technology} <X size={12} /></button>}
                 {deployment && <button className="active-pill" onClick={() => setDeployment(null)}>{deploymentOptions.find((option) => option.id === deployment)?.label} <X size={12} /></button>}
@@ -256,11 +325,11 @@ function App() {
               />
               <div className="projects-pane">
                 {filteredProjects.length > 0 ? (
-                  <div className="project-grid">
+                  <div className="project-grid project-grid--matrix">
                     {filteredProjects.map((project) => <ProjectCard key={project.id} project={project} onOpen={() => setSelectedProject(project)} />)}
                   </div>
                 ) : (
-                  <div className="empty-state"><span className="empty-icon"><Search size={20} /></span><h3>没有匹配的项目</h3><p>换一个关键词或清除筛选器，继续在开放栈里寻找。</p><button className="button button--outline" onClick={clearFilters}>清除筛选</button></div>
+                  <div className="empty-state"><span className="empty-icon"><Search size={20} /></span><h3>没有匹配项目</h3><p>换个关键词，继续探索。</p><button className="button button--outline" onClick={clearFilters}>清除</button></div>
                 )}
               </div>
             </div>
@@ -270,9 +339,9 @@ function App() {
             <div className="ai-access__glow" />
             <div className="ai-access__copy">
               <div className="eyebrow eyebrow--lime"><span className="eyebrow-line" /> BUILT FOR HUMANS + AGENTS</div>
-              <h2 id="ai-title">让 AI 也能<br /><span>读懂这张地图。</span></h2>
-              <p>目录数据保持结构化、可引用、可复现。让你的 agent 先理解项目，再决定下载、组合或部署什么。</p>
-              <div className="ai-links"><a href={publicPath('llms.txt')} target="_blank" rel="noreferrer"><FileJson size={15} /> llms.txt <ArrowUpRight size={13} /></a><a href={publicPath('api/projects.json')} target="_blank" rel="noreferrer"><Code2 size={15} /> JSON API <ArrowUpRight size={13} /></a><a href="#protocol"><Zap size={15} /> MCP protocol <ArrowUpRight size={13} /></a></div>
+              <h2 id="ai-title">AI 的<br /><span>入口。</span></h2>
+              <p>结构化目录，方便 agent 查询、筛选、部署。</p>
+              <div className="ai-links"><a href={publicPath('llms.txt')} target="_blank" rel="noreferrer"><FileJson size={15} /> llms.txt <ArrowUpRight size={13} /></a><a href={publicPath('api/projects.json')} target="_blank" rel="noreferrer"><Code2 size={15} /> JSON <ArrowUpRight size={13} /></a><a href="#protocol"><Zap size={15} /> MCP <ArrowUpRight size={13} /></a></div>
             </div>
             <div className="terminal-card" id="protocol">
               <div className="terminal-top"><div className="terminal-dots"><i /><i /><i /></div><span>atlas.query</span><span className="terminal-live">● live</span></div>
@@ -311,37 +380,40 @@ function FilterPanel({
 }) {
   return (
     <aside className={`filter-panel ${open ? 'filter-panel--open' : ''}`} aria-label="项目筛选">
-      <div className="filter-panel__heading"><span>Refine your search</span><button onClick={clearFilters}>重置</button></div>
+      <div className="filter-panel__heading"><span>筛选</span><button onClick={clearFilters}>重置</button></div>
       <div className="filter-group"><span className="filter-label">TECHNOLOGY</span><div className="filter-options">{technologyOptions.map((option) => <button key={option} className={`filter-option ${technology === option ? 'filter-option--active' : ''}`} onClick={() => setTechnology(technology === option ? null : option)}><span className="filter-check">{technology === option && <Check size={11} />}</span>{option}</button>)}</div></div>
       <div className="filter-group"><span className="filter-label">CAN RUN ON</span><div className="filter-options">{deploymentOptions.map((option) => <button key={option.id} className={`filter-option ${deployment === option.id ? 'filter-option--active' : ''}`} onClick={() => setDeployment(deployment === option.id ? null : option.id)}><span className="filter-check">{deployment === option.id && <Check size={11} />}</span>{option.label}</button>)}</div></div>
-      <div className="filter-note"><Sparkles size={14} /><span>筛选器会组合工作。你可以同时选择一个技术和一个运行环境。</span></div>
     </aside>
   )
 }
 
 function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
+  const tileSize = project.featured ? 'matrix-tile--featured' : 'matrix-tile--regular'
+
   return (
-    <article className="project-card" style={{ '--card-accent': project.accent } as CSSProperties}>
-      <div className="project-card__top"><span className="project-mark">{project.mark}</span><div className="project-card__meta"><span className="project-category">{project.categoryLabel}</span>{project.featured && <span className="featured-label"><Sparkles size={11} /> FEATURED</span>}</div><a className="card-external" href={project.repository} target="_blank" rel="noreferrer" aria-label={`打开 ${project.name} GitHub 仓库`}><GitBranch size={15} /></a></div>
-      <button className="project-card__body" onClick={onOpen} aria-label={`查看 ${project.name} 详情`}><h3>{project.name}</h3><p className="project-tagline">{project.tagline}</p><p className="project-description">{project.description}</p><div className="project-tags">{project.tags.slice(0, 3).map((tag) => <span key={tag}>{tag}</span>)}</div></button>
-      <div className="project-card__bottom"><span className="project-stat"><Star size={13} /> {project.stars}</span><span className="project-stat"><span className="license-dot" /> {project.license.split(' / ')[0]}</span><span className={`status-badge status-badge--${project.status}`}>{project.status === 'active' ? '活跃' : project.status === 'rising' ? '上升中' : '实验中'}</span></div>
-      <div className="card-hover-line" />
+    <article className={`matrix-tile matrix-tile--${project.category} ${tileSize}`} style={{ '--card-accent': project.accent } as CSSProperties}>
+      <button className="matrix-tile__button" onClick={onOpen} aria-label={`查看 ${project.name} 详情`}>
+        <div className="matrix-tile__image" style={{ backgroundImage: `url("${coverPath(project)}")` }}>
+          <div className="matrix-tile__wash" />
+          <div className="matrix-tile__top"><span className="matrix-tile__category">{project.categoryLabel}</span><span className="matrix-tile__mark">{project.mark}</span></div>
+          <div className="matrix-tile__hover"><span className="matrix-tile__eyebrow">{project.license}</span><h3>{project.name}</h3><p>{project.tagline}</p><span className="matrix-tile__open">查看项目 <ArrowUpRight size={14} /></span></div>
+          <div className="matrix-tile__mobile-label"><strong>{project.name}</strong><span>{project.categoryLabel}</span></div>
+        </div>
+      </button>
     </article>
   )
 }
 
 function DetailDrawer({ project, onClose }: { project: Project; onClose: () => void }) {
-  const codespaceUrl = project.repository.startsWith('https://github.com/')
-    ? project.repository.replace('https://github.com/', 'https://codespaces.new/')
-    : project.repository
+  const launchOptions = getLaunchOptions(project)
 
   return (
     <div className="drawer-layer" role="presentation">
       <button className="drawer-scrim" onClick={onClose} aria-label="关闭项目详情" />
       <aside className="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="detail-title">
-        <div className="detail-head"><span className="project-mark project-mark--large" style={{ background: project.accent }}>{project.mark}</span><button className="icon-button" onClick={onClose} aria-label="关闭详情"><X size={18} /></button></div>
+        <div className="detail-head"><div className="detail-cover" style={{ backgroundImage: `url("${coverPath(project)}")` }}><span className="project-mark project-mark--large" style={{ background: project.accent }}>{project.mark}</span></div><button className="icon-button" onClick={onClose} aria-label="关闭详情"><X size={18} /></button></div>
         <div className="detail-content"><span className="eyebrow"><span className="eyebrow-line" /> {project.categoryLabel.toUpperCase()}</span><h2 id="detail-title">{project.name}</h2><p className="detail-tagline">{project.tagline}</p><p className="detail-description">{project.description}</p><div className="detail-stats"><div><span>LICENSE</span><strong>{project.license}</strong></div><div><span>COMMUNITY</span><strong>{project.stars} stars</strong></div><div><span>STATUS</span><strong>{project.updated}</strong></div></div><div className="detail-section"><span className="filter-label">WHY IT BELONGS HERE</span><ul>{project.highlights.map((highlight) => <li key={highlight}><Check size={14} />{highlight}</li>)}</ul></div><div className="detail-section"><span className="filter-label">GOOD FOR</span><div className="detail-usecases">{project.useCases.map((useCase) => <span key={useCase}>{useCase}</span>)}</div></div><div className="detail-section"><span className="filter-label">STACK</span><div className="detail-usecases">{project.technologies.map((item) => <span key={item}>{item}</span>)}</div></div></div>
-        <div className="detail-actions"><a className="button button--lime button--full" href={project.repository} target="_blank" rel="noreferrer"><GitBranch size={16} /> 打开 GitHub <ArrowUpRight size={14} /></a>{project.category !== 'assets' && <a className="button button--outline button--full" href={codespaceUrl} target="_blank" rel="noreferrer"><Rocket size={15} /> 快速打开开发环境 <ArrowUpRight size={14} /></a>}<a className="button button--outline button--full" href={project.docs} target="_blank" rel="noreferrer"><BookIcon /> 阅读文档 <ExternalLink size={14} /></a><div className="setup-line"><Terminal size={14} /><code>{project.setup}</code><Copy size={13} /></div></div>
+        <div className="detail-actions"><div className="launch-heading"><span>START HERE</span><strong>从这里开始</strong></div><div className="launch-grid">{launchOptions.map((option) => <a className={`launch-option launch-option--${option.id}`} key={option.id} href={option.href} target="_blank" rel="noreferrer"><span className="launch-option__icon">{option.id === 'codespaces' ? <Rocket size={15} /> : option.id === 'vercel' ? <Zap size={15} /> : option.id === 'browser' ? <Globe2 size={15} /> : <GitBranch size={15} />}</span><span><strong>{option.label}</strong><small>{option.description}</small></span><ArrowUpRight size={13} /></a>)}</div><a className="docs-link" href={project.docs} target="_blank" rel="noreferrer"><BookIcon /> 文档 <ExternalLink size={14} /></a><div className="setup-line"><Terminal size={14} /><code>{project.setup}</code><Copy size={13} /></div></div>
       </aside>
     </div>
   )

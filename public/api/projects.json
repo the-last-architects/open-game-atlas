@@ -4,7 +4,7 @@
   "title": "Open Game Atlas project catalog",
   "description": "A human- and agent-friendly directory of open-source game development projects.",
   "snapshot": "2026-12-18",
-  "count": 14,
+  "count": 27,
   "projects": [
     {
       "id": "godot",
@@ -57,7 +57,35 @@
         "web",
         "mobile"
       ],
-      "featured": true
+      "featured": true,
+      "cover": "covers/godot.webp",
+      "coverSource": "https://raw.githubusercontent.com/godotengine/godot-design/master/screenshots/editor_tps_demo_1920x1080.jpg",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/godotengine/godot?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "vercel",
+          "label": "Deploy to Vercel",
+          "href": "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgodotengine%2Fgodot",
+          "description": "直接部署一个 Web 预览"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/godotengine/godot",
+          "description": "查看项目与版本信息"
+        },
+        {
+          "id": "browser",
+          "label": "项目主页",
+          "href": "https://godotengine.org/",
+          "description": "查看在线预览与下载入口"
+        }
+      ]
     },
     {
       "id": "bevy",
@@ -107,7 +135,35 @@
         "desktop",
         "web"
       ],
-      "featured": true
+      "featured": true,
+      "cover": "covers/bevy.webp",
+      "coverSource": "https://bevy.org/processed_images/3d_scene.69298694e9f252c6.png",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/bevyengine/bevy?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "vercel",
+          "label": "Deploy to Vercel",
+          "href": "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fbevyengine%2Fbevy",
+          "description": "直接部署一个 Web 预览"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/bevyengine/bevy",
+          "description": "查看项目与版本信息"
+        },
+        {
+          "id": "browser",
+          "label": "项目主页",
+          "href": "https://bevyengine.org/",
+          "description": "查看在线预览与下载入口"
+        }
+      ]
     },
     {
       "id": "o3de",
@@ -123,7 +179,7 @@
       "stars": "8.8k",
       "updated": "活跃开发",
       "repository": "https://github.com/o3de/o3de",
-      "docs": "https://www.o3de.org/docs/",
+      "docs": "https://docs.o3de.org/",
       "homepage": "https://www.o3de.org/",
       "tags": [
         "AAA",
@@ -154,6 +210,28 @@
       "deployment": [
         "desktop",
         "server"
+      ],
+      "cover": "covers/o3de.webp",
+      "coverSource": "https://o3de.org/wp-content/uploads/2023/05/Gaming.jpg",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/o3de/o3de?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/o3de/o3de",
+          "description": "查看项目与版本信息"
+        },
+        {
+          "id": "browser",
+          "label": "项目主页",
+          "href": "https://www.o3de.org/",
+          "description": "查看在线预览与下载入口"
+        }
       ]
     },
     {
@@ -200,6 +278,28 @@
       ],
       "deployment": [
         "desktop"
+      ],
+      "cover": "covers/stride.webp",
+      "coverSource": "https://stride3d.net/images/external/script-editor.png",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/stride3d/stride?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/stride3d/stride",
+          "description": "查看项目与版本信息"
+        },
+        {
+          "id": "browser",
+          "label": "项目主页",
+          "href": "https://www.stride3d.net/",
+          "description": "查看在线预览与下载入口"
+        }
       ]
     },
     {
@@ -252,7 +352,29 @@
         "web",
         "mobile"
       ],
-      "featured": true
+      "featured": true,
+      "cover": "covers/gdevelop.webp",
+      "coverSource": "https://raw.githubusercontent.com/4ian/GDevelop/master/newIDE/GDevelop%20screenshot.png",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/4ian/GDevelop?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "vercel",
+          "label": "Deploy to Vercel",
+          "href": "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2F4ian%2FGDevelop",
+          "description": "直接部署一个 Web 预览"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/4ian/GDevelop",
+          "description": "查看项目与版本信息"
+        }
+      ]
     },
     {
       "id": "blender",
@@ -300,7 +422,23 @@
       "deployment": [
         "desktop"
       ],
-      "featured": true
+      "featured": true,
+      "cover": "covers/blender.webp",
+      "coverSource": "https://code.blender.org/wp-content/uploads/2018/12/springrg.jpg",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/blender/blender?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/blender/blender",
+          "description": "查看项目与版本信息"
+        }
+      ]
     },
     {
       "id": "armory",
@@ -349,6 +487,28 @@
       "deployment": [
         "desktop",
         "web"
+      ],
+      "cover": "covers/armory.webp",
+      "coverSource": "https://armory3d.com/img/git.jpg",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/armory3d/armory?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "vercel",
+          "label": "Deploy to Vercel",
+          "href": "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Farmory3d%2Farmory",
+          "description": "直接部署一个 Web 预览"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/armory3d/armory",
+          "description": "查看项目与版本信息"
+        }
       ]
     },
     {
@@ -396,6 +556,34 @@
       "deployment": [
         "web",
         "mobile"
+      ],
+      "cover": "covers/phaser.webp",
+      "coverSource": "https://i.ytimg.com/vi/XLhi9IW0rxg/maxresdefault.jpg",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/phaserjs/phaser?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "vercel",
+          "label": "Deploy to Vercel",
+          "href": "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fphaserjs%2Fphaser",
+          "description": "直接部署一个 Web 预览"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/phaserjs/phaser",
+          "description": "查看项目与版本信息"
+        },
+        {
+          "id": "browser",
+          "label": "项目主页",
+          "href": "https://phaser.io/",
+          "description": "查看在线预览与下载入口"
+        }
       ]
     },
     {
@@ -444,7 +632,35 @@
         "web",
         "mobile"
       ],
-      "featured": true
+      "featured": true,
+      "cover": "covers/playcanvas.webp",
+      "coverSource": "https://s3-eu-west-1.amazonaws.com/images.playcanvas.com/projects/4373/625081/6AB32D-image-25.jpg",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/playcanvas/engine?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "vercel",
+          "label": "Deploy to Vercel",
+          "href": "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fplaycanvas%2Fengine",
+          "description": "直接部署一个 Web 预览"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/playcanvas/engine",
+          "description": "查看项目与版本信息"
+        },
+        {
+          "id": "browser",
+          "label": "项目主页",
+          "href": "https://playcanvas.com/",
+          "description": "查看在线预览与下载入口"
+        }
+      ]
     },
     {
       "id": "luanti",
@@ -494,6 +710,22 @@
         "desktop",
         "mobile",
         "server"
+      ],
+      "cover": "covers/luanti.webp",
+      "coverSource": "https://www.luanti.org/media/gallery/1.jpg",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/luanti-org/luanti?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/luanti-org/luanti",
+          "description": "查看项目与版本信息"
+        }
       ]
     },
     {
@@ -546,7 +778,23 @@
         "web",
         "mobile"
       ],
-      "featured": true
+      "featured": true,
+      "cover": "covers/kenney.webp",
+      "coverSource": "https://kenney.nl/data/img/kenney-promo.png",
+      "launches": [
+        {
+          "id": "repository",
+          "label": "打开资源库",
+          "href": "https://kenney.nl/assets",
+          "description": "查看项目与版本信息"
+        },
+        {
+          "id": "browser",
+          "label": "项目主页",
+          "href": "https://kenney.nl/",
+          "description": "查看在线预览与下载入口"
+        }
+      ]
     },
     {
       "id": "polyhaven",
@@ -595,6 +843,22 @@
       "deployment": [
         "desktop",
         "web"
+      ],
+      "cover": "covers/polyhaven.webp",
+      "coverSource": "https://cdn.polyhaven.com/site_images/home/window_rend.jpg?width=630&amp;quality=95&amp;v=61684774",
+      "launches": [
+        {
+          "id": "repository",
+          "label": "打开资源库",
+          "href": "https://polyhaven.com/",
+          "description": "查看项目与版本信息"
+        },
+        {
+          "id": "browser",
+          "label": "项目主页",
+          "href": "https://polyhaven.com/",
+          "description": "查看在线预览与下载入口"
+        }
       ]
     },
     {
@@ -642,6 +906,22 @@
       "deployment": [
         "desktop",
         "server"
+      ],
+      "cover": "covers/blenderproc.webp",
+      "coverSource": "https://raw.githubusercontent.com/DLR-RM/BlenderProc/main/images/debug.jpg",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/DLR-RM/BlenderProc?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/DLR-RM/BlenderProc",
+          "description": "查看项目与版本信息"
+        }
       ]
     },
     {
@@ -691,6 +971,938 @@
         "server",
         "web",
         "mobile"
+      ],
+      "cover": "covers/colyseus.webp",
+      "coverSource": "https://colyseus.io/_astro/overview.9b65d41c_Rpaqu.webp",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/colyseus/colyseus?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "vercel",
+          "label": "Deploy to Vercel",
+          "href": "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fcolyseus%2Fcolyseus",
+          "description": "直接部署一个 Web 预览"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/colyseus/colyseus",
+          "description": "查看项目与版本信息"
+        }
+      ]
+    },
+    {
+      "id": "threejs",
+      "name": "three.js",
+      "mark": "3J",
+      "tagline": "把 3D 带进每一个浏览器",
+      "description": "轻量、成熟的 JavaScript 3D 库，为 WebGL 和 WebGPU 体验提供可组合的场景基础。",
+      "category": "engines",
+      "categoryLabel": "游戏引擎",
+      "accent": "#8bd5ff",
+      "status": "active",
+      "license": "MIT",
+      "stars": "111k",
+      "updated": "持续更新",
+      "repository": "https://github.com/mrdoob/three.js",
+      "docs": "https://threejs.org/docs/",
+      "homepage": "https://threejs.org/",
+      "tags": [
+        "Web 3D",
+        "JavaScript",
+        "WebGPU"
+      ],
+      "technologies": [
+        "3D",
+        "Web",
+        "WebGL",
+        "WebGPU",
+        "JavaScript"
+      ],
+      "platforms": [
+        "Web",
+        "Mobile"
+      ],
+      "setup": "npm install three",
+      "highlights": [
+        "极小的运行时核心",
+        "丰富的示例与加载器",
+        "WebGPU 迁移路径清晰"
+      ],
+      "useCases": [
+        "Web 游戏",
+        "交互展示",
+        "数字孪生"
+      ],
+      "deployment": [
+        "web",
+        "mobile"
+      ],
+      "featured": true,
+      "cover": "covers/threejs.webp",
+      "coverSource": "https://threejs.org/files/projects/2131960929290252576.jpg",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/mrdoob/three.js?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "vercel",
+          "label": "Deploy to Vercel",
+          "href": "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmrdoob%2Fthree.js",
+          "description": "直接部署一个 Web 预览"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/mrdoob/three.js",
+          "description": "查看项目与版本信息"
+        },
+        {
+          "id": "browser",
+          "label": "项目主页",
+          "href": "https://threejs.org/",
+          "description": "查看在线预览与下载入口"
+        }
+      ]
+    },
+    {
+      "id": "babylonjs",
+      "name": "Babylon.js",
+      "mark": "BJ",
+      "tagline": "为 Web 打造完整的实时 3D 工具链",
+      "description": "包含渲染、物理、动画、材质、编辑器和 WebXR 的全功能 Web 3D 引擎。",
+      "category": "engines",
+      "categoryLabel": "游戏引擎",
+      "accent": "#8effc9",
+      "status": "active",
+      "license": "Apache-2.0",
+      "stars": "24k",
+      "updated": "持续更新",
+      "repository": "https://github.com/BabylonJS/Babylon.js",
+      "docs": "https://doc.babylonjs.com/",
+      "homepage": "https://www.babylonjs.com/",
+      "tags": [
+        "WebXR",
+        "TypeScript",
+        "WebGPU"
+      ],
+      "technologies": [
+        "3D",
+        "Web",
+        "WebGPU",
+        "WebXR",
+        "TypeScript"
+      ],
+      "platforms": [
+        "Web",
+        "Mobile"
+      ],
+      "setup": "npm install @babylonjs/core",
+      "highlights": [
+        "完整 PBR 渲染",
+        "WebXR 一等支持",
+        "Inspector 与 Playground"
+      ],
+      "useCases": [
+        "浏览器游戏",
+        "XR 体验",
+        "产品可视化"
+      ],
+      "deployment": [
+        "web",
+        "mobile"
+      ],
+      "cover": "covers/babylonjs.webp",
+      "coverSource": "https://www.babylonjs.com/assets/videos/texturedAreaLights.jpg",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/BabylonJS/Babylon.js?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "vercel",
+          "label": "Deploy to Vercel",
+          "href": "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FBabylonJS%2FBabylon.js",
+          "description": "直接部署一个 Web 预览"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/BabylonJS/Babylon.js",
+          "description": "查看项目与版本信息"
+        },
+        {
+          "id": "browser",
+          "label": "项目主页",
+          "href": "https://www.babylonjs.com/",
+          "description": "查看在线预览与下载入口"
+        }
+      ]
+    },
+    {
+      "id": "raylib",
+      "name": "raylib",
+      "mark": "RL",
+      "tagline": "简单、有趣、适合快速做出游戏",
+      "description": "面向学习与创作的 C 语言游戏编程库，提供窗口、输入、音频、2D、3D 和着色器基础。",
+      "category": "engines",
+      "categoryLabel": "游戏引擎",
+      "accent": "#ff9e86",
+      "status": "active",
+      "license": "Zlib",
+      "stars": "26k",
+      "updated": "持续更新",
+      "repository": "https://github.com/raysan5/raylib",
+      "docs": "https://www.raylib.com/",
+      "homepage": "https://www.raylib.com/",
+      "tags": [
+        "C",
+        "轻量",
+        "教学友好"
+      ],
+      "technologies": [
+        "2D",
+        "3D",
+        "C",
+        "OpenGL"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web",
+        "Mobile"
+      ],
+      "setup": "git clone + CMake",
+      "highlights": [
+        "API 小而完整",
+        "大量示例",
+        "适合从零理解游戏循环"
+      ],
+      "useCases": [
+        "学习编程",
+        "Game Jam",
+        "复古游戏"
+      ],
+      "deployment": [
+        "desktop",
+        "web",
+        "mobile"
+      ],
+      "cover": "covers/raylib.webp",
+      "coverSource": "https://raw.githubusercontent.com/raysan5/raylib/master/examples/core/core_3d_camera_free.png",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/raysan5/raylib?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "vercel",
+          "label": "Deploy to Vercel",
+          "href": "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fraysan5%2Fraylib",
+          "description": "直接部署一个 Web 预览"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/raysan5/raylib",
+          "description": "查看项目与版本信息"
+        },
+        {
+          "id": "browser",
+          "label": "项目主页",
+          "href": "https://www.raylib.com/",
+          "description": "查看在线预览与下载入口"
+        }
+      ]
+    },
+    {
+      "id": "defold",
+      "name": "Defold",
+      "mark": "DF",
+      "tagline": "一个项目，导出到每一块屏幕",
+      "description": "以 Lua 为核心、适合 2D 与轻量 3D 的开源游戏引擎，覆盖编辑器、资源管线和多端发布。",
+      "category": "engines",
+      "categoryLabel": "游戏引擎",
+      "accent": "#ffcc75",
+      "status": "active",
+      "license": "Defold",
+      "stars": "4.3k",
+      "updated": "持续更新",
+      "repository": "https://github.com/defold/defold",
+      "docs": "https://defold.com/learn/",
+      "homepage": "https://defold.com/",
+      "tags": [
+        "Lua",
+        "2D",
+        "跨平台"
+      ],
+      "technologies": [
+        "2D",
+        "3D",
+        "Lua",
+        "OpenGL"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web",
+        "Mobile"
+      ],
+      "setup": "下载编辑器即可开始",
+      "highlights": [
+        "轻量编辑器",
+        "原生与 Web 导出",
+        "组件化场景系统"
+      ],
+      "useCases": [
+        "移动游戏",
+        "独立游戏",
+        "原型开发"
+      ],
+      "deployment": [
+        "desktop",
+        "web",
+        "mobile"
+      ],
+      "cover": "covers/defold.webp",
+      "coverSource": "https://defold.com/images/games/family_bay-full.webp",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/defold/defold?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "vercel",
+          "label": "Deploy to Vercel",
+          "href": "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fdefold%2Fdefold",
+          "description": "直接部署一个 Web 预览"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/defold/defold",
+          "description": "查看项目与版本信息"
+        },
+        {
+          "id": "browser",
+          "label": "项目主页",
+          "href": "https://defold.com/",
+          "description": "查看在线预览与下载入口"
+        }
+      ]
+    },
+    {
+      "id": "panda3d",
+      "name": "Panda3D",
+      "mark": "P3",
+      "tagline": "Python 和 C++ 的成熟 3D 工具箱",
+      "description": "面向实时 3D、仿真与教育的开源引擎，提供完整的场景、动画、音频和渲染接口。",
+      "category": "engines",
+      "categoryLabel": "游戏引擎",
+      "accent": "#b7a5ff",
+      "status": "active",
+      "license": "BSD-3-Clause",
+      "stars": "3.2k",
+      "updated": "持续更新",
+      "repository": "https://github.com/panda3d/panda3d",
+      "docs": "https://docs.panda3d.org/",
+      "homepage": "https://www.panda3d.org/",
+      "tags": [
+        "Python",
+        "C++",
+        "仿真"
+      ],
+      "technologies": [
+        "3D",
+        "Python",
+        "C++",
+        "OpenGL"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "setup": "pip install panda3d",
+      "highlights": [
+        "脚本化开发体验",
+        "成熟的资产加载",
+        "适合研究与教学"
+      ],
+      "useCases": [
+        "模拟器",
+        "教育项目",
+        "桌面游戏"
+      ],
+      "deployment": [
+        "desktop",
+        "server"
+      ],
+      "cover": "covers/panda3d.webp",
+      "coverSource": "http://www3.panda3d.org/wp-content/uploads/2018/12/444.png",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/panda3d/panda3d?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/panda3d/panda3d",
+          "description": "查看项目与版本信息"
+        },
+        {
+          "id": "browser",
+          "label": "项目主页",
+          "href": "https://www.panda3d.org/",
+          "description": "查看在线预览与下载入口"
+        }
+      ]
+    },
+    {
+      "id": "wicked-engine",
+      "name": "Wicked Engine",
+      "mark": "WE",
+      "tagline": "追求高画质的开源实时渲染引擎",
+      "description": "以 C++ 为核心的现代实时引擎，聚焦 PBR、光追、GPU 粒子和大型场景的渲染质量。",
+      "category": "engines",
+      "categoryLabel": "游戏引擎",
+      "accent": "#ff8ba6",
+      "status": "rising",
+      "license": "Zlib",
+      "stars": "5.1k",
+      "updated": "活跃开发",
+      "repository": "https://github.com/turanszkij/WickedEngine",
+      "docs": "https://wickedengine.net/",
+      "homepage": "https://wickedengine.net/",
+      "tags": [
+        "C++",
+        "PBR",
+        "光追"
+      ],
+      "technologies": [
+        "3D",
+        "C++",
+        "DirectX 12",
+        "Vulkan"
+      ],
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "setup": "克隆仓库并使用 CMake",
+      "highlights": [
+        "高质量实时光照",
+        "GPU 驱动粒子与动画",
+        "开放的渲染源码"
+      ],
+      "useCases": [
+        "高保真游戏",
+        "渲染研究",
+        "技术演示"
+      ],
+      "deployment": [
+        "desktop"
+      ],
+      "cover": "covers/wicked-engine.webp",
+      "coverSource": "https://github.com/turanszkij/wickedengine-gifs/raw/main/videoprojectors.gif",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/turanszkij/WickedEngine?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/turanszkij/WickedEngine",
+          "description": "查看项目与版本信息"
+        },
+        {
+          "id": "browser",
+          "label": "项目主页",
+          "href": "https://wickedengine.net/",
+          "description": "查看在线预览与下载入口"
+        }
+      ]
+    },
+    {
+      "id": "terrain3d",
+      "name": "Terrain3D",
+      "mark": "T3",
+      "tagline": "给 Godot 一个真正好用的地形系统",
+      "description": "Godot 的开源 3D 地形插件，提供流式地形、地形材质、雕刻与大世界编辑能力。",
+      "category": "worlds",
+      "categoryLabel": "世界与模拟",
+      "accent": "#9dde8d",
+      "status": "rising",
+      "license": "MIT",
+      "stars": "2.7k",
+      "updated": "活跃开发",
+      "repository": "https://github.com/TokisanGames/Terrain3D",
+      "docs": "https://terrain3d.readthedocs.io/",
+      "homepage": "https://github.com/TokisanGames/Terrain3D",
+      "tags": [
+        "Godot",
+        "地形",
+        "大世界"
+      ],
+      "technologies": [
+        "3D",
+        "Godot",
+        "GDScript",
+        "程序化"
+      ],
+      "platforms": [
+        "Windows",
+        "Linux",
+        "Web"
+      ],
+      "setup": "在 Godot 项目中安装插件",
+      "highlights": [
+        "地形雕刻工具",
+        "材质混合与纹理",
+        "支持大地图工作流"
+      ],
+      "useCases": [
+        "开放世界",
+        "自然场景",
+        "探索游戏"
+      ],
+      "deployment": [
+        "desktop",
+        "web"
+      ],
+      "cover": "covers/terrain3d.webp",
+      "coverSource": "https://raw.githubusercontent.com/TokisanGames/Terrain3D/main/doc/docs/images/terrain3d.jpg",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/TokisanGames/Terrain3D?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "vercel",
+          "label": "Deploy to Vercel",
+          "href": "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FTokisanGames%2FTerrain3D",
+          "description": "直接部署一个 Web 预览"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/TokisanGames/Terrain3D",
+          "description": "查看项目与版本信息"
+        }
+      ]
+    },
+    {
+      "id": "godot-voxel",
+      "name": "Voxel Tools",
+      "mark": "VX",
+      "tagline": "在 Godot 里构建可编辑的体素世界",
+      "description": "为 Godot 提供体素地形、流式加载、编辑和程序化生成的开源模块。",
+      "category": "worlds",
+      "categoryLabel": "世界与模拟",
+      "accent": "#a8d779",
+      "status": "active",
+      "license": "MIT",
+      "stars": "2.8k",
+      "updated": "持续更新",
+      "repository": "https://github.com/Zylann/godot_voxel",
+      "docs": "https://voxel-tools.readthedocs.io/",
+      "homepage": "https://github.com/Zylann/godot_voxel",
+      "tags": [
+        "体素",
+        "Godot",
+        "程序化"
+      ],
+      "technologies": [
+        "3D",
+        "Godot",
+        "C++",
+        "体素"
+      ],
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "setup": "下载插件或从源码构建",
+      "highlights": [
+        "体素编辑器",
+        "LOD 与流式地形",
+        "支持多人世界原型"
+      ],
+      "useCases": [
+        "体素沙盒",
+        "采集建造",
+        "程序化世界"
+      ],
+      "deployment": [
+        "desktop",
+        "server"
+      ],
+      "cover": "covers/godot-voxel.webp",
+      "coverSource": "https://raw.githubusercontent.com/Zylann/godot_voxel/master/doc/source/images/textured-terrain.jpg",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/Zylann/godot_voxel?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/Zylann/godot_voxel",
+          "description": "查看项目与版本信息"
+        }
+      ]
+    },
+    {
+      "id": "openmw",
+      "name": "OpenMW",
+      "mark": "OM",
+      "tagline": "一个开放、可扩展的 RPG 世界运行时",
+      "description": "兼容 Morrowind 数据格式的开源引擎，拥有现代渲染、脚本、多人和模组基础设施。",
+      "category": "worlds",
+      "categoryLabel": "世界与模拟",
+      "accent": "#bda27e",
+      "status": "active",
+      "license": "GPL-3.0",
+      "stars": "5.4k",
+      "updated": "持续更新",
+      "repository": "https://github.com/OpenMW/openmw",
+      "docs": "https://openmw.org/",
+      "homepage": "https://openmw.org/",
+      "tags": [
+        "RPG",
+        "模组",
+        "开放世界"
+      ],
+      "technologies": [
+        "3D",
+        "C++",
+        "Lua",
+        "OpenMW"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android"
+      ],
+      "setup": "下载客户端或构建源码",
+      "highlights": [
+        "大型 RPG 世界",
+        "开放模组系统",
+        "跨平台运行时"
+      ],
+      "useCases": [
+        "RPG 原型",
+        "模组社区",
+        "世界叙事"
+      ],
+      "deployment": [
+        "desktop",
+        "mobile",
+        "server"
+      ],
+      "cover": "covers/openmw.webp",
+      "coverSource": "https://openmw.org/wp-content/uploads/2025/11/image.png",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/OpenMW/openmw?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/OpenMW/openmw",
+          "description": "查看项目与版本信息"
+        }
+      ]
+    },
+    {
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "mark": "CF",
+      "tagline": "用节点把生成式 AI 变成可复用的工作流",
+      "description": "可组合、可复现的生成式 AI 节点工作流系统，适合图像、视频和游戏资产生产。",
+      "category": "ai",
+      "categoryLabel": "AI 工作流",
+      "accent": "#ff9ec1",
+      "status": "active",
+      "license": "GPL-3.0",
+      "stars": "72k",
+      "updated": "活跃开发",
+      "repository": "https://github.com/comfyanonymous/ComfyUI",
+      "docs": "https://docs.comfy.org/",
+      "homepage": "https://github.com/comfyanonymous/ComfyUI",
+      "tags": [
+        "节点",
+        "图像生成",
+        "视频生成"
+      ],
+      "technologies": [
+        "Python",
+        "AI",
+        "工作流",
+        "Web"
+      ],
+      "platforms": [
+        "Windows",
+        "Linux",
+        "Web"
+      ],
+      "setup": "python main.py",
+      "highlights": [
+        "节点式可视化",
+        "工作流可保存与复用",
+        "丰富的社区节点"
+      ],
+      "useCases": [
+        "概念图",
+        "贴图生成",
+        "动画预演"
+      ],
+      "deployment": [
+        "desktop",
+        "server",
+        "web"
+      ],
+      "featured": true,
+      "cover": "covers/comfyui.webp",
+      "coverSource": "https://github.com/user-attachments/assets/59232d56-277e-4144-9a77-9fc972925874",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/comfyanonymous/ComfyUI?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "vercel",
+          "label": "Deploy to Vercel",
+          "href": "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fcomfyanonymous%2FComfyUI",
+          "description": "直接部署一个 Web 预览"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/comfyanonymous/ComfyUI",
+          "description": "查看项目与版本信息"
+        }
+      ]
+    },
+    {
+      "id": "diffusers",
+      "name": "Diffusers",
+      "mark": "DF",
+      "tagline": "把生成模型接进你的资产管线",
+      "description": "Hugging Face 的开源扩散模型工具库，支持图像、视频、3D 和自定义推理流程。",
+      "category": "ai",
+      "categoryLabel": "AI 工作流",
+      "accent": "#f1b6ff",
+      "status": "active",
+      "license": "Apache-2.0",
+      "stars": "33k",
+      "updated": "持续更新",
+      "repository": "https://github.com/huggingface/diffusers",
+      "docs": "https://huggingface.co/docs/diffusers/",
+      "homepage": "https://huggingface.co/docs/diffusers/",
+      "tags": [
+        "Python",
+        "模型库",
+        "推理"
+      ],
+      "technologies": [
+        "Python",
+        "AI",
+        "PyTorch",
+        "Diffusion"
+      ],
+      "platforms": [
+        "Windows",
+        "Linux",
+        "Server"
+      ],
+      "setup": "pip install diffusers",
+      "highlights": [
+        "模型生态广",
+        "可组合 pipeline",
+        "适合服务端自动化"
+      ],
+      "useCases": [
+        "资产生成",
+        "风格实验",
+        "AI 工具开发"
+      ],
+      "deployment": [
+        "desktop",
+        "server"
+      ],
+      "cover": "covers/diffusers.webp",
+      "coverSource": "https://raw.githubusercontent.com/huggingface/diffusers/main/docs/source/en/imgs/diffusers_library.jpg",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/huggingface/diffusers?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/huggingface/diffusers",
+          "description": "查看项目与版本信息"
+        }
+      ]
+    },
+    {
+      "id": "makehuman",
+      "name": "MakeHuman",
+      "mark": "MH",
+      "tagline": "快速生成可编辑的人体角色",
+      "description": "开源的人体建模与角色生成工具，支持姿态、材质、服装和多种 DCC 导出。",
+      "category": "tools",
+      "categoryLabel": "创作工具",
+      "accent": "#e6a483",
+      "status": "active",
+      "license": "AGPL-3.0",
+      "stars": "1.7k",
+      "updated": "社区维护",
+      "repository": "https://github.com/makehumancommunity/makehuman",
+      "docs": "http://www.makehumancommunity.org/",
+      "homepage": "http://www.makehumancommunity.org/",
+      "tags": [
+        "角色",
+        "人体",
+        "Blender"
+      ],
+      "technologies": [
+        "3D",
+        "Python",
+        "Blender",
+        "角色"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "setup": "下载安装包或构建源码",
+      "highlights": [
+        "参数化人体",
+        "姿态与服装",
+        "适合快速角色原型"
+      ],
+      "useCases": [
+        "角色原型",
+        "人体研究",
+        "独立游戏"
+      ],
+      "deployment": [
+        "desktop"
+      ],
+      "cover": "covers/makehuman.webp",
+      "coverSource": "https://static.makehumancommunity.org/top50.jpg",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/makehumancommunity/makehuman?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/makehumancommunity/makehuman",
+          "description": "查看项目与版本信息"
+        }
+      ]
+    },
+    {
+      "id": "blendergis",
+      "name": "BlenderGIS",
+      "mark": "GIS",
+      "tagline": "把真实地图带进你的 3D 世界",
+      "description": "Blender 的开源 GIS 插件，支持地图、地形、影像和矢量数据导入。",
+      "category": "tools",
+      "categoryLabel": "创作工具",
+      "accent": "#90c6a9",
+      "status": "active",
+      "license": "GPL-3.0",
+      "stars": "3k",
+      "updated": "社区维护",
+      "repository": "https://github.com/domlysz/BlenderGIS",
+      "docs": "https://github.com/domlysz/BlenderGIS/wiki",
+      "homepage": "https://github.com/domlysz/BlenderGIS",
+      "tags": [
+        "GIS",
+        "地形",
+        "Blender"
+      ],
+      "technologies": [
+        "3D",
+        "Python",
+        "Blender",
+        "GIS"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "setup": "在 Blender 中安装插件",
+      "highlights": [
+        "在线地图底图",
+        "地形与高程导入",
+        "真实世界比例"
+      ],
+      "useCases": [
+        "城市模拟",
+        "建筑可视化",
+        "真实地形"
+      ],
+      "deployment": [
+        "desktop"
+      ],
+      "cover": "covers/blendergis.webp",
+      "coverSource": "https://raw.githubusercontent.com/wiki/domlysz/blenderGIS/Blender28x/gif/bgis_demo_delaunay.gif",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/domlysz/BlenderGIS?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/domlysz/BlenderGIS",
+          "description": "查看项目与版本信息"
+        }
       ]
     }
   ]

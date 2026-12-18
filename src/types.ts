@@ -1,5 +1,12 @@
 export type CategoryId = 'engines' | 'tools' | 'assets' | 'worlds' | 'infra' | 'ai'
 
+export type LaunchOption = {
+  id: 'codespaces' | 'vercel' | 'browser' | 'repository'
+  label: string
+  href: string
+  description: string
+}
+
 export type Project = {
   id: string
   name: string
@@ -24,4 +31,7 @@ export type Project = {
   useCases: string[]
   deployment: string[]
   featured?: boolean
+  cover?: string
+  coverSource?: string
+  launches?: LaunchOption[]
 }

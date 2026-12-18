@@ -1,0 +1,167 @@
+{
+  "snapshot": "2026-12-18",
+  "covers": {
+    "godot": {
+      "path": "covers/godot.webp",
+      "source": "https://raw.githubusercontent.com/godotengine/godot-design/master/screenshots/editor_tps_demo_1920x1080.jpg",
+      "project": "https://github.com/godotengine/godot",
+      "kind": "curated-project-showcase"
+    },
+    "bevy": {
+      "path": "covers/bevy.webp",
+      "source": "https://bevy.org/processed_images/3d_scene.69298694e9f252c6.png",
+      "project": "https://github.com/bevyengine/bevy",
+      "kind": "curated-project-showcase"
+    },
+    "o3de": {
+      "path": "covers/o3de.webp",
+      "source": "https://o3de.org/wp-content/uploads/2023/05/Gaming.jpg",
+      "project": "https://github.com/o3de/o3de",
+      "kind": "curated-project-showcase"
+    },
+    "stride": {
+      "path": "covers/stride.webp",
+      "source": "https://stride3d.net/images/external/script-editor.png",
+      "project": "https://github.com/stride3d/stride",
+      "kind": "curated-project-showcase"
+    },
+    "gdevelop": {
+      "path": "covers/gdevelop.webp",
+      "source": "https://raw.githubusercontent.com/4ian/GDevelop/master/newIDE/GDevelop%20screenshot.png",
+      "project": "https://github.com/4ian/GDevelop",
+      "kind": "curated-project-showcase"
+    },
+    "blender": {
+      "path": "covers/blender.webp",
+      "source": "https://code.blender.org/wp-content/uploads/2018/12/springrg.jpg",
+      "project": "https://github.com/blender/blender",
+      "kind": "curated-project-showcase"
+    },
+    "armory": {
+      "path": "covers/armory.webp",
+      "source": "https://armory3d.com/img/git.jpg",
+      "project": "https://github.com/armory3d/armory",
+      "kind": "curated-project-showcase"
+    },
+    "phaser": {
+      "path": "covers/phaser.webp",
+      "source": "https://i.ytimg.com/vi/XLhi9IW0rxg/maxresdefault.jpg",
+      "project": "https://github.com/phaserjs/phaser",
+      "kind": "curated-project-showcase"
+    },
+    "playcanvas": {
+      "path": "covers/playcanvas.webp",
+      "source": "https://s3-eu-west-1.amazonaws.com/images.playcanvas.com/projects/4373/625081/6AB32D-image-25.jpg",
+      "project": "https://github.com/playcanvas/engine",
+      "kind": "curated-project-showcase"
+    },
+    "luanti": {
+      "path": "covers/luanti.webp",
+      "source": "https://www.luanti.org/media/gallery/1.jpg",
+      "project": "https://github.com/luanti-org/luanti",
+      "kind": "curated-project-showcase"
+    },
+    "kenney": {
+      "path": "covers/kenney.webp",
+      "source": "https://kenney.nl/data/img/kenney-promo.png",
+      "project": "https://kenney.nl/assets",
+      "kind": "site-og-image"
+    },
+    "polyhaven": {
+      "path": "covers/polyhaven.webp",
+      "source": "https://cdn.polyhaven.com/site_images/home/window_rend.jpg?width=630&amp;quality=95&amp;v=61684774",
+      "project": "https://polyhaven.com/",
+      "kind": "site-og-image"
+    },
+    "blenderproc": {
+      "path": "covers/blenderproc.webp",
+      "source": "https://raw.githubusercontent.com/DLR-RM/BlenderProc/main/images/debug.jpg",
+      "project": "https://github.com/DLR-RM/BlenderProc",
+      "kind": "curated-project-showcase"
+    },
+    "colyseus": {
+      "path": "covers/colyseus.webp",
+      "source": "https://colyseus.io/_astro/overview.9b65d41c_Rpaqu.webp",
+      "project": "https://github.com/colyseus/colyseus",
+      "kind": "curated-project-showcase"
+    },
+    "threejs": {
+      "path": "covers/threejs.webp",
+      "source": "https://threejs.org/files/projects/2131960929290252576.jpg",
+      "project": "https://github.com/mrdoob/three.js",
+      "kind": "curated-project-showcase"
+    },
+    "babylonjs": {
+      "path": "covers/babylonjs.webp",
+      "source": "https://www.babylonjs.com/assets/videos/texturedAreaLights.jpg",
+      "project": "https://github.com/BabylonJS/Babylon.js",
+      "kind": "curated-project-showcase"
+    },
+    "raylib": {
+      "path": "covers/raylib.webp",
+      "source": "https://raw.githubusercontent.com/raysan5/raylib/master/examples/core/core_3d_camera_free.png",
+      "project": "https://github.com/raysan5/raylib",
+      "kind": "curated-project-showcase"
+    },
+    "defold": {
+      "path": "covers/defold.webp",
+      "source": "https://defold.com/images/games/family_bay-full.webp",
+      "project": "https://github.com/defold/defold",
+      "kind": "curated-project-showcase"
+    },
+    "panda3d": {
+      "path": "covers/panda3d.webp",
+      "source": "http://www3.panda3d.org/wp-content/uploads/2018/12/444.png",
+      "project": "https://github.com/panda3d/panda3d",
+      "kind": "curated-project-showcase"
+    },
+    "wicked-engine": {
+      "path": "covers/wicked-engine.webp",
+      "source": "https://github.com/turanszkij/wickedengine-gifs/raw/main/videoprojectors.gif",
+      "project": "https://github.com/turanszkij/WickedEngine",
+      "kind": "curated-project-showcase"
+    },
+    "terrain3d": {
+      "path": "covers/terrain3d.webp",
+      "source": "https://raw.githubusercontent.com/TokisanGames/Terrain3D/main/doc/docs/images/terrain3d.jpg",
+      "project": "https://github.com/TokisanGames/Terrain3D",
+      "kind": "curated-project-showcase"
+    },
+    "godot-voxel": {
+      "path": "covers/godot-voxel.webp",
+      "source": "https://raw.githubusercontent.com/Zylann/godot_voxel/master/doc/source/images/textured-terrain.jpg",
+      "project": "https://github.com/Zylann/godot_voxel",
+      "kind": "curated-project-showcase"
+    },
+    "openmw": {
+      "path": "covers/openmw.webp",
+      "source": "https://openmw.org/wp-content/uploads/2025/11/image.png",
+      "project": "https://github.com/OpenMW/openmw",
+      "kind": "curated-project-showcase"
+    },
+    "comfyui": {
+      "path": "covers/comfyui.webp",
+      "source": "https://github.com/user-attachments/assets/59232d56-277e-4144-9a77-9fc972925874",
+      "project": "https://github.com/comfyanonymous/ComfyUI",
+      "kind": "curated-project-showcase"
+    },
+    "diffusers": {
+      "path": "covers/diffusers.webp",
+      "source": "https://raw.githubusercontent.com/huggingface/diffusers/main/docs/source/en/imgs/diffusers_library.jpg",
+      "project": "https://github.com/huggingface/diffusers",
+      "kind": "curated-project-showcase"
+    },
+    "makehuman": {
+      "path": "covers/makehuman.webp",
+      "source": "https://static.makehumancommunity.org/top50.jpg",
+      "project": "https://github.com/makehumancommunity/makehuman",
+      "kind": "curated-project-showcase"
+    },
+    "blendergis": {
+      "path": "covers/blendergis.webp",
+      "source": "https://raw.githubusercontent.com/wiki/domlysz/blenderGIS/Blender28x/gif/bgis_demo_delaunay.gif",
+      "project": "https://github.com/domlysz/BlenderGIS",
+      "kind": "curated-project-showcase"
+    }
+  }
+}
