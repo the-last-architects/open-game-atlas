@@ -12,9 +12,11 @@ const client = new Client({ name: 'open-game-atlas-smoke-test', version: '0.1.0'
 await client.connect(transport)
 const tools = await client.listTools()
 const result = await client.callTool({ name: 'atlas.list_projects', arguments: { category: 'engines', limit: 3 } })
+const project = await client.callTool({ name: 'atlas.get_project', arguments: { id: 'godot' } })
 const recommendation = await client.callTool({ name: 'atlas.recommend', arguments: { brief: 'a browser 3D village', target: 'web', limit: 3 } })
+const projectPayload = JSON.parse((project.content?.[0] as { text: string }).text)
 
-if (tools.tools.length < 3 || !result.content?.length || !recommendation.content?.length) {
+if (tools.tools.length < 3 || !result.content?.length || !project.content?.length || !recommendation.content?.length || !Array.isArray(projectPayload.showcases)) {
   throw new Error('MCP smoke test did not receive the expected tools and results')
 }
 

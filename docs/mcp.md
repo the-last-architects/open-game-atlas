@@ -40,7 +40,7 @@ The endpoint is `http://127.0.0.1:3333/mcp` by default. It accepts MCP `POST` re
 ## Tools
 
 - `atlas.list_projects` searches by text, category, technology, deployment target, license, and result limit.
-- `atlas.get_project` returns one stable project record, including `cover`, `coverSource`, and `launches`.
+- `atlas.get_project` returns one stable project record, including `cover`, `coverSource`, `showcases`, and `launches`.
 - `atlas.recommend` ranks a small, explainable stack from a natural-language game brief.
 
 The `atlas://catalog` resource exposes the complete current snapshot. The same records are available as static JSON at [`/api/projects.json`](../public/api/projects.json), which is the best fallback for clients that do not support MCP.

@@ -16,7 +16,7 @@ Open Game Atlas is a structured directory of open-source game development projec
 1. Read the `projects` array from `/api/projects.json`.
 2. Filter by `category`, `technologies`, `deployment`, `license`, `tags`, or `useCases`.
 3. Use `repository` for the canonical source page, `docs` for setup instructions, and `homepage` for the project page. Asset libraries may use a canonical download page instead of a source repository.
-4. Use `cover` for a local, cacheable WebP image and `coverSource` for its public source. Use `launches` for Codespaces, Vercel, the source repository, or the project homepage.
+4. Use `cover` for a local, cacheable WebP image and `coverSource` for its public source. Use `showcases` for games, demos, and public projects associated with the entry. Use `stack` inside a showcase item when the public case identifies more projects in its toolchain. Use `launches` for Codespaces, Vercel, the source repository, or the project homepage.
 5. Treat `stars`, `updated`, and `snapshot` as curated signals. Verify release status and licensing before production use.
 6. Prefer permissive licenses when the user asks for commercial or closed-source distribution.
 

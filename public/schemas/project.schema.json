@@ -55,6 +55,21 @@
         },
         "additionalProperties": false
       }
+    },
+    "showcases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "kind", "url"],
+        "properties": {
+          "name": { "type": "string" },
+          "kind": { "enum": ["game", "demo", "showcase"] },
+          "url": { "type": "string", "format": "uri" },
+          "note": { "type": "string" },
+          "stack": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
     }
   },
   "additionalProperties": false

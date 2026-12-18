@@ -237,6 +237,18 @@ a { color: inherit; text-decoration: none; }
 .detail-section li svg { flex: 0 0 auto; margin-top: 1px; color: var(--lime); }
 .detail-usecases { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .detail-usecases span { padding: 6px 8px; font-size: 9px; }
+.showcase-list { display: grid; gap: 7px; margin-top: 12px; }
+.showcase-item { display: flex; align-items: flex-start; gap: 9px; padding: 10px; color: var(--text); background: color-mix(in srgb, var(--surface) 72%, transparent); border: 1px solid var(--line); border-radius: 8px; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+.showcase-kind { display: inline-flex; min-width: 48px; justify-content: center; padding: 4px 5px; color: var(--bg); background: var(--card-accent, var(--lime)); border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 7px; font-weight: 780; letter-spacing: .08em; }
+.showcase-kind--demo { color: var(--text); background: var(--surface-warm); }
+.showcase-kind--showcase { color: var(--lime); background: rgba(201, 247, 104, .1); }
+.showcase-item__body { display: grid; min-width: 0; flex: 1; gap: 2px; }
+.showcase-item__body strong { overflow: hidden; font-size: 11px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.showcase-item__body small { overflow: hidden; color: var(--muted); font-size: 9px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.showcase-item > svg { flex: 0 0 auto; margin-top: 4px; color: var(--muted-deep); }
+.showcase-stack { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.showcase-stack span { padding: 3px 5px; color: var(--muted); background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .06); border-radius: 4px; font-size: 8px; }
+.detail-empty { margin: 12px 0 0; color: var(--muted-deep); font-size: 10px; line-height: 1.5; }
 .detail-actions { display: grid; gap: 9px; margin-top: auto; padding: 20px 28px 28px; border-top: 1px solid var(--line); }
 .setup-line { display: flex; align-items: center; gap: 8px; padding: 10px 11px; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 7px; font-size: 10px; }
 .setup-line svg:first-child { color: var(--lime); }
@@ -387,6 +399,7 @@ a { color: inherit; text-decoration: none; }
   .matrix-tile:hover .matrix-tile__image { filter: saturate(1.08); transform: scale(1.035); }
   .matrix-tile:hover .matrix-tile__hover { opacity: 1; transform: translateY(0); }
   .launch-option:hover { background: rgba(201, 247, 104, .08); border-color: color-mix(in srgb, var(--lime) 52%, var(--line)); transform: translateY(-1px); }
+  .showcase-item:hover { background: color-mix(in srgb, var(--lime) 8%, var(--surface)); border-color: color-mix(in srgb, var(--lime) 42%, var(--line)); transform: translateY(-1px); }
 }
 
 @media (max-width: 1120px) {

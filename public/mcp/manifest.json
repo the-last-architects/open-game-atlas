@@ -20,7 +20,7 @@
     },
     {
       "name": "atlas.get_project",
-      "description": "Get one project by its stable id."
+      "description": "Get one project by its stable id, including related games, demos, showcases, and launch links."
     },
     {
       "name": "atlas.recommend",

@@ -70,7 +70,7 @@ docs/
 | [`/llms.txt`](public/llms.txt) | 读取方式、查询例子和使用边界 |
 | [`/mcp/manifest.json`](public/mcp/manifest.json) | MCP 工具规划与协议方向 |
 
-推荐 agent 先读 `llms.txt`，再读取 catalog，按 `category`、`technologies`、`deployment`、`license`、`tags` 和 `useCases` 组合筛选。`launches` 给出 Codespaces、Vercel、源码和项目主页入口。链接和社区指标属于策展信号，生产使用前需要回到项目仓库确认版本和许可证。
+推荐 agent 先读 `llms.txt`，再读取 catalog，按 `category`、`technologies`、`deployment`、`license`、`tags` 和 `useCases` 组合筛选。`showcases` 提供使用该项目的游戏、示例或公开案例，`stack` 标注案例中可识别的项目组合。`launches` 给出 Codespaces、Vercel、源码和项目主页入口。链接和社区指标属于策展信号，生产使用前需要回到项目仓库确认版本和许可证。
 
 ## 发展路线
 

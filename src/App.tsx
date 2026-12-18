@@ -27,7 +27,7 @@ import {
 } from 'lucide-react'
 import { categories, deploymentOptions, projects, technologyOptions } from './data/projects'
 import { getAtlasDeployUrl, getLaunchOptions } from './lib/project-actions'
-import type { CategoryId, Project } from './types'
+import type { CategoryId, Project, ProjectShowcase } from './types'
 
 type SortOption = 'relevance' | 'stars' | 'name'
 
@@ -125,6 +125,12 @@ const categoryIcon: Record<string, typeof Layers3> = {
   worlds: CircleDot,
   infra: Server,
   ai: Bot,
+}
+
+const showcaseKindLabel: Record<ProjectShowcase['kind'], string> = {
+  game: 'GAME',
+  demo: 'DEMO',
+  showcase: 'SHOWCASE',
 }
 
 function App() {
@@ -412,7 +418,47 @@ function DetailDrawer({ project, onClose }: { project: Project; onClose: () => v
       <button className="drawer-scrim" onClick={onClose} aria-label="关闭项目详情" />
       <aside className="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="detail-title">
         <div className="detail-head"><div className="detail-cover" style={{ backgroundImage: `url("${coverPath(project)}")` }}><span className="project-mark project-mark--large" style={{ background: project.accent }}>{project.mark}</span></div><button className="icon-button" onClick={onClose} aria-label="关闭详情"><X size={18} /></button></div>
-        <div className="detail-content"><span className="eyebrow"><span className="eyebrow-line" /> {project.categoryLabel.toUpperCase()}</span><h2 id="detail-title">{project.name}</h2><p className="detail-tagline">{project.tagline}</p><p className="detail-description">{project.description}</p><div className="detail-stats"><div><span>LICENSE</span><strong>{project.license}</strong></div><div><span>COMMUNITY</span><strong>{project.stars} stars</strong></div><div><span>STATUS</span><strong>{project.updated}</strong></div></div><div className="detail-section"><span className="filter-label">WHY IT BELONGS HERE</span><ul>{project.highlights.map((highlight) => <li key={highlight}><Check size={14} />{highlight}</li>)}</ul></div><div className="detail-section"><span className="filter-label">GOOD FOR</span><div className="detail-usecases">{project.useCases.map((useCase) => <span key={useCase}>{useCase}</span>)}</div></div><div className="detail-section"><span className="filter-label">STACK</span><div className="detail-usecases">{project.technologies.map((item) => <span key={item}>{item}</span>)}</div></div></div>
+        <div className="detail-content">
+          <span className="eyebrow"><span className="eyebrow-line" /> {project.categoryLabel.toUpperCase()}</span>
+          <h2 id="detail-title">{project.name}</h2>
+          <p className="detail-tagline">{project.tagline}</p>
+          <p className="detail-description">{project.description}</p>
+          <div className="detail-stats">
+            <div><span>LICENSE</span><strong>{project.license}</strong></div>
+            <div><span>COMMUNITY</span><strong>{project.stars} stars</strong></div>
+            <div><span>STATUS</span><strong>{project.updated}</strong></div>
+          </div>
+          <div className="detail-section">
+            <span className="filter-label">WHY IT BELONGS HERE</span>
+            <ul>{project.highlights.map((highlight) => <li key={highlight}><Check size={14} />{highlight}</li>)}</ul>
+          </div>
+          <div className="detail-section">
+            <span className="filter-label">GOOD FOR</span>
+            <div className="detail-usecases">{project.useCases.map((useCase) => <span key={useCase}>{useCase}</span>)}</div>
+          </div>
+          <div className="detail-section">
+            <span className="filter-label">USED IN / SHOWCASES</span>
+            {project.showcases?.length ? (
+              <div className="showcase-list">
+                {project.showcases.map((showcase) => (
+                  <a className="showcase-item" key={`${showcase.kind}-${showcase.name}`} href={showcase.url} target="_blank" rel="noreferrer">
+                    <span className={`showcase-kind showcase-kind--${showcase.kind}`}>{showcaseKindLabel[showcase.kind]}</span>
+                    <span className="showcase-item__body">
+                      <strong>{showcase.name}</strong>
+                      {showcase.note && <small>{showcase.note}</small>}
+                      {showcase.stack?.length ? <span className="showcase-stack">{showcase.stack.map((item) => <span key={item}>{item}</span>)}</span> : null}
+                    </span>
+                    <ArrowUpRight size={13} />
+                  </a>
+                ))}
+              </div>
+            ) : <p className="detail-empty">公开案例正在收录。</p>}
+          </div>
+          <div className="detail-section">
+            <span className="filter-label">STACK</span>
+            <div className="detail-usecases">{project.technologies.map((item) => <span key={item}>{item}</span>)}</div>
+          </div>
+        </div>
         <div className="detail-actions"><div className="launch-heading"><span>START HERE</span><strong>从这里开始</strong></div><div className="launch-grid">{launchOptions.map((option) => <a className={`launch-option launch-option--${option.id}`} key={option.id} href={option.href} target="_blank" rel="noreferrer"><span className="launch-option__icon">{option.id === 'codespaces' ? <Rocket size={15} /> : option.id === 'vercel' ? <Zap size={15} /> : option.id === 'browser' ? <Globe2 size={15} /> : <GitBranch size={15} />}</span><span><strong>{option.label}</strong><small>{option.description}</small></span><ArrowUpRight size={13} /></a>)}</div><a className="docs-link" href={project.docs} target="_blank" rel="noreferrer"><BookIcon /> 文档 <ExternalLink size={14} /></a><div className="setup-line"><Terminal size={14} /><code>{project.setup}</code><Copy size={13} /></div></div>
       </aside>
     </div>

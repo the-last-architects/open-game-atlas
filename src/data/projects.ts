@@ -1,4 +1,4 @@
-import type { CategoryId, Project } from '../types'
+import type { CategoryId, Project, ProjectShowcase } from '../types'
 
 export const categories: Array<{ id: 'all' | CategoryId; label: string; description: string; accent: string }> = [
   { id: 'all', label: '全部项目', description: '浏览整个开源游戏栈', accent: '#c9f768' },
@@ -670,6 +670,109 @@ export const projects: Project[] = [
     deployment: ['desktop'],
   },
 ]
+
+// These are discovery links rather than exhaustive credits. Prefer official showcase pages
+// so the catalog can grow without making unsupported claims about production pipelines.
+const showcaseByProject: Record<string, ProjectShowcase[]> = {
+  godot: [
+    { name: 'Dome Keeper', kind: 'game', url: 'https://store.steampowered.com/app/1637320/Dome_Keeper/', note: 'Godot 官方案例', stack: ['Godot Engine'] },
+    { name: 'Cassette Beasts', kind: 'game', url: 'https://store.steampowered.com/app/1321440/Cassette_Beasts/', note: 'Godot 官方案例', stack: ['Godot Engine'] },
+    { name: 'Godot Showcase', kind: 'showcase', url: 'https://godotengine.org/showcase/', note: '查看更多公开作品' },
+  ],
+  bevy: [
+    { name: 'Alien Cake Addict', kind: 'demo', url: 'https://bevy.org/examples/games/alien-cake-addict/', note: 'Bevy 官方游戏示例', stack: ['Bevy'] },
+    { name: 'Bevy Assets · Games', kind: 'showcase', url: 'https://bevy.org/assets/', note: '社区游戏与应用' },
+  ],
+  o3de: [
+    { name: 'State of Matter', kind: 'game', url: 'https://www.docs.o3de.org/docs/learning-guide/made-with-o3de/', note: 'O3DE 官方案例', stack: ['Open 3D Engine'] },
+    { name: 'MadWorld', kind: 'game', url: 'https://www.docs.o3de.org/docs/learning-guide/made-with-o3de/', note: 'O3DE 官方案例', stack: ['Open 3D Engine'] },
+    { name: 'Made with O3DE', kind: 'showcase', url: 'https://www.docs.o3de.org/docs/learning-guide/made-with-o3de/', note: '查看更多商业项目' },
+  ],
+  stride: [
+    { name: 'Stride Community Resources', kind: 'showcase', url: 'https://www.stride3d.net/community/', note: '社区游戏与项目' },
+  ],
+  gdevelop: [
+    { name: 'Stranded on a Raft', kind: 'game', url: 'https://gdevelop.io/games', note: 'GDevelop 官方收录作品', stack: ['GDevelop'] },
+    { name: 'Bullet Bunny', kind: 'game', url: 'https://gdevelop.io/games', note: 'GDevelop 官方收录作品', stack: ['GDevelop'] },
+    { name: 'GDevelop Games', kind: 'showcase', url: 'https://gdevelop.io/games', note: '浏览完整作品库' },
+  ],
+  blender: [
+    { name: 'Blender Open Movies', kind: 'showcase', url: 'https://studio.blender.org/films/', note: 'Blender Studio 公开作品' },
+  ],
+  armory: [
+    { name: 'Armory3D Showcase', kind: 'showcase', url: 'https://armory3d.org/', note: '官方项目与社区作品' },
+  ],
+  phaser: [
+    { name: 'Microsoft Mahjong', kind: 'game', url: 'https://phaser.io/games', note: 'Phaser 官方精选案例', stack: ['Phaser'] },
+    { name: 'Vex 5', kind: 'game', url: 'https://phaser.io/games', note: 'Phaser 官方精选案例', stack: ['Phaser'] },
+    { name: 'Phaser Games', kind: 'showcase', url: 'https://phaser.io/games', note: '浏览 500+ 个精选作品' },
+  ],
+  playcanvas: [
+    { name: 'Venge.io', kind: 'game', url: 'https://playcanvas.com/explore', note: 'PlayCanvas 官方精选案例', stack: ['PlayCanvas Engine'] },
+    { name: 'Townstar', kind: 'game', url: 'https://playcanvas.com/explore', note: 'PlayCanvas 官方精选案例', stack: ['PlayCanvas Engine'] },
+    { name: 'Fields of Fury', kind: 'game', url: 'https://playcanvas.com/explore', note: 'PlayCanvas 官方精选案例', stack: ['PlayCanvas Engine'] },
+  ],
+  luanti: [
+    { name: 'Luanti Game Library', kind: 'showcase', url: 'https://content.luanti.org/packages/?type=game', note: '社区游戏与世界' },
+  ],
+  kenney: [
+    { name: 'Kenney Asset Library', kind: 'showcase', url: 'https://kenney.nl/assets', note: '被大量独立游戏与原型使用' },
+  ],
+  polyhaven: [
+    { name: 'Poly Haven Gallery', kind: 'showcase', url: 'https://polyhaven.com/gallery', note: '社区作品与资产展示' },
+  ],
+  blenderproc: [
+    { name: 'BlenderProc Examples', kind: 'demo', url: 'https://github.com/DLR-RM/BlenderProc/tree/main/examples', note: '官方数据生成示例' },
+  ],
+  colyseus: [
+    { name: 'Out 4 Blood', kind: 'game', url: 'https://editor.babylonjs.com/', note: 'Babylon.js + Colyseus 多人游戏', stack: ['Babylon.js', 'Colyseus'] },
+  ],
+  threejs: [
+    { name: 'three.js Examples', kind: 'showcase', url: 'https://threejs.org/examples/', note: '官方实时 3D 示例' },
+  ],
+  babylonjs: [
+    { name: 'Minecraft Classic', kind: 'game', url: 'https://www.babylonjs.com/games/', note: 'Babylon.js 官方案例', stack: ['Babylon.js'] },
+    { name: 'Out 4 Blood', kind: 'game', url: 'https://editor.babylonjs.com/', note: 'Babylon.js Editor 案例', stack: ['Babylon.js', 'Colyseus'] },
+    { name: 'Babylon.js Games', kind: 'showcase', url: 'https://www.babylonjs.com/games/', note: '浏览完整游戏列表' },
+  ],
+  raylib: [
+    { name: 'raylib Games', kind: 'showcase', url: 'https://www.raylib.com/games.html', note: '社区游戏作品' },
+  ],
+  defold: [
+    { name: 'Family Island', kind: 'game', url: 'https://defold.com/games/', note: 'Defold 官方精选案例', stack: ['Defold'] },
+    { name: 'Banana Kong', kind: 'game', url: 'https://defold.com/games/', note: 'Defold 官方精选案例', stack: ['Defold'] },
+    { name: 'Defold Games', kind: 'showcase', url: 'https://defold.com/games/', note: '浏览社区作品' },
+  ],
+  panda3d: [
+    { name: 'Toontown Rewritten', kind: 'game', url: 'https://www.toontownrewritten.com/', note: 'Panda3D 社区项目', stack: ['Panda3D'] },
+  ],
+  'wicked-engine': [
+    { name: 'Wicked Engine Samples', kind: 'demo', url: 'https://wickedengine.net/', note: '官方渲染与游戏技术示例' },
+  ],
+  terrain3d: [
+    { name: 'Terrain3D Demo', kind: 'demo', url: 'https://github.com/TokisanGames/Terrain3D', note: '插件仓库内含可运行 demo', stack: ['Godot Engine', 'Terrain3D'] },
+  ],
+  'godot-voxel': [
+    { name: 'Voxel Tools Demos', kind: 'demo', url: 'https://voxel-tools.readthedocs.io/en/latest/quick_start/', note: '官方文档中的示例项目', stack: ['Godot Engine', 'Voxel Tools'] },
+  ],
+  openmw: [
+    { name: 'The Elder Scrolls III: Morrowind', kind: 'game', url: 'https://openmw.org/', note: 'OpenMW 运行原作与大型模组', stack: ['OpenMW'] },
+  ],
+  comfyui: [
+    { name: 'ComfyUI Examples', kind: 'showcase', url: 'https://comfyanonymous.github.io/ComfyUI_examples/', note: '官方工作流与生成案例' },
+  ],
+  diffusers: [
+    { name: 'Diffusers Examples', kind: 'showcase', url: 'https://huggingface.co/docs/diffusers/using-diffusers/conditional_image_generation', note: '官方推理与生成案例' },
+  ],
+  makehuman: [
+    { name: 'MakeHuman Community', kind: 'showcase', url: 'http://www.makehumancommunity.org/', note: '角色、服装与社区作品' },
+  ],
+  blendergis: [
+    { name: 'BlenderGIS Demos', kind: 'demo', url: 'https://github.com/domlysz/BlenderGIS/wiki', note: '官方 Wiki 中的地图与地形示例' },
+  ],
+}
+
+for (const project of projects) project.showcases = showcaseByProject[project.id] ?? []
 
 export const technologyOptions = ['2D', '3D', 'Web', 'WebGPU', 'Rust', 'C#', 'Python', '程序化', '多人', 'CC0', 'AI', '体素', 'Blender', 'Godot']
 export const deploymentOptions = [

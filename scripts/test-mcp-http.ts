@@ -8,7 +8,8 @@ const transport = new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${
 await client.connect(transport)
 const tools = await client.listTools()
 const result = await client.callTool({ name: 'atlas.get_project', arguments: { id: 'godot' } })
+const projectPayload = JSON.parse((result.content?.[0] as { text: string }).text)
 
-if (tools.tools.length < 3 || !result.content?.length) throw new Error('MCP HTTP smoke test failed')
-console.log(`MCP HTTP tools=${tools.tools.length} get_project=ok`)
+if (tools.tools.length < 3 || !result.content?.length || !Array.isArray(projectPayload.showcases)) throw new Error('MCP HTTP smoke test failed')
+console.log(`MCP HTTP tools=${tools.tools.length} get_project=ok showcases=ok`)
 await client.close()

@@ -75,7 +75,7 @@ export function createAtlasServer() {
 
   server.registerTool('atlas.get_project', {
     title: 'Get an Atlas project',
-    description: 'Get a single project record by its stable Atlas id.',
+    description: 'Get a single project record by its stable Atlas id, including related games, demos, showcases, and launch links.',
     inputSchema: { id: z.string().describe('Stable project id, for example godot or threejs') },
   }, async ({ id }) => {
     const project = projects.find((item) => item.id === id)

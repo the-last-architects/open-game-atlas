@@ -7,6 +7,14 @@ export type LaunchOption = {
   description: string
 }
 
+export type ProjectShowcase = {
+  name: string
+  kind: 'game' | 'demo' | 'showcase'
+  url: string
+  note?: string
+  stack?: string[]
+}
+
 export type Project = {
   id: string
   name: string
@@ -34,4 +42,5 @@ export type Project = {
   cover?: string
   coverSource?: string
   launches?: LaunchOption[]
+  showcases?: ProjectShowcase[]
 }
