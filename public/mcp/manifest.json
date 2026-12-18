@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "open-game-atlas",
+  "displayName": "Open Game Atlas",
+  "description": "Discover open-source game development projects through a structured catalog.",
+  "transport": "stdio-or-streamable-http",
+  "catalog": "/api/projects.json",
+  "tools": [
+    {
+      "name": "atlas.list_projects",
+      "description": "List projects with optional category, technology, deployment, license, and text filters."
+    },
+    {
+      "name": "atlas.get_project",
+      "description": "Get one project by its stable id."
+    },
+    {
+      "name": "atlas.recommend",
+      "description": "Recommend a small stack of compatible projects for a game brief."
+    }
+  ]
+}

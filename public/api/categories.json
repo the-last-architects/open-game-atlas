@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "0.1.0",
+  "categories": [
+    {
+      "id": "all",
+      "label": "全部项目",
+      "description": "浏览整个开源游戏栈"
+    },
+    {
+      "id": "engines",
+      "label": "游戏引擎",
+      "description": "从 2D 到 3D 的运行时与编辑器"
+    },
+    {
+      "id": "tools",
+      "label": "创作工具",
+      "description": "建模、关卡、动画与内容管线"
+    },
+    {
+      "id": "assets",
+      "label": "资产资源",
+      "description": "可直接用于项目的模型、材质与声音"
+    },
+    {
+      "id": "worlds",
+      "label": "世界与模拟",
+      "description": "开放世界、体素与程序化生成"
+    },
+    {
+      "id": "infra",
+      "label": "联机与基础设施",
+      "description": "服务器、同步、部署与可观测性"
+    },
+    {
+      "id": "ai",
+      "label": "AI 工作流",
+      "description": "让 AI 更好地理解和构建游戏"
+    }
+  ],
+  "technologyOptions": [
+    "2D",
+    "3D",
+    "Web",
+    "WebGPU",
+    "Rust",
+    "C#",
+    "Python",
+    "程序化",
+    "多人",
+    "CC0"
+  ],
+  "deploymentOptions": [
+    {
+      "id": "web",
+      "label": "Web / 浏览器"
+    },
+    {
+      "id": "desktop",
+      "label": "桌面端"
+    },
+    {
+      "id": "mobile",
+      "label": "移动端"
+    },
+    {
+      "id": "server",
+      "label": "服务器"
+    }
+  ]
+}

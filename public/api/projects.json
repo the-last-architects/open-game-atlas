@@ -1,0 +1,697 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "open-game-atlas",
+  "title": "Open Game Atlas project catalog",
+  "description": "A human- and agent-friendly directory of open-source game development projects.",
+  "snapshot": "2026-12-18",
+  "count": 14,
+  "projects": [
+    {
+      "id": "godot",
+      "name": "Godot Engine",
+      "mark": "GD",
+      "tagline": "自由、完整、属于你的游戏引擎",
+      "description": "一套成熟的开源 2D/3D 游戏引擎，拥有场景系统、脚本、动画、物理、编辑器和跨平台导出。",
+      "category": "engines",
+      "categoryLabel": "游戏引擎",
+      "accent": "#7cc7ff",
+      "status": "active",
+      "license": "MIT",
+      "stars": "96k",
+      "updated": "持续更新",
+      "repository": "https://github.com/godotengine/godot",
+      "docs": "https://docs.godotengine.org/",
+      "homepage": "https://godotengine.org/",
+      "tags": [
+        "全能引擎",
+        "开箱即用",
+        "GDScript"
+      ],
+      "technologies": [
+        "2D",
+        "3D",
+        "Web",
+        "C#",
+        "GDScript"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web",
+        "Mobile"
+      ],
+      "setup": "下载安装包即可开始",
+      "highlights": [
+        "完整编辑器体验",
+        "Forward+ / Mobile / Compatibility 渲染器",
+        "一键导出多平台"
+      ],
+      "useCases": [
+        "独立游戏",
+        "工具型游戏",
+        "教育与原型"
+      ],
+      "deployment": [
+        "desktop",
+        "web",
+        "mobile"
+      ],
+      "featured": true
+    },
+    {
+      "id": "bevy",
+      "name": "Bevy",
+      "mark": "BV",
+      "tagline": "用 Rust 构建数据驱动的游戏",
+      "description": "以 ECS 为核心、面向现代 GPU 的 Rust 游戏引擎，适合需要性能和可组合架构的团队。",
+      "category": "engines",
+      "categoryLabel": "游戏引擎",
+      "accent": "#e993ff",
+      "status": "rising",
+      "license": "MIT / Apache-2.0",
+      "stars": "41k",
+      "updated": "活跃开发",
+      "repository": "https://github.com/bevyengine/bevy",
+      "docs": "https://bevyengine.org/learn/",
+      "homepage": "https://bevyengine.org/",
+      "tags": [
+        "Rust",
+        "ECS",
+        "数据驱动"
+      ],
+      "technologies": [
+        "3D",
+        "Rust",
+        "WebGPU",
+        "ECS"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "setup": "cargo add bevy",
+      "highlights": [
+        "模块化 ECS",
+        "现代渲染管线",
+        "强类型工程体验"
+      ],
+      "useCases": [
+        "性能敏感游戏",
+        "模拟器",
+        "技术原型"
+      ],
+      "deployment": [
+        "desktop",
+        "web"
+      ],
+      "featured": true
+    },
+    {
+      "id": "o3de",
+      "name": "Open 3D Engine",
+      "mark": "O3",
+      "tagline": "面向大型世界的开放式 3D 引擎",
+      "description": "Apache 2.0 许可的 AAA 级 3D 引擎，提供实体组件、材质、地形、网络和大型场景工具链。",
+      "category": "engines",
+      "categoryLabel": "游戏引擎",
+      "accent": "#ffb86b",
+      "status": "active",
+      "license": "Apache-2.0",
+      "stars": "8.8k",
+      "updated": "活跃开发",
+      "repository": "https://github.com/o3de/o3de",
+      "docs": "https://www.o3de.org/docs/",
+      "homepage": "https://www.o3de.org/",
+      "tags": [
+        "AAA",
+        "大世界",
+        "开放治理"
+      ],
+      "technologies": [
+        "3D",
+        "C++",
+        "PhysX",
+        "Vulkan"
+      ],
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "setup": "下载 SDK 与 Project Manager",
+      "highlights": [
+        "高质量实时渲染",
+        "可插拔 Gem 架构",
+        "大型项目工作流"
+      ],
+      "useCases": [
+        "开放世界",
+        "仿真训练",
+        "高保真可视化"
+      ],
+      "deployment": [
+        "desktop",
+        "server"
+      ]
+    },
+    {
+      "id": "stride",
+      "name": "Stride",
+      "mark": "ST",
+      "tagline": "C# 驱动的开源 2D/3D 引擎",
+      "description": "面向 .NET 开发者的现代游戏引擎，平衡编辑器效率、PBR 渲染与可维护的 C# 代码。",
+      "category": "engines",
+      "categoryLabel": "游戏引擎",
+      "accent": "#94e9c2",
+      "status": "active",
+      "license": "MIT",
+      "stars": "8.1k",
+      "updated": "持续更新",
+      "repository": "https://github.com/stride3d/stride",
+      "docs": "https://doc.stride3d.net/",
+      "homepage": "https://www.stride3d.net/",
+      "tags": [
+        "C#",
+        ".NET",
+        "PBR"
+      ],
+      "technologies": [
+        "3D",
+        "C#",
+        "Direct3D",
+        "Vulkan"
+      ],
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "setup": "dotnet new stride",
+      "highlights": [
+        "熟悉的 .NET 生态",
+        "物理与动画工具",
+        "自定义渲染管线"
+      ],
+      "useCases": [
+        "桌面游戏",
+        "交互展示",
+        "C# 原型"
+      ],
+      "deployment": [
+        "desktop"
+      ]
+    },
+    {
+      "id": "gdevelop",
+      "name": "GDevelop",
+      "mark": "GD",
+      "tagline": "不用写代码，也能把想法做成游戏",
+      "description": "面向创作者的开源 no-code 游戏制作工具，用事件系统、可视化编辑器和模板降低创作门槛。",
+      "category": "tools",
+      "categoryLabel": "创作工具",
+      "accent": "#ffe07d",
+      "status": "active",
+      "license": "MIT",
+      "stars": "7.3k",
+      "updated": "持续更新",
+      "repository": "https://github.com/4ian/GDevelop",
+      "docs": "https://wiki.gdevelop.io/",
+      "homepage": "https://gdevelop.io/",
+      "tags": [
+        "No-code",
+        "2D",
+        "模板丰富"
+      ],
+      "technologies": [
+        "2D",
+        "Web",
+        "TypeScript",
+        "事件系统"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web",
+        "Mobile"
+      ],
+      "setup": "下载桌面版或直接使用 Web 版",
+      "highlights": [
+        "事件表逻辑",
+        "丰富的扩展生态",
+        "直接导出 Web 与移动端"
+      ],
+      "useCases": [
+        "快速原型",
+        "教学",
+        "小游戏"
+      ],
+      "deployment": [
+        "desktop",
+        "web",
+        "mobile"
+      ],
+      "featured": true
+    },
+    {
+      "id": "blender",
+      "name": "Blender",
+      "mark": "BL",
+      "tagline": "把世界建模、动画化，再带进你的引擎",
+      "description": "覆盖建模、雕刻、材质、动画、合成和渲染的完整 3D 内容创作套件，是游戏资产管线的核心工具。",
+      "category": "tools",
+      "categoryLabel": "创作工具",
+      "accent": "#ff976f",
+      "status": "active",
+      "license": "GPL-3.0",
+      "stars": "41k",
+      "updated": "持续更新",
+      "repository": "https://github.com/blender/blender",
+      "docs": "https://docs.blender.org/",
+      "homepage": "https://www.blender.org/",
+      "tags": [
+        "建模",
+        "动画",
+        "程序化"
+      ],
+      "technologies": [
+        "3D",
+        "Python",
+        "Geometry Nodes",
+        "Cycles"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "setup": "下载安装包或使用包管理器",
+      "highlights": [
+        "程序化几何节点",
+        "Python 自动化",
+        "多种渲染器与导出格式"
+      ],
+      "useCases": [
+        "角色与道具",
+        "场景搭建",
+        "动画与预渲染"
+      ],
+      "deployment": [
+        "desktop"
+      ],
+      "featured": true
+    },
+    {
+      "id": "armory",
+      "name": "Armory3D",
+      "mark": "A3",
+      "tagline": "Blender 里的一套开源游戏引擎",
+      "description": "将 Blender 作为创作入口的开源引擎，支持逻辑节点、实时渲染与多平台导出。",
+      "category": "tools",
+      "categoryLabel": "创作工具",
+      "accent": "#9eb6ff",
+      "status": "experimental",
+      "license": "Zlib",
+      "stars": "2.4k",
+      "updated": "社区维护",
+      "repository": "https://github.com/armory3d/armory",
+      "docs": "https://armory3d.org/manual/",
+      "homepage": "https://armory3d.org/",
+      "tags": [
+        "Blender",
+        "节点",
+        "跨平台"
+      ],
+      "technologies": [
+        "3D",
+        "Haxe",
+        "Kha",
+        "WebGPU"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "setup": "克隆仓库并启用 Blender 插件",
+      "highlights": [
+        "在 Blender 内完成游戏逻辑",
+        "Kha 跨平台后端",
+        "可导出 Web"
+      ],
+      "useCases": [
+        "实时展示",
+        "实验性游戏",
+        "艺术家工作流"
+      ],
+      "deployment": [
+        "desktop",
+        "web"
+      ]
+    },
+    {
+      "id": "phaser",
+      "name": "Phaser",
+      "mark": "PH",
+      "tagline": "浏览器里的快节奏 2D 游戏框架",
+      "description": "成熟的 HTML5 游戏框架，拥有精灵、物理、输入、音频、场景和移动端适配能力。",
+      "category": "engines",
+      "categoryLabel": "游戏引擎",
+      "accent": "#a5dcff",
+      "status": "active",
+      "license": "MIT",
+      "stars": "38k",
+      "updated": "持续更新",
+      "repository": "https://github.com/phaserjs/phaser",
+      "docs": "https://newdocs.phaser.io/",
+      "homepage": "https://phaser.io/",
+      "tags": [
+        "HTML5",
+        "2D",
+        "JavaScript"
+      ],
+      "technologies": [
+        "2D",
+        "JavaScript",
+        "WebGL",
+        "Canvas"
+      ],
+      "platforms": [
+        "Web",
+        "Mobile"
+      ],
+      "setup": "npm create @phaserjs/game@latest",
+      "highlights": [
+        "启动速度快",
+        "丰富的例子与插件",
+        "适合嵌入网页"
+      ],
+      "useCases": [
+        "网页小游戏",
+        "互动叙事",
+        "教育应用"
+      ],
+      "deployment": [
+        "web",
+        "mobile"
+      ]
+    },
+    {
+      "id": "playcanvas",
+      "name": "PlayCanvas Engine",
+      "mark": "PC",
+      "tagline": "WebGPU 时代的可分享 3D 引擎",
+      "description": "面向浏览器的高性能 3D 引擎，适合做可分享的互动体验、游戏和实时产品展示。",
+      "category": "engines",
+      "categoryLabel": "游戏引擎",
+      "accent": "#98e5d7",
+      "status": "active",
+      "license": "MIT",
+      "stars": "13.3k",
+      "updated": "持续更新",
+      "repository": "https://github.com/playcanvas/engine",
+      "docs": "https://developer.playcanvas.com/",
+      "homepage": "https://playcanvas.com/",
+      "tags": [
+        "WebGPU",
+        "实时 3D",
+        "浏览器"
+      ],
+      "technologies": [
+        "3D",
+        "WebGPU",
+        "WebGL",
+        "JavaScript"
+      ],
+      "platforms": [
+        "Web",
+        "Mobile"
+      ],
+      "setup": "npm install playcanvas",
+      "highlights": [
+        "无需安装即可体验",
+        "现代材质与光照",
+        "编辑器和引擎可分开使用"
+      ],
+      "useCases": [
+        "Web 游戏",
+        "产品展示",
+        "多人体验"
+      ],
+      "deployment": [
+        "web",
+        "mobile"
+      ],
+      "featured": true
+    },
+    {
+      "id": "luanti",
+      "name": "Luanti",
+      "mark": "LU",
+      "tagline": "可扩展的体素世界与多人沙盒",
+      "description": "以 Lua 为主要扩展语言的开源体素游戏平台，适合搭建社区服务器、沙盒和教育世界。",
+      "category": "worlds",
+      "categoryLabel": "世界与模拟",
+      "accent": "#b8ec86",
+      "status": "active",
+      "license": "LGPL-3.0",
+      "stars": "11k",
+      "updated": "持续更新",
+      "repository": "https://github.com/luanti-org/luanti",
+      "docs": "https://docs.luanti.org/",
+      "homepage": "https://www.luanti.org/",
+      "tags": [
+        "体素",
+        "沙盒",
+        "多人"
+      ],
+      "technologies": [
+        "3D",
+        "C++",
+        "Lua",
+        "体素"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android"
+      ],
+      "setup": "下载客户端或构建服务器",
+      "highlights": [
+        "服务端模组生态",
+        "轻量客户端",
+        "可自定义规则与世界"
+      ],
+      "useCases": [
+        "多人沙盒",
+        "教育世界",
+        "程序化地形"
+      ],
+      "deployment": [
+        "desktop",
+        "mobile",
+        "server"
+      ]
+    },
+    {
+      "id": "kenney",
+      "name": "Kenney Assets",
+      "mark": "KN",
+      "tagline": "给原型一个立刻可用的视觉起点",
+      "description": "大量 CC0 许可的 2D、3D、UI 和音频资源，适合快速原型、教学项目和独立开发。",
+      "category": "assets",
+      "categoryLabel": "资产资源",
+      "accent": "#ffd36e",
+      "status": "active",
+      "license": "CC0",
+      "stars": "4.9k",
+      "updated": "持续增加",
+      "repository": "https://github.com/KenneyNL/Assets",
+      "docs": "https://kenney.nl/assets",
+      "homepage": "https://kenney.nl/",
+      "tags": [
+        "CC0",
+        "原型",
+        "2D / 3D"
+      ],
+      "technologies": [
+        "2D",
+        "3D",
+        "UI",
+        "Audio"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web",
+        "Mobile"
+      ],
+      "setup": "下载资源包并导入引擎",
+      "highlights": [
+        "许可证简单清晰",
+        "风格统一",
+        "适合原型验证"
+      ],
+      "useCases": [
+        "快速原型",
+        "Game Jam",
+        "教学样例"
+      ],
+      "deployment": [
+        "desktop",
+        "web",
+        "mobile"
+      ],
+      "featured": true
+    },
+    {
+      "id": "polyhaven",
+      "name": "Poly Haven",
+      "mark": "PH",
+      "tagline": "真实世界材质、HDRI 与模型的开放仓库",
+      "description": "提供高质量 CC0 HDRI、纹理和 3D 模型，适合打造自然、建筑与产品级场景。",
+      "category": "assets",
+      "categoryLabel": "资产资源",
+      "accent": "#d8b8ff",
+      "status": "active",
+      "license": "CC0",
+      "stars": "4.1k",
+      "updated": "持续增加",
+      "repository": "https://github.com/Poly-Haven/Poly-Haven",
+      "docs": "https://polyhaven.com/",
+      "homepage": "https://polyhaven.com/",
+      "tags": [
+        "HDRI",
+        "PBR",
+        "CC0"
+      ],
+      "technologies": [
+        "3D",
+        "PBR",
+        "Blender",
+        "glTF"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "setup": "按需下载或使用 API",
+      "highlights": [
+        "高质量扫描资产",
+        "PBR 工作流",
+        "开放许可可商用"
+      ],
+      "useCases": [
+        "环境美术",
+        "建筑可视化",
+        "材质研究"
+      ],
+      "deployment": [
+        "desktop",
+        "web"
+      ]
+    },
+    {
+      "id": "blenderproc",
+      "name": "BlenderProc",
+      "mark": "BP",
+      "tagline": "用 Python 批量生成可训练的 3D 世界",
+      "description": "面向合成数据与程序化场景的 Blender 管线，能够批量生成带标注的图像和 3D 数据。",
+      "category": "ai",
+      "categoryLabel": "AI 工作流",
+      "accent": "#ff9bb4",
+      "status": "active",
+      "license": "BSD-3-Clause",
+      "stars": "3.2k",
+      "updated": "持续更新",
+      "repository": "https://github.com/DLR-RM/BlenderProc",
+      "docs": "https://dlr-rm.github.io/BlenderProc/",
+      "homepage": "https://github.com/DLR-RM/BlenderProc",
+      "tags": [
+        "Python",
+        "合成数据",
+        "程序化"
+      ],
+      "technologies": [
+        "3D",
+        "Python",
+        "Blender",
+        "Computer Vision"
+      ],
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "setup": "pip install blenderproc",
+      "highlights": [
+        "可复现随机种子",
+        "自动标注",
+        "适合训练视觉模型"
+      ],
+      "useCases": [
+        "AI 训练数据",
+        "视觉研究",
+        "自动化资产管线"
+      ],
+      "deployment": [
+        "desktop",
+        "server"
+      ]
+    },
+    {
+      "id": "colyseus",
+      "name": "Colyseus",
+      "mark": "CO",
+      "tagline": "给多人游戏加上一层可靠的房间与同步",
+      "description": "Node.js 生态中的多人游戏服务器框架，提供房间、状态同步、匹配和客户端 SDK。",
+      "category": "infra",
+      "categoryLabel": "联机与基础设施",
+      "accent": "#91d9ff",
+      "status": "active",
+      "license": "MIT",
+      "stars": "7.3k",
+      "updated": "持续更新",
+      "repository": "https://github.com/colyseus/colyseus",
+      "docs": "https://docs.colyseus.io/",
+      "homepage": "https://colyseus.io/",
+      "tags": [
+        "多人",
+        "TypeScript",
+        "实时同步"
+      ],
+      "technologies": [
+        "Node.js",
+        "TypeScript",
+        "WebSocket",
+        "Web"
+      ],
+      "platforms": [
+        "Server",
+        "Web",
+        "Mobile"
+      ],
+      "setup": "npm create colyseus-app",
+      "highlights": [
+        "状态同步模型",
+        "房间生命周期",
+        "多平台客户端 SDK"
+      ],
+      "useCases": [
+        "实时对战",
+        "协作工具",
+        "多人沙盒"
+      ],
+      "deployment": [
+        "server",
+        "web",
+        "mobile"
+      ]
+    }
+  ]
+}

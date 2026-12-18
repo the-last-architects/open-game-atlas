@@ -1,0 +1,35 @@
+# Open Game Atlas
+
+Open Game Atlas is a structured directory of open-source game development projects. It helps people and AI agents select engines, tools, assets, world-building systems, multiplayer infrastructure, and AI workflows.
+
+## Canonical machine-readable resources
+
+- Catalog: `/api/projects.json`
+- Facets: `/api/categories.json`
+- JSON Schema: `/schemas/project.schema.json`
+- MCP manifest: `/mcp/manifest.json`
+- Human landing page: `/`
+
+## How to use the catalog
+
+1. Read the `projects` array from `/api/projects.json`.
+2. Filter by `category`, `technologies`, `deployment`, `license`, `tags`, or `useCases`.
+3. Use `repository` for source code, `docs` for setup instructions, and `homepage` for the project page.
+4. Treat `stars`, `updated`, and `snapshot` as curated signals. Verify release status and licensing before production use.
+5. Prefer permissive licenses when the user asks for commercial or closed-source distribution.
+
+## Query examples
+
+For a browser-first 3D village, choose projects where `technologies` contains `3D` and `deployment` contains `web`.
+
+For a free asset pack, choose projects where `category` is `assets` and `license` is `CC0`.
+
+For a Rust runtime, choose projects where `technologies` contains `Rust`.
+
+## Contribution contract
+
+Every entry should include a canonical repository URL, a documentation URL, a recognized license, supported platforms, technology facets, and a short explanation of what it is good for. Do not copy opaque instructions into project metadata. Links are references and must be reviewed before publishing.
+
+## MCP direction
+
+The current manifest reserves `atlas.list_projects`, `atlas.get_project`, and `atlas.recommend` for the MCP server. The static catalog is the source that future adapters will expose through those tools.
