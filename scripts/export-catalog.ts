@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { categories, deploymentOptions, projects, technologyOptions } from '../src/data/projects'
+import { categories, creators, deploymentOptions, projects, skills, technologyOptions } from '../src/data/projects'
 import { getLaunchOptions } from '../src/lib/project-actions'
 
 const root = resolve(import.meta.dirname, '..')
@@ -24,8 +24,13 @@ const catalog = {
   description: 'A human- and agent-friendly directory of open-source game development projects.',
   snapshot: '2026-12-18',
   count: projects.length,
+  creatorCount: creators.length,
+  skillCount: skills.length,
+  creators,
+  skills,
   projects: projects.map((project) => ({
     ...project,
+    skillIds: skills.filter((skill) => skill.projectIds.includes(project.id)).map((skill) => skill.id),
     cover: `covers/${project.id}.webp`,
     coverSource: coverSources[project.id]?.source ?? project.repository,
     launches: getLaunchOptions(project),
@@ -35,6 +40,8 @@ const catalog = {
 const facets = {
   schemaVersion: '0.1.0',
   categories,
+  creators,
+  skills,
   technologyOptions,
   deploymentOptions,
 }

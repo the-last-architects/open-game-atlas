@@ -2,7 +2,7 @@
   "schemaVersion": "0.2.0",
   "name": "open-game-atlas",
   "displayName": "Open Game Atlas",
-  "description": "Discover open-source game development projects through a structured catalog.",
+  "description": "Discover open-source game projects, creators, and reusable game-making skills through a structured catalog.",
   "transport": "stdio-or-streamable-http",
   "catalog": "https://the-last-architects.github.io/open-game-atlas/api/projects.json",
   "local": {
@@ -25,6 +25,22 @@
     {
       "name": "atlas.recommend",
       "description": "Recommend a small stack of compatible projects for a game brief."
+    },
+    {
+      "name": "atlas.list_creators",
+      "description": "List teams, foundations, and people connected to Atlas projects."
+    },
+    {
+      "name": "atlas.get_creator",
+      "description": "Get one creator with public links, projects, and works."
+    },
+    {
+      "name": "atlas.list_skills",
+      "description": "List reusable game-making skills and their supporting projects."
+    },
+    {
+      "name": "atlas.get_skill",
+      "description": "Get one skill with related projects and creators."
     }
   ]
 }

@@ -23,13 +23,15 @@ import {
   Search,
   Server,
   SlidersHorizontal,
+  Sparkles,
   Terminal,
+  Users,
   X,
   Zap,
 } from 'lucide-react'
-import { categories, deploymentOptions, projects, technologyOptions } from './data/projects'
+import { categories, creators, deploymentOptions, projects, skills, technologyOptions } from './data/projects'
 import { getAtlasDeployUrl, getLaunchOptions } from './lib/project-actions'
-import type { CategoryId, Project, ProjectShowcase } from './types'
+import type { CategoryId, Creator, Project, ProjectShowcase, Skill } from './types'
 
 type SortOption = 'relevance' | 'stars' | 'name'
 
@@ -127,6 +129,8 @@ const categoryIcon: Record<string, typeof Layers3> = {
   worlds: CircleDot,
   infra: Server,
   ai: Bot,
+  creators: Users,
+  skills: Sparkles,
 }
 
 const showcaseKindLabel: Record<ProjectShowcase['kind'], string> = {
@@ -139,10 +143,13 @@ function App() {
   const [theme] = useState<AtlasTheme>(pickAtlasTheme)
   const [query, setQuery] = useState('')
   const [activeCategory, setActiveCategory] = useState<'all' | CategoryId>('all')
+  const [activeSection, setActiveSection] = useState<'projects' | 'creators' | 'skills'>('projects')
   const [technology, setTechnology] = useState<string | null>(null)
   const [deployment, setDeployment] = useState<string | null>(null)
   const [sort, setSort] = useState<SortOption>('relevance')
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
+  const [selectedCreator, setSelectedCreator] = useState<Creator | null>(null)
+  const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null)
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
@@ -158,6 +165,8 @@ function App() {
       }
       if (event.key === 'Escape') {
         setSelectedProject(null)
+        setSelectedCreator(null)
+        setSelectedSkill(null)
         setMobileNavOpen(false)
       }
     }
@@ -192,7 +201,20 @@ function App() {
     })
   }, [activeCategory, deployment, query, sort, technology])
 
+  const filteredCreators = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase()
+    if (!normalizedQuery) return creators
+    return creators.filter((creator) => [creator.name, creator.bio, ...creator.links.map((link) => link.label), ...creator.works.map((work) => work.name)].join(' ').toLowerCase().includes(normalizedQuery))
+  }, [query])
+
+  const filteredSkills = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase()
+    if (!normalizedQuery) return skills
+    return skills.filter((skill) => [skill.name, skill.description, ...skill.tools].join(' ').toLowerCase().includes(normalizedQuery))
+  }, [query])
+
   const featuredProjects = useMemo(() => projects.filter((project) => project.featured), [])
+  const leadProject = featuredProjects[0] ?? projects[0]
 
   const activeFilterCount = Number(Boolean(technology)) + Number(Boolean(deployment))
 
@@ -210,7 +232,14 @@ function App() {
   }
 
   const selectCategory = (category: 'all' | CategoryId) => {
+    setActiveSection('projects')
     setActiveCategory(category)
+    setMobileNavOpen(false)
+    window.requestAnimationFrame(() => document.getElementById('explore')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }
+
+  const selectSection = (section: 'creators' | 'skills') => {
+    setActiveSection(section)
     setMobileNavOpen(false)
     window.requestAnimationFrame(() => document.getElementById('explore')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   }
@@ -236,12 +265,12 @@ function App() {
           <p>一张地图，找到你的游戏栈。</p>
         </div>
 
-        <nav className="category-nav" aria-label="项目分类">
+        <nav className="category-nav" aria-label="目录导航">
           <div className="nav-label">Explore</div>
           {categories.map((category) => {
             const Icon = categoryIcon[category.id]
             const count = category.id === 'all' ? projects.length : projects.filter((project) => project.category === category.id).length
-            const isActive = activeCategory === category.id
+            const isActive = activeSection === 'projects' && activeCategory === category.id
             return (
               <button
                 key={category.id}
@@ -256,9 +285,18 @@ function App() {
               </button>
             )
           })}
+          <div className="nav-divider" />
+          <button className={`category-link ${activeSection === 'creators' ? 'category-link--active' : ''}`} style={{ '--category-accent': '#8fe6d4' } as CSSProperties} onClick={() => selectSection('creators')} aria-current={activeSection === 'creators' ? 'page' : undefined} title={sidebarCollapsed ? '创作者' : undefined}>
+            <span className="category-link__left"><Users size={16} strokeWidth={activeSection === 'creators' ? 2.2 : 1.8} /><span>创作者</span></span>
+            <span className="category-count">{creators.length.toString().padStart(2, '0')}</span>
+          </button>
+          <button className={`category-link ${activeSection === 'skills' ? 'category-link--active' : ''}`} style={{ '--category-accent': '#f1b6ff' } as CSSProperties} onClick={() => selectSection('skills')} aria-current={activeSection === 'skills' ? 'page' : undefined} title={sidebarCollapsed ? 'Skills' : undefined}>
+            <span className="category-link__left"><Sparkles size={16} strokeWidth={activeSection === 'skills' ? 2.2 : 1.8} /><span>Skills</span></span>
+            <span className="category-count">{skills.length.toString().padStart(2, '0')}</span>
+          </button>
         </nav>
 
-        <FilterPanel
+        {activeSection === 'projects' && <FilterPanel
           sidebar
           open
           technology={technology}
@@ -266,7 +304,7 @@ function App() {
           setTechnology={setTechnology}
           setDeployment={setDeployment}
           clearFilters={clearFilters}
-        />
+        />}
 
         <div className="sidebar-spacer" />
         <div className="sidebar-bottom">
@@ -289,15 +327,20 @@ function App() {
 
         <main>
           <section className="hero section-pad" aria-labelledby="hero-title">
-            <div className="hero-grid">
-              <div className="hero-copy">
-                <h1 id="hero-title">好项目，<span>组成好游戏。</span></h1>
-                <p className="hero-description">找到你的游戏栈。</p>
-                <div className="hero-actions">
-                  <button className="button button--lime" onClick={() => document.getElementById('explore')?.scrollIntoView({ behavior: 'smooth' })}>探索 <ArrowUpRight size={14} /></button>
-                </div>
+            <div className="hero-stage">
+              <div className="hero-stage__visual" style={{ backgroundImage: `url("${coverPath(leadProject)}")` }}>
+                <div className="hero-stage__wash" />
+                <div className="hero-stage__meta"><span>NOW IN VIEW</span><span>{leadProject.categoryLabel}</span></div>
+                <span className="hero-stage__folio">01 / {featuredProjects.length.toString().padStart(2, '0')}</span>
               </div>
-              <div className="hero-mosaic" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /><span /><span /></div>
+              <div className="hero-stage__copy">
+                <div>
+                  <div className="eyebrow"><span className="eyebrow-line" /> OPEN GAME ATLAS</div>
+                  <h1 id="hero-title">好项目，<span>组成好游戏。</span></h1>
+                  <p className="hero-description">找到你的游戏栈。</p>
+                </div>
+                <div className="hero-stage__footer"><span>{leadProject.name} / {leadProject.license}</span><button className="button button--lime" onClick={() => document.getElementById('explore')?.scrollIntoView({ behavior: 'smooth' })}>探索目录 <ArrowUpRight size={14} /></button></div>
+              </div>
             </div>
 
             <div className="search-command" role="search">
@@ -336,40 +379,47 @@ function App() {
           <section className="explorer section-pad" id="explore" aria-labelledby="explorer-title">
             <div className="section-heading">
               <div>
-                <div className="eyebrow"><span className="eyebrow-line" /> DIRECTORY</div>
-                <h2 id="explorer-title">选择你的栈</h2>
+                <div className="eyebrow"><span className="eyebrow-line" /> {activeSection === 'projects' ? 'DIRECTORY' : activeSection === 'creators' ? 'CREATORS' : 'SKILLS'}</div>
+                <h2 id="explorer-title">{activeSection === 'projects' ? '选择你的栈' : activeSection === 'creators' ? '认识创作者' : '按能力找项目'}</h2>
               </div>
-              <div className="heading-meta"><span className="live-dot" /> {filteredProjects.length} 项目</div>
+              <div className="heading-meta"><span className="live-dot" /> {activeSection === 'projects' ? `${filteredProjects.length} 项目` : activeSection === 'creators' ? `${filteredCreators.length} 创作者` : `${filteredSkills.length} skills`}</div>
             </div>
-            <div className="explorer-toolbar">
-              <button className={`filter-toggle ${filtersOpen ? 'filter-toggle--active' : ''}`} onClick={() => setFiltersOpen(!filtersOpen)}><Filter size={15} /> 筛选 {activeFilterCount > 0 && <span>{activeFilterCount}</span>}</button>
-              <div className="active-pills">
-                {technology && <button className="active-pill" onClick={() => setTechnology(null)}>{technology} <X size={12} /></button>}
-                {deployment && <button className="active-pill" onClick={() => setDeployment(null)}>{deploymentOptions.find((option) => option.id === deployment)?.label} <X size={12} /></button>}
-                {(technology || deployment || query) && <button className="clear-button" onClick={clearFilters}>清除全部</button>}
-              </div>
-              <label className="sort-select"><span>排序</span><select value={sort} onChange={(event) => setSort(event.target.value as SortOption)}><option value="relevance">推荐优先</option><option value="stars">社区热度</option><option value="name">名称 A–Z</option></select><ChevronDown size={14} /></label>
-            </div>
-
-            <div className="explorer-body">
-              <FilterPanel
-                open={filtersOpen}
-                technology={technology}
-                deployment={deployment}
-                setTechnology={setTechnology}
-                setDeployment={setDeployment}
-                clearFilters={clearFilters}
-              />
-              <div className="projects-pane">
-                {filteredProjects.length > 0 ? (
-                  <div className="project-grid project-grid--matrix">
-                    {filteredProjects.map((project) => <ProjectCard key={project.id} project={project} onOpen={() => setSelectedProject(project)} />)}
+            {activeSection === 'projects' ? (
+              <>
+                <div className="explorer-toolbar">
+                  <button className={`filter-toggle ${filtersOpen ? 'filter-toggle--active' : ''}`} onClick={() => setFiltersOpen(!filtersOpen)}><Filter size={15} /> 筛选 {activeFilterCount > 0 && <span>{activeFilterCount}</span>}</button>
+                  <div className="active-pills">
+                    {technology && <button className="active-pill" onClick={() => setTechnology(null)}>{technology} <X size={12} /></button>}
+                    {deployment && <button className="active-pill" onClick={() => setDeployment(null)}>{deploymentOptions.find((option) => option.id === deployment)?.label} <X size={12} /></button>}
+                    {(technology || deployment || query) && <button className="clear-button" onClick={clearFilters}>清除全部</button>}
                   </div>
-                ) : (
-                  <div className="empty-state"><span className="empty-icon"><Search size={20} /></span><h3>没有匹配项目</h3><p>换个关键词，继续探索。</p><button className="button button--outline" onClick={clearFilters}>清除</button></div>
-                )}
-              </div>
-            </div>
+                  <label className="sort-select"><span>排序</span><select value={sort} onChange={(event) => setSort(event.target.value as SortOption)}><option value="relevance">推荐优先</option><option value="stars">社区热度</option><option value="name">名称 A–Z</option></select><ChevronDown size={14} /></label>
+                </div>
+                <div className="explorer-body">
+                  <FilterPanel
+                    open={filtersOpen}
+                    technology={technology}
+                    deployment={deployment}
+                    setTechnology={setTechnology}
+                    setDeployment={setDeployment}
+                    clearFilters={clearFilters}
+                  />
+                  <div className="projects-pane">
+                    {filteredProjects.length > 0 ? (
+                      <div className="project-grid project-grid--matrix">
+                        {filteredProjects.map((project) => <ProjectCard key={project.id} project={project} onOpen={() => setSelectedProject(project)} />)}
+                      </div>
+                    ) : (
+                      <div className="empty-state"><span className="empty-icon"><Search size={20} /></span><h3>没有匹配项目</h3><p>换个关键词，继续探索。</p><button className="button button--outline" onClick={clearFilters}>清除</button></div>
+                    )}
+                  </div>
+                </div>
+              </>
+            ) : activeSection === 'creators' ? (
+              <CreatorDirectory creators={filteredCreators} onOpen={setSelectedCreator} />
+            ) : (
+              <SkillDirectory skills={filteredSkills} onOpen={setSelectedSkill} />
+            )}
           </section>
 
           <section className="ai-access section-pad" id="ai-access" aria-labelledby="ai-title">
@@ -395,7 +445,9 @@ function App() {
         </main>
       </div>
 
-      {selectedProject && <DetailDrawer project={selectedProject} onClose={() => setSelectedProject(null)} />}
+      {selectedProject && <DetailDrawer project={selectedProject} onClose={() => setSelectedProject(null)} onOpenCreator={(creator) => { setSelectedProject(null); setSelectedCreator(creator) }} />}
+      {selectedCreator && <CreatorDrawer creator={selectedCreator} onClose={() => setSelectedCreator(null)} onOpenProject={(project) => { setSelectedCreator(null); setSelectedProject(project) }} />}
+      {selectedSkill && <SkillDrawer skill={selectedSkill} onClose={() => setSelectedSkill(null)} onOpenProject={(project) => { setSelectedSkill(null); setSelectedProject(project) }} />}
     </div>
   )
 }
@@ -417,11 +469,16 @@ function FilterPanel({
   setDeployment: (value: string | null) => void
   clearFilters: () => void
 }) {
+  const [sidebarExpanded, setSidebarExpanded] = useState(false)
+  const panelOpen = sidebar ? sidebarExpanded : open
+
   return (
-    <div className={`filter-panel ${sidebar ? 'filter-panel--sidebar' : ''} ${open ? 'filter-panel--open' : ''}`} aria-label="项目筛选">
-      <div className="filter-panel__heading"><span>筛选</span><button onClick={clearFilters}>重置</button></div>
-      <div className="filter-group"><span className="filter-label">TECHNOLOGY</span><div className="filter-options">{technologyOptions.map((option) => <button key={option} className={`filter-option ${technology === option ? 'filter-option--active' : ''}`} onClick={() => setTechnology(technology === option ? null : option)}><span className="filter-check">{technology === option && <Check size={11} />}</span>{option}</button>)}</div></div>
-      <div className="filter-group"><span className="filter-label">CAN RUN ON</span><div className="filter-options">{deploymentOptions.map((option) => <button key={option.id} className={`filter-option ${deployment === option.id ? 'filter-option--active' : ''}`} onClick={() => setDeployment(deployment === option.id ? null : option.id)}><span className="filter-check">{deployment === option.id && <Check size={11} />}</span>{option.label}</button>)}</div></div>
+    <div className={`filter-panel ${sidebar ? 'filter-panel--sidebar' : ''} ${panelOpen ? 'filter-panel--open' : ''} ${sidebarExpanded ? 'filter-panel--sidebar-open' : ''}`} aria-label="项目筛选">
+      <div className="filter-panel__heading"><button className="filter-panel__toggle" onClick={() => sidebar && setSidebarExpanded(!sidebarExpanded)} aria-expanded={sidebar ? sidebarExpanded : open}><span>筛选</span>{sidebar && <ChevronDown size={13} />}</button><button onClick={clearFilters}>重置</button></div>
+      <div className="filter-panel__body">
+        <div className="filter-group"><span className="filter-label">TECHNOLOGY</span><div className="filter-options">{technologyOptions.map((option) => <button key={option} className={`filter-option ${technology === option ? 'filter-option--active' : ''}`} onClick={() => setTechnology(technology === option ? null : option)}><span className="filter-check">{technology === option && <Check size={11} />}</span>{option}</button>)}</div></div>
+        <div className="filter-group"><span className="filter-label">CAN RUN ON</span><div className="filter-options">{deploymentOptions.map((option) => <button key={option.id} className={`filter-option ${deployment === option.id ? 'filter-option--active' : ''}`} onClick={() => setDeployment(deployment === option.id ? null : option.id)}><span className="filter-check">{deployment === option.id && <Check size={11} />}</span>{option.label}</button>)}</div></div>
+      </div>
     </div>
   )
 }
@@ -456,14 +513,51 @@ function FeaturedCard({ project, onOpen }: { project: Project; onOpen: () => voi
   )
 }
 
-function DetailDrawer({ project, onClose }: { project: Project; onClose: () => void }) {
+function CreatorDirectory({ creators, onOpen }: { creators: Creator[]; onOpen: (creator: Creator) => void }) {
+  return (
+    <div className="catalog-grid catalog-grid--creators">
+      {creators.length ? creators.map((creator) => (
+        <article className="catalog-card creator-card" key={creator.id} style={{ '--card-accent': creator.accent } as CSSProperties}>
+          <button className="catalog-card__button" onClick={() => onOpen(creator)} aria-label={`查看 ${creator.name}`}>
+            <div className="catalog-card__top"><span className="project-mark" style={{ background: creator.accent }}>{creator.mark}</span><span className="catalog-card__type">{creator.type.toUpperCase()}</span></div>
+            <div className="catalog-card__body"><h3>{creator.name}</h3><p>{creator.bio}</p></div>
+            <div className="catalog-card__footer"><span>{creator.projectIds.length} 个项目</span><span>{creator.links.map((link) => link.label).join(' · ')}</span><ArrowUpRight size={14} /></div>
+          </button>
+        </article>
+      )) : <EmptyDirectory label="没有匹配创作者" />}
+    </div>
+  )
+}
+
+function SkillDirectory({ skills, onOpen }: { skills: Skill[]; onOpen: (skill: Skill) => void }) {
+  return (
+    <div className="catalog-grid catalog-grid--skills">
+      {skills.length ? skills.map((skill) => (
+        <article className="catalog-card skill-card" key={skill.id} style={{ '--card-accent': skill.accent } as CSSProperties}>
+          <button className="catalog-card__button" onClick={() => onOpen(skill)} aria-label={`查看 ${skill.name}`}>
+            <div className="catalog-card__top"><span className="skill-mark" style={{ color: skill.accent, borderColor: skill.accent }}>{skill.mark}</span><span className="catalog-card__type">{skill.projectIds.length} PROJECTS</span></div>
+            <div className="catalog-card__body"><h3>{skill.name}</h3><p>{skill.description}</p></div>
+            <div className="catalog-card__footer"><span>{skill.tools.slice(0, 2).join(' · ')}</span><ArrowUpRight size={14} /></div>
+          </button>
+        </article>
+      )) : <EmptyDirectory label="没有匹配 skill" />}
+    </div>
+  )
+}
+
+function EmptyDirectory({ label }: { label: string }) {
+  return <div className="empty-state"><span className="empty-icon"><Search size={20} /></span><h3>{label}</h3><p>换个关键词，继续探索。</p></div>
+}
+
+function DetailDrawer({ project, onClose, onOpenCreator }: { project: Project; onClose: () => void; onOpenCreator?: (creator: Creator) => void }) {
   const launchOptions = getLaunchOptions(project)
+  const projectCreators = (project.creatorIds ?? []).map((id) => creators.find((creator) => creator.id === id)).filter((creator): creator is Creator => Boolean(creator))
 
   return (
     <div className="drawer-layer" role="presentation">
       <button className="drawer-scrim" onClick={onClose} aria-label="关闭项目详情" />
       <aside className="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="detail-title">
-        <div className="detail-head"><div className="detail-cover" style={{ backgroundImage: `url("${coverPath(project)}")` }}><span className="project-mark project-mark--large" style={{ background: project.accent }}>{project.mark}</span></div><button className="icon-button" onClick={onClose} aria-label="关闭详情"><X size={18} /></button></div>
+        <div className="detail-head"><div className="detail-cover" style={{ backgroundImage: `url("${coverPath(project)}")` }}><span className="project-mark project-mark--large" style={{ background: project.accent }}>{project.mark}</span><button className="icon-button detail-close" onClick={onClose} aria-label="关闭详情"><X size={18} /></button></div></div>
         <div className="detail-content">
           <span className="eyebrow"><span className="eyebrow-line" /> {project.categoryLabel.toUpperCase()}</span>
           <h2 id="detail-title">{project.name}</h2>
@@ -501,11 +595,72 @@ function DetailDrawer({ project, onClose }: { project: Project; onClose: () => v
             ) : <p className="detail-empty">公开案例正在收录。</p>}
           </div>
           <div className="detail-section">
+            <span className="filter-label">CREATED BY</span>
+            {projectCreators.length ? (
+              <div className="creator-links">
+                {projectCreators.map((creator) => <button className="creator-link" key={creator.id} onClick={() => onOpenCreator?.(creator)}><span className="creator-link__mark" style={{ background: creator.accent }}>{creator.mark}</span><span>{creator.name}</span><ArrowUpRight size={13} /></button>)}
+              </div>
+            ) : <p className="detail-empty">创作者信息正在收录。</p>}
+          </div>
+          <div className="detail-section">
             <span className="filter-label">STACK</span>
             <div className="detail-usecases">{project.technologies.map((item) => <span key={item}>{item}</span>)}</div>
           </div>
         </div>
         <div className="detail-actions"><div className="launch-heading"><span>START HERE</span><strong>从这里开始</strong></div><div className="launch-grid">{launchOptions.map((option) => <a className={`launch-option launch-option--${option.id}`} key={option.id} href={option.href} target="_blank" rel="noreferrer"><span className="launch-option__icon">{option.id === 'codespaces' ? <Rocket size={15} /> : option.id === 'vercel' ? <Zap size={15} /> : option.id === 'browser' ? <Globe2 size={15} /> : <GitBranch size={15} />}</span><span><strong>{option.label}</strong><small>{option.description}</small></span><ArrowUpRight size={13} /></a>)}</div><a className="docs-link" href={project.docs} target="_blank" rel="noreferrer"><BookIcon /> 文档 <ExternalLink size={14} /></a><div className="setup-line"><Terminal size={14} /><code>{project.setup}</code><Copy size={13} /></div></div>
+      </aside>
+    </div>
+  )
+}
+
+function CreatorDrawer({ creator, onClose, onOpenProject }: { creator: Creator; onClose: () => void; onOpenProject?: (project: Project) => void }) {
+  const creatorProjects = creator.projectIds.map((id) => projects.find((project) => project.id === id)).filter((project): project is Project => Boolean(project))
+  const creatorGames = creatorProjects.flatMap((project) => (project.showcases ?? []).filter((showcase) => showcase.kind === 'game').map((showcase) => ({ ...showcase, projectName: project.name })))
+
+  return (
+    <div className="drawer-layer" role="presentation">
+      <button className="drawer-scrim" onClick={onClose} aria-label="关闭创作者详情" />
+      <aside className="detail-drawer profile-drawer" role="dialog" aria-modal="true" aria-labelledby="creator-title">
+        <div className="profile-head" style={{ '--profile-accent': creator.accent } as CSSProperties}><span className="profile-mark">{creator.mark}</span><button className="icon-button detail-close" onClick={onClose} aria-label="关闭详情"><X size={18} /></button></div>
+        <div className="detail-content">
+          <span className="eyebrow"><span className="eyebrow-line" /> {creator.type.toUpperCase()}</span>
+          <h2 id="creator-title">{creator.name}</h2>
+          <p className="detail-description profile-bio">{creator.bio}</p>
+          <div className="profile-links">{creator.links.map((link) => <a key={link.label} href={link.href} target="_blank" rel="noreferrer"><span>{link.label}</span><ArrowUpRight size={13} /></a>)}</div>
+          <div className="detail-section">
+            <span className="filter-label">PROJECTS / GAMES</span>
+            <div className="profile-projects">
+              {creatorProjects.map((project) => <button key={project.id} onClick={() => onOpenProject?.(project)}><span className="creator-link__mark" style={{ background: project.accent }}>{project.mark}</span><span><strong>{project.name}</strong><small>{project.categoryLabel}</small></span><ArrowUpRight size={13} /></button>)}
+            </div>
+          </div>
+          {creatorGames.length ? <div className="detail-section"><span className="filter-label">PUBLIC GAMES / CASES</span><div className="showcase-list">{creatorGames.map((game) => <a className="showcase-item" key={`${game.projectName}-${game.name}`} href={game.url} target="_blank" rel="noreferrer"><span className="showcase-kind showcase-kind--game">GAME</span><span className="showcase-item__body"><strong>{game.name}</strong><small>{game.projectName} · 公开案例</small></span><ArrowUpRight size={13} /></a>)}</div></div> : null}
+          <div className="detail-section">
+            <span className="filter-label">PUBLIC WORKS</span>
+            <div className="showcase-list">{creator.works.map((work) => <a className="showcase-item" key={`${work.kind}-${work.name}`} href={work.url} target="_blank" rel="noreferrer"><span className="showcase-kind showcase-kind--showcase">{work.kind.toUpperCase()}</span><span className="showcase-item__body"><strong>{work.name}</strong>{work.note && <small>{work.note}</small>}</span><ArrowUpRight size={13} /></a>)}</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  )
+}
+
+function SkillDrawer({ skill, onClose, onOpenProject }: { skill: Skill; onClose: () => void; onOpenProject?: (project: Project) => void }) {
+  const skillProjects = skill.projectIds.map((id) => projects.find((project) => project.id === id)).filter((project): project is Project => Boolean(project))
+  const skillCreators = (skill.creatorIds ?? []).map((id) => creators.find((creator) => creator.id === id)).filter((creator): creator is Creator => Boolean(creator))
+
+  return (
+    <div className="drawer-layer" role="presentation">
+      <button className="drawer-scrim" onClick={onClose} aria-label="关闭 skill 详情" />
+      <aside className="detail-drawer profile-drawer" role="dialog" aria-modal="true" aria-labelledby="skill-title">
+        <div className="profile-head profile-head--skill" style={{ '--profile-accent': skill.accent } as CSSProperties}><span className="profile-mark profile-mark--word">{skill.mark}</span><button className="icon-button detail-close" onClick={onClose} aria-label="关闭详情"><X size={18} /></button></div>
+        <div className="detail-content">
+          <span className="eyebrow"><span className="eyebrow-line" /> SKILL</span>
+          <h2 id="skill-title">{skill.name}</h2>
+          <p className="detail-description profile-bio">{skill.description}</p>
+          <div className="detail-section"><span className="filter-label">TOOLS IN THIS PATH</span><div className="detail-usecases">{skill.tools.map((tool) => <span key={tool}>{tool}</span>)}</div></div>
+          <div className="detail-section"><span className="filter-label">RELATED PROJECTS</span><div className="profile-projects">{skillProjects.map((project) => <button key={project.id} onClick={() => onOpenProject?.(project)}><span className="creator-link__mark" style={{ background: project.accent }}>{project.mark}</span><span><strong>{project.name}</strong><small>{project.tagline}</small></span><ArrowUpRight size={13} /></button>)}</div></div>
+          {skillCreators.length ? <div className="detail-section"><span className="filter-label">CREATORS</span><div className="creator-links">{skillCreators.map((creator) => <a className="creator-link" key={creator.id} href={creator.links[0]?.href} target="_blank" rel="noreferrer"><span className="creator-link__mark" style={{ background: creator.accent }}>{creator.mark}</span><span>{creator.name}</span><ArrowUpRight size={13} /></a>)}</div></div> : null}
+        </div>
       </aside>
     </div>
   )

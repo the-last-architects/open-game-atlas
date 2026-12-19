@@ -5,6 +5,471 @@
   "description": "A human- and agent-friendly directory of open-source game development projects.",
   "snapshot": "2026-12-18",
   "count": 27,
+  "creatorCount": 8,
+  "skillCount": 6,
+  "creators": [
+    {
+      "id": "godot-foundation",
+      "name": "Godot Foundation",
+      "mark": "GF",
+      "type": "foundation",
+      "bio": "支持 Godot Engine 及其开放、社区驱动的游戏开发生态。",
+      "accent": "#7cc7ff",
+      "links": [
+        {
+          "label": "主页",
+          "href": "https://godot.foundation/"
+        },
+        {
+          "label": "X",
+          "href": "https://x.com/godotengine"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/godotengine"
+        }
+      ],
+      "projectIds": [
+        "godot"
+      ],
+      "works": [
+        {
+          "name": "Godot Engine",
+          "kind": "project",
+          "url": "https://godotengine.org/",
+          "projectIds": [
+            "godot"
+          ]
+        },
+        {
+          "name": "Godot Showcase",
+          "kind": "showcase",
+          "url": "https://godotengine.org/showcase/",
+          "projectIds": [
+            "godot"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bevy-team",
+      "name": "Bevy Contributors",
+      "mark": "BV",
+      "type": "team",
+      "bio": "围绕 Rust、ECS 和现代 GPU 构建可组合的开源游戏引擎。",
+      "accent": "#e993ff",
+      "links": [
+        {
+          "label": "主页",
+          "href": "https://bevy.org/"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/bevyengine"
+        },
+        {
+          "label": "X",
+          "href": "https://x.com/bevyengine"
+        }
+      ],
+      "projectIds": [
+        "bevy"
+      ],
+      "works": [
+        {
+          "name": "Bevy Engine",
+          "kind": "project",
+          "url": "https://bevy.org/",
+          "projectIds": [
+            "bevy"
+          ]
+        },
+        {
+          "name": "Bevy Examples",
+          "kind": "showcase",
+          "url": "https://bevy.org/examples/",
+          "projectIds": [
+            "bevy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blender-foundation",
+      "name": "Blender Foundation",
+      "mark": "BF",
+      "type": "foundation",
+      "bio": "维护 Blender 与开放电影项目，连接建模、动画、渲染和游戏资产创作。",
+      "accent": "#ff976f",
+      "links": [
+        {
+          "label": "主页",
+          "href": "https://www.blender.org/about/foundation/"
+        },
+        {
+          "label": "X",
+          "href": "https://x.com/blender"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/blender"
+        }
+      ],
+      "projectIds": [
+        "blender"
+      ],
+      "works": [
+        {
+          "name": "Blender",
+          "kind": "project",
+          "url": "https://www.blender.org/",
+          "projectIds": [
+            "blender"
+          ]
+        },
+        {
+          "name": "Blender Open Movies",
+          "kind": "showcase",
+          "url": "https://studio.blender.org/films/",
+          "projectIds": [
+            "blender"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gdevelop-team",
+      "name": "GDevelop Team",
+      "mark": "GD",
+      "type": "team",
+      "bio": "用事件系统和可视化工具降低游戏创作门槛，让更多人快速做出可玩的作品。",
+      "accent": "#ffe07d",
+      "links": [
+        {
+          "label": "主页",
+          "href": "https://gdevelop.io/"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/4ian/GDevelop"
+        },
+        {
+          "label": "X",
+          "href": "https://x.com/GDevelopApp"
+        }
+      ],
+      "projectIds": [
+        "gdevelop"
+      ],
+      "works": [
+        {
+          "name": "GDevelop",
+          "kind": "project",
+          "url": "https://gdevelop.io/",
+          "projectIds": [
+            "gdevelop"
+          ]
+        },
+        {
+          "name": "GDevelop Games",
+          "kind": "showcase",
+          "url": "https://gdevelop.io/games",
+          "projectIds": [
+            "gdevelop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kenney",
+      "name": "Kenney",
+      "mark": "KN",
+      "type": "person",
+      "bio": "创作并维护大量适合原型和独立游戏的开放资产与工具。",
+      "accent": "#d8ef87",
+      "links": [
+        {
+          "label": "主页",
+          "href": "https://kenney.nl/"
+        },
+        {
+          "label": "X",
+          "href": "https://x.com/KenneyNL"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/KenneyNL"
+        }
+      ],
+      "projectIds": [
+        "kenney"
+      ],
+      "works": [
+        {
+          "name": "Kenney Assets",
+          "kind": "project",
+          "url": "https://kenney.nl/assets",
+          "projectIds": [
+            "kenney"
+          ]
+        },
+        {
+          "name": "Kenney Jam",
+          "kind": "showcase",
+          "url": "https://kenney.nl/jam",
+          "projectIds": [
+            "kenney"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "playcanvas-team",
+      "name": "PlayCanvas Team",
+      "mark": "PC",
+      "type": "team",
+      "bio": "把高性能实时 3D、编辑器和可分享的浏览器体验带给更多创作者。",
+      "accent": "#98e5d7",
+      "links": [
+        {
+          "label": "主页",
+          "href": "https://playcanvas.com/"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/playcanvas"
+        },
+        {
+          "label": "X",
+          "href": "https://x.com/playcanvas"
+        }
+      ],
+      "projectIds": [
+        "playcanvas"
+      ],
+      "works": [
+        {
+          "name": "PlayCanvas Engine",
+          "kind": "project",
+          "url": "https://github.com/playcanvas/engine",
+          "projectIds": [
+            "playcanvas"
+          ]
+        },
+        {
+          "name": "PlayCanvas Explore",
+          "kind": "showcase",
+          "url": "https://playcanvas.com/explore",
+          "projectIds": [
+            "playcanvas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "threejs-team",
+      "name": "Three.js Community",
+      "mark": "3J",
+      "type": "team",
+      "bio": "维护浏览器端 3D 基础库与示例生态，为网页提供轻量的实时图形能力。",
+      "accent": "#8fe6d4",
+      "links": [
+        {
+          "label": "主页",
+          "href": "https://threejs.org/"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/mrdoob/three.js"
+        }
+      ],
+      "projectIds": [
+        "threejs"
+      ],
+      "works": [
+        {
+          "name": "three.js",
+          "kind": "project",
+          "url": "https://threejs.org/",
+          "projectIds": [
+            "threejs"
+          ]
+        },
+        {
+          "name": "Examples",
+          "kind": "showcase",
+          "url": "https://threejs.org/examples/",
+          "projectIds": [
+            "threejs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comfyui-team",
+      "name": "ComfyUI Community",
+      "mark": "CF",
+      "type": "team",
+      "bio": "用节点化工作流连接模型、资产和推理步骤，为创作工具提供可复用的流程。",
+      "accent": "#f1b6ff",
+      "links": [
+        {
+          "label": "主页",
+          "href": "https://github.com/comfyanonymous/ComfyUI"
+        },
+        {
+          "label": "X",
+          "href": "https://x.com/ComfyUI"
+        }
+      ],
+      "projectIds": [
+        "comfyui"
+      ],
+      "works": [
+        {
+          "name": "ComfyUI",
+          "kind": "project",
+          "url": "https://github.com/comfyanonymous/ComfyUI",
+          "projectIds": [
+            "comfyui"
+          ]
+        },
+        {
+          "name": "ComfyUI Examples",
+          "kind": "showcase",
+          "url": "https://comfyanonymous.github.io/ComfyUI_examples/",
+          "projectIds": [
+            "comfyui"
+          ]
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "web-3d",
+      "name": "Web 3D 原型",
+      "mark": "3D",
+      "description": "在浏览器里快速搭出可分享的实时 3D 场景。",
+      "accent": "#98e5d7",
+      "tools": [
+        "PlayCanvas Engine",
+        "three.js",
+        "Babylon.js"
+      ],
+      "projectIds": [
+        "playcanvas",
+        "threejs",
+        "babylonjs"
+      ],
+      "creatorIds": [
+        "playcanvas-team",
+        "threejs-team"
+      ]
+    },
+    {
+      "id": "procedural-worlds",
+      "name": "程序化世界",
+      "mark": "PCG",
+      "description": "用规则、地形和体素系统生成可探索的世界。",
+      "accent": "#c69aff",
+      "tools": [
+        "Terrain3D",
+        "Voxel Tools",
+        "Luanti"
+      ],
+      "projectIds": [
+        "terrain3d",
+        "godot-voxel",
+        "luanti"
+      ],
+      "creatorIds": [
+        "godot-foundation"
+      ]
+    },
+    {
+      "id": "asset-pipeline",
+      "name": "游戏资产管线",
+      "mark": "ART",
+      "description": "从建模、材质到导出，把资产稳定送进引擎。",
+      "accent": "#ff976f",
+      "tools": [
+        "Blender",
+        "Kenney Assets",
+        "Poly Haven"
+      ],
+      "projectIds": [
+        "blender",
+        "kenney",
+        "polyhaven"
+      ],
+      "creatorIds": [
+        "blender-foundation",
+        "kenney"
+      ]
+    },
+    {
+      "id": "multiplayer",
+      "name": "多人房间",
+      "mark": "NET",
+      "description": "从房间、同步到服务端部署，搭出可玩的多人基础。",
+      "accent": "#ff9bb4",
+      "tools": [
+        "Colyseus",
+        "Godot Engine",
+        "Bevy"
+      ],
+      "projectIds": [
+        "colyseus",
+        "godot",
+        "bevy"
+      ],
+      "creatorIds": [
+        "bevy-team",
+        "godot-foundation"
+      ]
+    },
+    {
+      "id": "ai-assets",
+      "name": "AI 资产工作流",
+      "mark": "AI",
+      "description": "把生成模型和节点流程接进角色、材质与概念设计。",
+      "accent": "#f1b6ff",
+      "tools": [
+        "ComfyUI",
+        "Diffusers",
+        "Blender"
+      ],
+      "projectIds": [
+        "comfyui",
+        "diffusers",
+        "blender"
+      ],
+      "creatorIds": [
+        "comfyui-team",
+        "blender-foundation"
+      ]
+    },
+    {
+      "id": "no-code",
+      "name": "无代码原型",
+      "mark": "NO",
+      "description": "用可视化事件把想法变成第一个可玩的版本。",
+      "accent": "#ffe07d",
+      "tools": [
+        "GDevelop",
+        "Kenney Assets"
+      ],
+      "projectIds": [
+        "gdevelop",
+        "kenney"
+      ],
+      "creatorIds": [
+        "gdevelop-team",
+        "kenney"
+      ]
+    }
+  ],
   "projects": [
     {
       "id": "godot",
@@ -83,6 +548,12 @@
           "url": "https://godotengine.org/showcase/",
           "note": "查看更多公开作品"
         }
+      ],
+      "creatorIds": [
+        "godot-foundation"
+      ],
+      "skillIds": [
+        "multiplayer"
       ],
       "cover": "covers/godot.webp",
       "coverSource": "https://raw.githubusercontent.com/godotengine/godot-design/master/screenshots/editor_tps_demo_1920x1080.jpg",
@@ -178,6 +649,12 @@
           "url": "https://bevy.org/assets/",
           "note": "社区游戏与应用"
         }
+      ],
+      "creatorIds": [
+        "bevy-team"
+      ],
+      "skillIds": [
+        "multiplayer"
       ],
       "cover": "covers/bevy.webp",
       "coverSource": "https://bevy.org/processed_images/3d_scene.69298694e9f252c6.png",
@@ -280,6 +757,8 @@
           "note": "查看更多商业项目"
         }
       ],
+      "creatorIds": [],
+      "skillIds": [],
       "cover": "covers/o3de.webp",
       "coverSource": "https://o3de.org/wp-content/uploads/2023/05/Gaming.jpg",
       "launches": [
@@ -356,6 +835,8 @@
           "note": "社区游戏与项目"
         }
       ],
+      "creatorIds": [],
+      "skillIds": [],
       "cover": "covers/stride.webp",
       "coverSource": "https://stride3d.net/images/external/script-editor.png",
       "launches": [
@@ -456,6 +937,12 @@
           "note": "浏览完整作品库"
         }
       ],
+      "creatorIds": [
+        "gdevelop-team"
+      ],
+      "skillIds": [
+        "no-code"
+      ],
       "cover": "covers/gdevelop.webp",
       "coverSource": "https://raw.githubusercontent.com/4ian/GDevelop/master/newIDE/GDevelop%20screenshot.png",
       "launches": [
@@ -534,6 +1021,13 @@
           "note": "Blender Studio 公开作品"
         }
       ],
+      "creatorIds": [
+        "blender-foundation"
+      ],
+      "skillIds": [
+        "asset-pipeline",
+        "ai-assets"
+      ],
       "cover": "covers/blender.webp",
       "coverSource": "https://code.blender.org/wp-content/uploads/2018/12/springrg.jpg",
       "launches": [
@@ -607,6 +1101,8 @@
           "note": "官方项目与社区作品"
         }
       ],
+      "creatorIds": [],
+      "skillIds": [],
       "cover": "covers/armory.webp",
       "coverSource": "https://armory3d.com/img/git.jpg",
       "launches": [
@@ -702,6 +1198,8 @@
           "note": "浏览 500+ 个精选作品"
         }
       ],
+      "creatorIds": [],
+      "skillIds": [],
       "cover": "covers/phaser.webp",
       "coverSource": "https://i.ytimg.com/vi/XLhi9IW0rxg/maxresdefault.jpg",
       "launches": [
@@ -807,6 +1305,12 @@
           ]
         }
       ],
+      "creatorIds": [
+        "playcanvas-team"
+      ],
+      "skillIds": [
+        "web-3d"
+      ],
       "cover": "covers/playcanvas.webp",
       "coverSource": "https://s3-eu-west-1.amazonaws.com/images.playcanvas.com/projects/4373/625081/6AB32D-image-25.jpg",
       "launches": [
@@ -893,6 +1397,10 @@
           "note": "社区游戏与世界"
         }
       ],
+      "creatorIds": [],
+      "skillIds": [
+        "procedural-worlds"
+      ],
       "cover": "covers/luanti.webp",
       "coverSource": "https://www.luanti.org/media/gallery/1.jpg",
       "launches": [
@@ -969,6 +1477,13 @@
           "note": "被大量独立游戏与原型使用"
         }
       ],
+      "creatorIds": [
+        "kenney"
+      ],
+      "skillIds": [
+        "asset-pipeline",
+        "no-code"
+      ],
       "cover": "covers/kenney.webp",
       "coverSource": "https://kenney.nl/data/img/kenney-promo.png",
       "launches": [
@@ -1042,6 +1557,10 @@
           "note": "社区作品与资产展示"
         }
       ],
+      "creatorIds": [],
+      "skillIds": [
+        "asset-pipeline"
+      ],
       "cover": "covers/polyhaven.webp",
       "coverSource": "https://cdn.polyhaven.com/site_images/home/window_rend.jpg?width=630&amp;quality=95&amp;v=61684774",
       "launches": [
@@ -1113,6 +1632,8 @@
           "note": "官方数据生成示例"
         }
       ],
+      "creatorIds": [],
+      "skillIds": [],
       "cover": "covers/blenderproc.webp",
       "coverSource": "https://raw.githubusercontent.com/DLR-RM/BlenderProc/main/images/debug.jpg",
       "launches": [
@@ -1189,6 +1710,10 @@
             "Colyseus"
           ]
         }
+      ],
+      "creatorIds": [],
+      "skillIds": [
+        "multiplayer"
       ],
       "cover": "covers/colyseus.webp",
       "coverSource": "https://colyseus.io/_astro/overview.9b65d41c_Rpaqu.webp",
@@ -1268,6 +1793,12 @@
           "url": "https://threejs.org/examples/",
           "note": "官方实时 3D 示例"
         }
+      ],
+      "creatorIds": [
+        "threejs-team"
+      ],
+      "skillIds": [
+        "web-3d"
       ],
       "cover": "covers/threejs.webp",
       "coverSource": "https://threejs.org/files/projects/2131960929290252576.jpg",
@@ -1372,6 +1903,10 @@
           "note": "浏览完整游戏列表"
         }
       ],
+      "creatorIds": [],
+      "skillIds": [
+        "web-3d"
+      ],
       "cover": "covers/babylonjs.webp",
       "coverSource": "https://www.babylonjs.com/assets/videos/texturedAreaLights.jpg",
       "launches": [
@@ -1459,6 +1994,8 @@
           "note": "社区游戏作品"
         }
       ],
+      "creatorIds": [],
+      "skillIds": [],
       "cover": "covers/raylib.webp",
       "coverSource": "https://raw.githubusercontent.com/raysan5/raylib/master/examples/core/core_3d_camera_free.png",
       "launches": [
@@ -1564,6 +2101,8 @@
           "note": "浏览社区作品"
         }
       ],
+      "creatorIds": [],
+      "skillIds": [],
       "cover": "covers/defold.webp",
       "coverSource": "https://defold.com/images/games/family_bay-full.webp",
       "launches": [
@@ -1651,6 +2190,8 @@
           ]
         }
       ],
+      "creatorIds": [],
+      "skillIds": [],
       "cover": "covers/panda3d.webp",
       "coverSource": "http://www3.panda3d.org/wp-content/uploads/2018/12/444.png",
       "launches": [
@@ -1727,6 +2268,8 @@
           "note": "官方渲染与游戏技术示例"
         }
       ],
+      "creatorIds": [],
+      "skillIds": [],
       "cover": "covers/wicked-engine.webp",
       "coverSource": "https://github.com/turanszkij/wickedengine-gifs/raw/main/videoprojectors.gif",
       "launches": [
@@ -1809,6 +2352,10 @@
           ]
         }
       ],
+      "creatorIds": [],
+      "skillIds": [
+        "procedural-worlds"
+      ],
       "cover": "covers/terrain3d.webp",
       "coverSource": "https://raw.githubusercontent.com/TokisanGames/Terrain3D/main/doc/docs/images/terrain3d.jpg",
       "launches": [
@@ -1890,6 +2437,10 @@
           ]
         }
       ],
+      "creatorIds": [],
+      "skillIds": [
+        "procedural-worlds"
+      ],
       "cover": "covers/godot-voxel.webp",
       "coverSource": "https://raw.githubusercontent.com/Zylann/godot_voxel/master/doc/source/images/textured-terrain.jpg",
       "launches": [
@@ -1967,6 +2518,8 @@
           ]
         }
       ],
+      "creatorIds": [],
+      "skillIds": [],
       "cover": "covers/openmw.webp",
       "coverSource": "https://openmw.org/wp-content/uploads/2025/11/image.png",
       "launches": [
@@ -2040,6 +2593,12 @@
           "url": "https://comfyanonymous.github.io/ComfyUI_examples/",
           "note": "官方工作流与生成案例"
         }
+      ],
+      "creatorIds": [
+        "comfyui-team"
+      ],
+      "skillIds": [
+        "ai-assets"
       ],
       "cover": "covers/comfyui.webp",
       "coverSource": "https://github.com/user-attachments/assets/59232d56-277e-4144-9a77-9fc972925874",
@@ -2119,6 +2678,10 @@
           "note": "官方推理与生成案例"
         }
       ],
+      "creatorIds": [],
+      "skillIds": [
+        "ai-assets"
+      ],
       "cover": "covers/diffusers.webp",
       "coverSource": "https://raw.githubusercontent.com/huggingface/diffusers/main/docs/source/en/imgs/diffusers_library.jpg",
       "launches": [
@@ -2190,6 +2753,8 @@
           "note": "角色、服装与社区作品"
         }
       ],
+      "creatorIds": [],
+      "skillIds": [],
       "cover": "covers/makehuman.webp",
       "coverSource": "https://static.makehumancommunity.org/top50.jpg",
       "launches": [
@@ -2261,6 +2826,8 @@
           "note": "官方 Wiki 中的地图与地形示例"
         }
       ],
+      "creatorIds": [],
+      "skillIds": [],
       "cover": "covers/blendergis.webp",
       "coverSource": "https://raw.githubusercontent.com/wiki/domlysz/blenderGIS/Blender28x/gif/bgis_demo_delaunay.gif",
       "launches": [

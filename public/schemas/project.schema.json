@@ -39,6 +39,8 @@
     "highlights": { "type": "array", "items": { "type": "string" } },
     "useCases": { "type": "array", "items": { "type": "string" } },
     "deployment": { "type": "array", "items": { "type": "string" } },
+    "creatorIds": { "type": "array", "items": { "type": "string" } },
+    "skillIds": { "type": "array", "items": { "type": "string" } },
     "featured": { "type": "boolean" },
     "cover": { "type": "string" },
     "coverSource": { "type": "string", "format": "uri" },
@@ -66,7 +68,8 @@
           "kind": { "enum": ["game", "demo", "showcase"] },
           "url": { "type": "string", "format": "uri" },
           "note": { "type": "string" },
-          "stack": { "type": "array", "items": { "type": "string" } }
+          "stack": { "type": "array", "items": { "type": "string" } },
+          "creatorIds": { "type": "array", "items": { "type": "string" } }
         },
         "additionalProperties": false
       }

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://the-last-architects.github.io/open-game-atlas/schemas/skill.schema.json",
+  "title": "Open Game Atlas skill",
+  "type": "object",
+  "required": ["id", "name", "description", "tools", "projectIds"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string", "minLength": 1 },
+    "mark": { "type": "string", "maxLength": 4 },
+    "description": { "type": "string" },
+    "accent": { "type": "string" },
+    "tools": { "type": "array", "items": { "type": "string" } },
+    "projectIds": { "type": "array", "items": { "type": "string" } },
+    "creatorIds": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

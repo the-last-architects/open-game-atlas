@@ -1,4 +1,4 @@
-import type { CategoryId, Project, ProjectShowcase } from '../types'
+import type { CategoryId, Creator, Project, ProjectShowcase, Skill } from '../types'
 
 export const categories: Array<{ id: 'all' | CategoryId; label: string; description: string; accent: string }> = [
   { id: 'all', label: '全部项目', description: '浏览整个开源游戏栈', accent: '#c9f768' },
@@ -772,7 +772,175 @@ const showcaseByProject: Record<string, ProjectShowcase[]> = {
   ],
 }
 
-for (const project of projects) project.showcases = showcaseByProject[project.id] ?? []
+const creatorIdsByProject: Record<string, string[]> = {
+  godot: ['godot-foundation'],
+  bevy: ['bevy-team'],
+  gdevelop: ['gdevelop-team'],
+  blender: ['blender-foundation'],
+  playcanvas: ['playcanvas-team'],
+  kenney: ['kenney'],
+  threejs: ['threejs-team'],
+  comfyui: ['comfyui-team'],
+}
+
+for (const project of projects) {
+  project.showcases = showcaseByProject[project.id] ?? []
+  project.creatorIds = creatorIdsByProject[project.id] ?? []
+}
+
+export const creators: Creator[] = [
+  {
+    id: 'godot-foundation',
+    name: 'Godot Foundation',
+    mark: 'GF',
+    type: 'foundation',
+    bio: '支持 Godot Engine 及其开放、社区驱动的游戏开发生态。',
+    accent: '#7cc7ff',
+    links: [
+      { label: '主页', href: 'https://godot.foundation/' },
+      { label: 'X', href: 'https://x.com/godotengine' },
+      { label: 'GitHub', href: 'https://github.com/godotengine' },
+    ],
+    projectIds: ['godot'],
+    works: [
+      { name: 'Godot Engine', kind: 'project', url: 'https://godotengine.org/', projectIds: ['godot'] },
+      { name: 'Godot Showcase', kind: 'showcase', url: 'https://godotengine.org/showcase/', projectIds: ['godot'] },
+    ],
+  },
+  {
+    id: 'bevy-team',
+    name: 'Bevy Contributors',
+    mark: 'BV',
+    type: 'team',
+    bio: '围绕 Rust、ECS 和现代 GPU 构建可组合的开源游戏引擎。',
+    accent: '#e993ff',
+    links: [
+      { label: '主页', href: 'https://bevy.org/' },
+      { label: 'GitHub', href: 'https://github.com/bevyengine' },
+      { label: 'X', href: 'https://x.com/bevyengine' },
+    ],
+    projectIds: ['bevy'],
+    works: [
+      { name: 'Bevy Engine', kind: 'project', url: 'https://bevy.org/', projectIds: ['bevy'] },
+      { name: 'Bevy Examples', kind: 'showcase', url: 'https://bevy.org/examples/', projectIds: ['bevy'] },
+    ],
+  },
+  {
+    id: 'blender-foundation',
+    name: 'Blender Foundation',
+    mark: 'BF',
+    type: 'foundation',
+    bio: '维护 Blender 与开放电影项目，连接建模、动画、渲染和游戏资产创作。',
+    accent: '#ff976f',
+    links: [
+      { label: '主页', href: 'https://www.blender.org/about/foundation/' },
+      { label: 'X', href: 'https://x.com/blender' },
+      { label: 'GitHub', href: 'https://github.com/blender' },
+    ],
+    projectIds: ['blender'],
+    works: [
+      { name: 'Blender', kind: 'project', url: 'https://www.blender.org/', projectIds: ['blender'] },
+      { name: 'Blender Open Movies', kind: 'showcase', url: 'https://studio.blender.org/films/', projectIds: ['blender'] },
+    ],
+  },
+  {
+    id: 'gdevelop-team',
+    name: 'GDevelop Team',
+    mark: 'GD',
+    type: 'team',
+    bio: '用事件系统和可视化工具降低游戏创作门槛，让更多人快速做出可玩的作品。',
+    accent: '#ffe07d',
+    links: [
+      { label: '主页', href: 'https://gdevelop.io/' },
+      { label: 'GitHub', href: 'https://github.com/4ian/GDevelop' },
+      { label: 'X', href: 'https://x.com/GDevelopApp' },
+    ],
+    projectIds: ['gdevelop'],
+    works: [
+      { name: 'GDevelop', kind: 'project', url: 'https://gdevelop.io/', projectIds: ['gdevelop'] },
+      { name: 'GDevelop Games', kind: 'showcase', url: 'https://gdevelop.io/games', projectIds: ['gdevelop'] },
+    ],
+  },
+  {
+    id: 'kenney',
+    name: 'Kenney',
+    mark: 'KN',
+    type: 'person',
+    bio: '创作并维护大量适合原型和独立游戏的开放资产与工具。',
+    accent: '#d8ef87',
+    links: [
+      { label: '主页', href: 'https://kenney.nl/' },
+      { label: 'X', href: 'https://x.com/KenneyNL' },
+      { label: 'GitHub', href: 'https://github.com/KenneyNL' },
+    ],
+    projectIds: ['kenney'],
+    works: [
+      { name: 'Kenney Assets', kind: 'project', url: 'https://kenney.nl/assets', projectIds: ['kenney'] },
+      { name: 'Kenney Jam', kind: 'showcase', url: 'https://kenney.nl/jam', projectIds: ['kenney'] },
+    ],
+  },
+  {
+    id: 'playcanvas-team',
+    name: 'PlayCanvas Team',
+    mark: 'PC',
+    type: 'team',
+    bio: '把高性能实时 3D、编辑器和可分享的浏览器体验带给更多创作者。',
+    accent: '#98e5d7',
+    links: [
+      { label: '主页', href: 'https://playcanvas.com/' },
+      { label: 'GitHub', href: 'https://github.com/playcanvas' },
+      { label: 'X', href: 'https://x.com/playcanvas' },
+    ],
+    projectIds: ['playcanvas'],
+    works: [
+      { name: 'PlayCanvas Engine', kind: 'project', url: 'https://github.com/playcanvas/engine', projectIds: ['playcanvas'] },
+      { name: 'PlayCanvas Explore', kind: 'showcase', url: 'https://playcanvas.com/explore', projectIds: ['playcanvas'] },
+    ],
+  },
+  {
+    id: 'threejs-team',
+    name: 'Three.js Community',
+    mark: '3J',
+    type: 'team',
+    bio: '维护浏览器端 3D 基础库与示例生态，为网页提供轻量的实时图形能力。',
+    accent: '#8fe6d4',
+    links: [
+      { label: '主页', href: 'https://threejs.org/' },
+      { label: 'GitHub', href: 'https://github.com/mrdoob/three.js' },
+    ],
+    projectIds: ['threejs'],
+    works: [
+      { name: 'three.js', kind: 'project', url: 'https://threejs.org/', projectIds: ['threejs'] },
+      { name: 'Examples', kind: 'showcase', url: 'https://threejs.org/examples/', projectIds: ['threejs'] },
+    ],
+  },
+  {
+    id: 'comfyui-team',
+    name: 'ComfyUI Community',
+    mark: 'CF',
+    type: 'team',
+    bio: '用节点化工作流连接模型、资产和推理步骤，为创作工具提供可复用的流程。',
+    accent: '#f1b6ff',
+    links: [
+      { label: '主页', href: 'https://github.com/comfyanonymous/ComfyUI' },
+      { label: 'X', href: 'https://x.com/ComfyUI' },
+    ],
+    projectIds: ['comfyui'],
+    works: [
+      { name: 'ComfyUI', kind: 'project', url: 'https://github.com/comfyanonymous/ComfyUI', projectIds: ['comfyui'] },
+      { name: 'ComfyUI Examples', kind: 'showcase', url: 'https://comfyanonymous.github.io/ComfyUI_examples/', projectIds: ['comfyui'] },
+    ],
+  },
+]
+
+export const skills: Skill[] = [
+  { id: 'web-3d', name: 'Web 3D 原型', mark: '3D', description: '在浏览器里快速搭出可分享的实时 3D 场景。', accent: '#98e5d7', tools: ['PlayCanvas Engine', 'three.js', 'Babylon.js'], projectIds: ['playcanvas', 'threejs', 'babylonjs'], creatorIds: ['playcanvas-team', 'threejs-team'] },
+  { id: 'procedural-worlds', name: '程序化世界', mark: 'PCG', description: '用规则、地形和体素系统生成可探索的世界。', accent: '#c69aff', tools: ['Terrain3D', 'Voxel Tools', 'Luanti'], projectIds: ['terrain3d', 'godot-voxel', 'luanti'], creatorIds: ['godot-foundation'] },
+  { id: 'asset-pipeline', name: '游戏资产管线', mark: 'ART', description: '从建模、材质到导出，把资产稳定送进引擎。', accent: '#ff976f', tools: ['Blender', 'Kenney Assets', 'Poly Haven'], projectIds: ['blender', 'kenney', 'polyhaven'], creatorIds: ['blender-foundation', 'kenney'] },
+  { id: 'multiplayer', name: '多人房间', mark: 'NET', description: '从房间、同步到服务端部署，搭出可玩的多人基础。', accent: '#ff9bb4', tools: ['Colyseus', 'Godot Engine', 'Bevy'], projectIds: ['colyseus', 'godot', 'bevy'], creatorIds: ['bevy-team', 'godot-foundation'] },
+  { id: 'ai-assets', name: 'AI 资产工作流', mark: 'AI', description: '把生成模型和节点流程接进角色、材质与概念设计。', accent: '#f1b6ff', tools: ['ComfyUI', 'Diffusers', 'Blender'], projectIds: ['comfyui', 'diffusers', 'blender'], creatorIds: ['comfyui-team', 'blender-foundation'] },
+  { id: 'no-code', name: '无代码原型', mark: 'NO', description: '用可视化事件把想法变成第一个可玩的版本。', accent: '#ffe07d', tools: ['GDevelop', 'Kenney Assets'], projectIds: ['gdevelop', 'kenney'], creatorIds: ['gdevelop-team', 'kenney'] },
+]
 
 export const technologyOptions = ['2D', '3D', 'Web', 'WebGPU', 'Rust', 'C#', 'Python', '程序化', '多人', 'CC0', 'AI', '体素', 'Blender', 'Godot']
 export const deploymentOptions = [

@@ -1,8 +1,8 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { z } from 'zod'
 import { getLaunchOptions } from '../src/lib/project-actions.js'
-import { categories, projects } from '../src/data/projects.js'
-import type { CategoryId, Project } from '../src/types.js'
+import { categories, creators, projects, skills } from '../src/data/projects.js'
+import type { CategoryId, Creator, Project, Skill } from '../src/types.js'
 
 const categoryIds = ['engines', 'tools', 'assets', 'worlds', 'infra', 'ai'] as const
 
@@ -32,8 +32,24 @@ function searchProjects(input: ProjectQuery) {
 function toAgentProject(project: Project) {
   return {
     ...project,
+    skillIds: skills.filter((skill) => skill.projectIds.includes(project.id)).map((skill) => skill.id),
     cover: `covers/${project.id}.webp`,
     launches: getLaunchOptions(project),
+  }
+}
+
+function toAgentCreator(creator: Creator) {
+  return {
+    ...creator,
+    projects: creator.projectIds.map((id) => projects.find((project) => project.id === id)?.name).filter(Boolean),
+  }
+}
+
+function toAgentSkill(skill: Skill) {
+  return {
+    ...skill,
+    projects: skill.projectIds.map((id) => projects.find((project) => project.id === id)?.name).filter(Boolean),
+    creators: (skill.creatorIds ?? []).map((id) => creators.find((creator) => creator.id === id)?.name).filter(Boolean),
   }
 }
 
@@ -107,12 +123,54 @@ export function createAtlasServer() {
     }
   })
 
+  server.registerTool('atlas.list_creators', {
+    title: 'List Atlas creators',
+    description: 'Find teams, foundations, and people connected to Atlas projects.',
+    inputSchema: { query: z.string().optional().describe('Search creator names, bios, links, or works'), limit: z.number().int().min(1).max(50).default(20) },
+  }, async ({ query, limit }) => {
+    const needle = query?.trim().toLowerCase()
+    const results = creators.filter((creator) => !needle || [creator.name, creator.bio, ...creator.works.map((work) => work.name)].join(' ').toLowerCase().includes(needle)).slice(0, limit).map(toAgentCreator)
+    return { content: [{ type: 'text', text: JSON.stringify({ count: results.length, creators: results }, null, 2) }], structuredContent: { count: results.length, creators: results } }
+  })
+
+  server.registerTool('atlas.get_creator', {
+    title: 'Get an Atlas creator',
+    description: 'Get one creator with public links, projects, and works.',
+    inputSchema: { id: z.string().describe('Stable creator id, for example blender-foundation') },
+  }, async ({ id }) => {
+    const creator = creators.find((item) => item.id === id)
+    if (!creator) return { isError: true, content: [{ type: 'text', text: `Creator not found: ${id}` }] }
+    const result = toAgentCreator(creator)
+    return { content: [{ type: 'text', text: JSON.stringify(result, null, 2) }], structuredContent: result }
+  })
+
+  server.registerTool('atlas.list_skills', {
+    title: 'List Atlas skills',
+    description: 'Find reusable game-making skills and the projects that support them.',
+    inputSchema: { query: z.string().optional().describe('Search skill names, descriptions, or tools'), limit: z.number().int().min(1).max(50).default(20) },
+  }, async ({ query, limit }) => {
+    const needle = query?.trim().toLowerCase()
+    const results = skills.filter((skill) => !needle || [skill.name, skill.description, ...skill.tools].join(' ').toLowerCase().includes(needle)).slice(0, limit).map(toAgentSkill)
+    return { content: [{ type: 'text', text: JSON.stringify({ count: results.length, skills: results }, null, 2) }], structuredContent: { count: results.length, skills: results } }
+  })
+
+  server.registerTool('atlas.get_skill', {
+    title: 'Get an Atlas skill',
+    description: 'Get one skill with related projects and creators.',
+    inputSchema: { id: z.string().describe('Stable skill id, for example web-3d') },
+  }, async ({ id }) => {
+    const skill = skills.find((item) => item.id === id)
+    if (!skill) return { isError: true, content: [{ type: 'text', text: `Skill not found: ${id}` }] }
+    const result = toAgentSkill(skill)
+    return { content: [{ type: 'text', text: JSON.stringify(result, null, 2) }], structuredContent: result }
+  })
+
   server.registerResource('atlas-catalog', 'atlas://catalog', {
     title: 'Open Game Atlas catalog',
     description: 'The current curated project catalog.',
     mimeType: 'application/json',
   }, async (uri) => ({
-    contents: [{ uri: uri.href, mimeType: 'application/json', text: JSON.stringify({ snapshot: '2026-12-18', categories, count: projects.length, projects: projects.map(toAgentProject) }) }],
+    contents: [{ uri: uri.href, mimeType: 'application/json', text: JSON.stringify({ snapshot: '2026-12-18', categories, count: projects.length, creatorCount: creators.length, skillCount: skills.length, projects: projects.map(toAgentProject), creators: creators.map(toAgentCreator), skills: skills.map(toAgentSkill) }) }],
   }))
 
   return server

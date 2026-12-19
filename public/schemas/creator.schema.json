@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://the-last-architects.github.io/open-game-atlas/schemas/creator.schema.json",
+  "title": "Open Game Atlas creator",
+  "type": "object",
+  "required": ["id", "name", "type", "bio", "links", "projectIds", "works"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string", "minLength": 1 },
+    "mark": { "type": "string", "maxLength": 4 },
+    "type": { "enum": ["person", "team", "foundation"] },
+    "bio": { "type": "string" },
+    "accent": { "type": "string" },
+    "links": { "type": "array", "items": { "type": "object", "required": ["label", "href"], "properties": { "label": { "type": "string" }, "href": { "type": "string", "format": "uri" } }, "additionalProperties": false } },
+    "projectIds": { "type": "array", "items": { "type": "string" } },
+    "works": { "type": "array", "items": { "type": "object", "required": ["name", "kind", "url"], "properties": { "name": { "type": "string" }, "kind": { "enum": ["project", "game", "showcase"] }, "url": { "type": "string", "format": "uri" }, "projectIds": { "type": "array", "items": { "type": "string" } }, "note": { "type": "string" } }, "additionalProperties": false } }
+  },
+  "additionalProperties": false
+}

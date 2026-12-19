@@ -1,11 +1,13 @@
 # Open Game Atlas
 
-Open Game Atlas is a structured directory of open-source game development projects. It helps people and AI agents select engines, tools, assets, world-building systems, multiplayer infrastructure, and AI workflows.
+Open Game Atlas is a structured directory of open-source game development projects, creators, and reusable skills. It helps people and AI agents select engines, tools, assets, world-building systems, multiplayer infrastructure, and AI workflows.
 
 ## Canonical machine-readable resources
 
 - Catalog: `https://the-last-architects.github.io/open-game-atlas/api/projects.json`
 - Facets: `https://the-last-architects.github.io/open-game-atlas/api/categories.json`
+- Creator schema: `https://the-last-architects.github.io/open-game-atlas/schemas/creator.schema.json`
+- Skill schema: `https://the-last-architects.github.io/open-game-atlas/schemas/skill.schema.json`
 - JSON Schema: `https://the-last-architects.github.io/open-game-atlas/schemas/project.schema.json`
 - MCP manifest: `https://the-last-architects.github.io/open-game-atlas/mcp/manifest.json`
 - Deployment manifest: `https://the-last-architects.github.io/open-game-atlas/deploy.json`
@@ -13,10 +15,10 @@ Open Game Atlas is a structured directory of open-source game development projec
 
 ## How to use the catalog
 
-1. Read the `projects` array from `/api/projects.json`.
+1. Read the `projects`, `creators`, and `skills` arrays from `/api/projects.json`.
 2. Filter by `category`, `technologies`, `deployment`, `license`, `tags`, or `useCases`.
 3. Use `repository` for the canonical source page, `docs` for setup instructions, and `homepage` for the project page. Asset libraries may use a canonical download page instead of a source repository.
-4. Use `cover` for a local, cacheable WebP image and `coverSource` for its public source. Use `showcases` for games, demos, and public projects associated with the entry. Use `stack` inside a showcase item when the public case identifies more projects in its toolchain. Use `launches` for Codespaces, Vercel, the source repository, or the project homepage.
+4. Use `cover` for a local, cacheable WebP image and `coverSource` for its public source. Use `showcases` for games, demos, and public projects associated with the entry. Use `stack` inside a showcase item when the public case identifies more projects in its toolchain. Use `creatorIds` to follow a project to its people or teams, and `projectIds` to follow a creator or skill back to projects. Use `links` on a creator for homepage, X, GitHub, or other public profiles. Use `launches` for Codespaces, Vercel, the source repository, or the project homepage.
 5. Treat `stars`, `updated`, and `snapshot` as curated signals. Verify release status and licensing before production use.
 6. Prefer permissive licenses when the user asks for commercial or closed-source distribution.
 
@@ -34,4 +36,4 @@ Every entry should include a canonical repository URL, a documentation URL, a re
 
 ## MCP
 
-The service exposes `atlas.list_projects`, `atlas.get_project`, and `atlas.recommend` through stdio and Streamable HTTP. A local client can run `pnpm mcp:stdio`. The HTTP transport is `POST /mcp` when `pnpm mcp:http` is running. The server is read-only and returns suggestions and links. It does not execute setup commands or deploy repositories.
+The service exposes `atlas.list_projects`, `atlas.get_project`, `atlas.recommend`, `atlas.list_creators`, `atlas.get_creator`, `atlas.list_skills`, and `atlas.get_skill` through stdio and Streamable HTTP. A local client can run `pnpm mcp:stdio`. The HTTP transport is `POST /mcp` when `pnpm mcp:http` is running. The server is read-only and returns suggestions and links. It does not execute setup commands or deploy repositories.
