@@ -162,6 +162,270 @@
       "source": "https://raw.githubusercontent.com/wiki/domlysz/blenderGIS/Blender28x/gif/bgis_demo_delaunay.gif",
       "project": "https://github.com/domlysz/BlenderGIS",
       "kind": "curated-project-showcase"
+    },
+    "handcraft": {
+      "path": "covers/handcraft.webp",
+      "source": "https://raw.githubusercontent.com/kevintngo/handcraft/main/preview/cover.jpg",
+      "project": "https://github.com/kevintngo/handcraft",
+      "kind": "readme"
+    },
+    "humanoit": {
+      "path": "covers/humanoit.webp",
+      "source": "https://raw.githubusercontent.com/azakhary/humanoit/main/docs/images/eye-motion.webp",
+      "project": "https://github.com/azakhary/humanoit",
+      "kind": "readme"
+    },
+    "skintokens": {
+      "path": "covers/skintokens.webp",
+      "source": "https://raw.githubusercontent.com/VAST-AI-Research/SkinTokens/main/assets/skintokens-teaser.png",
+      "project": "https://github.com/VAST-AI-Research/SkinTokens",
+      "kind": "readme"
+    },
+    "mesh2motion": {
+      "path": "covers/mesh2motion.webp",
+      "source": "https://mesh2motion.org",
+      "project": "https://mesh2motion.org",
+      "kind": "theme-fallback"
+    },
+    "accurig": {
+      "path": "covers/accurig.webp",
+      "source": "https://actorcore.reallusion.com/auto-rig",
+      "project": "https://actorcore.reallusion.com/auto-rig",
+      "kind": "theme-fallback"
+    },
+    "mixamo": {
+      "path": "covers/mixamo.webp",
+      "source": "https://www.mixamo.com",
+      "project": "https://www.mixamo.com",
+      "kind": "theme-fallback"
+    },
+    "ambientcg": {
+      "path": "covers/ambientcg.webp",
+      "source": "https://ambientcg.com/api/metaimage-list",
+      "project": "https://ambientcg.com",
+      "kind": "site-og-image"
+    },
+    "open-source-3d-assets": {
+      "path": "covers/open-source-3d-assets.webp",
+      "source": "https://opengraph.githubassets.com/1/ToxSam/open-source-3D-assets",
+      "project": "https://github.com/ToxSam/open-source-3D-assets",
+      "kind": "github-social-preview"
+    },
+    "trellis-2": {
+      "path": "covers/trellis-2.webp",
+      "source": "https://raw.githubusercontent.com/microsoft/TRELLIS.2/main/assets/teaser.webp",
+      "project": "https://github.com/microsoft/TRELLIS.2",
+      "kind": "readme"
+    },
+    "tidewater": {
+      "path": "covers/tidewater.webp",
+      "source": "https://raw.githubusercontent.com/dgreenheck/tidewater/main/docs/screenshot.jpg",
+      "project": "https://github.com/dgreenheck/tidewater",
+      "kind": "readme"
+    },
+    "clearwater": {
+      "path": "covers/clearwater.webp",
+      "source": "https://raw.githubusercontent.com/Aureliengmz/clearwater/main/media/landscape.png",
+      "project": "https://github.com/Aureliengmz/clearwater",
+      "kind": "readme"
+    },
+    "speedball-gi": {
+      "path": "covers/speedball-gi.webp",
+      "source": "https://raw.githubusercontent.com/norio/speedball-gi/main/assets/sponza-ballpool.webp",
+      "project": "https://github.com/norio/speedball-gi",
+      "kind": "readme"
+    },
+    "shadertoy": {
+      "path": "covers/shadertoy.webp",
+      "source": "https://www.shadertoy.com",
+      "project": "https://www.shadertoy.com",
+      "kind": "theme-fallback"
+    },
+    "godot-shaders": {
+      "path": "covers/godot-shaders.webp",
+      "source": "https://godotshaders.com/wp-content/uploads/2021/01/conifer-179-1.png",
+      "project": "https://godotshaders.com",
+      "kind": "site-og-image"
+    },
+    "embergen-vdbs": {
+      "path": "covers/embergen-vdbs.webp",
+      "source": "https://jangafx.com/opengraph-image.png?opengraph-image.2xwmfd9hv7l5u.png",
+      "project": "https://jangafx.com/software/embergen/download/free-vdb-animations",
+      "kind": "site-og-image"
+    },
+    "effekseer": {
+      "path": "covers/effekseer.webp",
+      "source": "http://img.youtube.com/vi/WwNX9TO7guA/0.jpg",
+      "project": "https://github.com/effekseer/Effekseer",
+      "kind": "readme"
+    },
+    "keijiro-repos": {
+      "path": "covers/keijiro-repos.webp",
+      "source": "https://avatars.githubusercontent.com/u/343936?v=4?s=400",
+      "project": "https://github.com/keijiro",
+      "kind": "site-og-image"
+    },
+    "threejs-playground": {
+      "path": "covers/threejs-playground.webp",
+      "source": "https://opengraph.githubassets.com/1/ryanfitzpatrickio/threejs-playground",
+      "project": "https://github.com/ryanfitzpatrickio/threejs-playground",
+      "kind": "github-social-preview"
+    },
+    "tokyo-platform": {
+      "path": "covers/tokyo-platform.webp",
+      "source": "https://opengraph.githubassets.com/1/norio/tokyo-platform",
+      "project": "https://github.com/norio/tokyo-platform",
+      "kind": "github-social-preview"
+    },
+    "bruno-simon-folio-2025": {
+      "path": "covers/bruno-simon-folio-2025.webp",
+      "source": "https://raw.githubusercontent.com/brunosimon/folio-2025/main/static/social/share-image.png",
+      "project": "https://github.com/brunosimon/folio-2025",
+      "kind": "readme"
+    },
+    "godot-demo-projects": {
+      "path": "covers/godot-demo-projects.webp",
+      "source": "https://opengraph.githubassets.com/1/godotengine/godot-demo-projects",
+      "project": "https://github.com/godotengine/godot-demo-projects",
+      "kind": "github-social-preview"
+    },
+    "game-ui-database": {
+      "path": "covers/game-ui-database.webp",
+      "source": "https://www.gameuidatabase.com/metaimg.jpg",
+      "project": "https://www.gameuidatabase.com",
+      "kind": "site-og-image"
+    },
+    "interface-in-game": {
+      "path": "covers/interface-in-game.webp",
+      "source": "https://interfaceingame.com/wp-content/uploads/share_twitter_interfaceingame.jpg",
+      "project": "https://interfaceingame.com",
+      "kind": "site-og-image"
+    },
+    "game-accessibility-guidelines": {
+      "path": "covers/game-accessibility-guidelines.webp",
+      "source": "https://gameaccessibilityguidelines.com",
+      "project": "https://gameaccessibilityguidelines.com",
+      "kind": "theme-fallback"
+    },
+    "game-icons": {
+      "path": "covers/game-icons.webp",
+      "source": "https://opengraph.githubassets.com/1/game-icons/icons",
+      "project": "https://github.com/game-icons/icons",
+      "kind": "github-social-preview"
+    },
+    "lospec": {
+      "path": "covers/lospec.webp",
+      "source": "https://cdn.lospec.com/static/images/og-image-default.png",
+      "project": "https://lospec.com",
+      "kind": "site-og-image"
+    },
+    "game-programming-patterns": {
+      "path": "covers/game-programming-patterns.webp",
+      "source": "https://opengraph.githubassets.com/1/munificent/game-programming-patterns",
+      "project": "https://github.com/munificent/game-programming-patterns",
+      "kind": "github-social-preview"
+    },
+    "level-design-book": {
+      "path": "covers/level-design-book.webp",
+      "source": "https://book.leveldesignbook.com/~gitbook/ogimage/-LtVTZ47SZ8cF-9nj5LP",
+      "project": "https://book.leveldesignbook.com",
+      "kind": "site-og-image"
+    },
+    "red-blob-games": {
+      "path": "covers/red-blob-games.webp",
+      "source": "https://www.redblobgames.com/img/red-blob-2d.png",
+      "project": "https://www.redblobgames.com",
+      "kind": "site-og-image"
+    },
+    "book-of-shaders": {
+      "path": "covers/book-of-shaders.webp",
+      "source": "https://opengraph.githubassets.com/1/patriciogonzalezvivo/thebookofshaders",
+      "project": "https://github.com/patriciogonzalezvivo/thebookofshaders",
+      "kind": "github-social-preview"
+    },
+    "inigo-quilez": {
+      "path": "covers/inigo-quilez.webp",
+      "source": "https://iquilezles.org",
+      "project": "https://iquilezles.org",
+      "kind": "theme-fallback"
+    },
+    "sonniss-gdc": {
+      "path": "covers/sonniss-gdc.webp",
+      "source": "https://cdn.sonniss.com/storage/2025/03/Sonniss-Metaimage.png",
+      "project": "https://sonniss.com/gameaudiogdc/",
+      "kind": "site-og-image"
+    },
+    "freesound": {
+      "path": "covers/freesound.webp",
+      "source": "https://freesound.org",
+      "project": "https://freesound.org",
+      "kind": "theme-fallback"
+    },
+    "opengameart": {
+      "path": "covers/opengameart.webp",
+      "source": "https://opengameart.org",
+      "project": "https://opengameart.org",
+      "kind": "theme-fallback"
+    },
+    "chiptone": {
+      "path": "covers/chiptone.webp",
+      "source": "https://img.itch.zone/aW1nLzM3NzY1NDIucG5n/original/yFTn8t.png",
+      "project": "https://sfbgames.itch.io/chiptone",
+      "kind": "site-og-image"
+    },
+    "tiled": {
+      "path": "covers/tiled.webp",
+      "source": "https://opengraph.githubassets.com/1/mapeditor/tiled",
+      "project": "https://github.com/mapeditor/tiled",
+      "kind": "github-social-preview"
+    },
+    "ldtk": {
+      "path": "covers/ldtk.webp",
+      "source": "https://opengraph.githubassets.com/1/deepnight/ldtk",
+      "project": "https://github.com/deepnight/ldtk",
+      "kind": "github-social-preview"
+    },
+    "trenchbroom": {
+      "path": "covers/trenchbroom.webp",
+      "source": "https://opengraph.githubassets.com/1/TrenchBroom/TrenchBroom",
+      "project": "https://github.com/TrenchBroom/TrenchBroom",
+      "kind": "github-social-preview"
+    },
+    "blockbench": {
+      "path": "covers/blockbench.webp",
+      "source": "https://web.blockbench.net/content/front_page_app.png",
+      "project": "https://github.com/JannisX11/blockbench",
+      "kind": "readme"
+    },
+    "material-maker": {
+      "path": "covers/material-maker.webp",
+      "source": "https://raw.githubusercontent.com/RodZill4/material-maker/master/material_maker/doc/images/screenshot.png",
+      "project": "https://github.com/RodZill4/material-maker",
+      "kind": "readme"
+    },
+    "gltf-transform": {
+      "path": "covers/gltf-transform.webp",
+      "source": "https://gltf-transform.dev/media/kicker.jpg",
+      "project": "https://github.com/donmccurdy/glTF-Transform",
+      "kind": "readme"
+    },
+    "renderdoc": {
+      "path": "covers/renderdoc.webp",
+      "source": "https://renderdoc.org/fp/ts_screen4.jpg?2",
+      "project": "https://github.com/baldurk/renderdoc",
+      "kind": "readme"
+    },
+    "claude-game-pipeline": {
+      "path": "covers/claude-game-pipeline.webp",
+      "source": "https://opengraph.githubassets.com/1/msveshnikov/claude-game-pipeline",
+      "project": "https://github.com/msveshnikov/claude-game-pipeline",
+      "kind": "github-social-preview"
+    },
+    "awesome-3d-skills": {
+      "path": "covers/awesome-3d-skills.webp",
+      "source": "https://agentskillshub.top/best-runs/3d/renders.webp",
+      "project": "https://github.com/zhuyansen/awesome-3d-skills",
+      "kind": "readme"
     }
   }
 }

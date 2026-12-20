@@ -1,4 +1,11 @@
 import type { CategoryId, Creator, Project, ProjectShowcase, Skill } from '../types'
+import {
+  offsyntaxCreatorIdsByProject,
+  offsyntaxCreators,
+  offsyntaxProjects,
+  offsyntaxShowcases,
+  offsyntaxSkills,
+} from './offsyntax-collection'
 
 export const categories: Array<{ id: 'all' | CategoryId; label: string; description: string; accent: string }> = [
   { id: 'all', label: '全部项目', description: '浏览整个开源游戏栈', accent: '#c9f768' },
@@ -669,6 +676,7 @@ export const projects: Project[] = [
     useCases: ['城市模拟', '建筑可视化', '真实地形'],
     deployment: ['desktop'],
   },
+  ...offsyntaxProjects,
 ]
 
 // These are discovery links rather than exhaustive credits. Prefer official showcase pages
@@ -770,6 +778,7 @@ const showcaseByProject: Record<string, ProjectShowcase[]> = {
   blendergis: [
     { name: 'BlenderGIS Demos', kind: 'demo', url: 'https://github.com/domlysz/BlenderGIS/wiki', note: '官方 Wiki 中的地图与地形示例' },
   ],
+  ...offsyntaxShowcases,
 }
 
 const creatorIdsByProject: Record<string, string[]> = {
@@ -781,6 +790,7 @@ const creatorIdsByProject: Record<string, string[]> = {
   kenney: ['kenney'],
   threejs: ['threejs-team'],
   comfyui: ['comfyui-team'],
+  ...offsyntaxCreatorIdsByProject,
 }
 
 for (const project of projects) {
@@ -801,7 +811,7 @@ export const creators: Creator[] = [
       { label: 'X', href: 'https://x.com/godotengine' },
       { label: 'GitHub', href: 'https://github.com/godotengine' },
     ],
-    projectIds: ['godot'],
+    projectIds: ['godot', 'godot-demo-projects'],
     works: [
       { name: 'Godot Engine', kind: 'project', url: 'https://godotengine.org/', projectIds: ['godot'] },
       { name: 'Godot Showcase', kind: 'showcase', url: 'https://godotengine.org/showcase/', projectIds: ['godot'] },
@@ -931,6 +941,7 @@ export const creators: Creator[] = [
       { name: 'ComfyUI Examples', kind: 'showcase', url: 'https://comfyanonymous.github.io/ComfyUI_examples/', projectIds: ['comfyui'] },
     ],
   },
+  ...offsyntaxCreators,
 ]
 
 export const skills: Skill[] = [
@@ -940,9 +951,10 @@ export const skills: Skill[] = [
   { id: 'multiplayer', name: '多人房间', mark: 'NET', description: '从房间、同步到服务端部署，搭出可玩的多人基础。', accent: '#ff9bb4', tools: ['Colyseus', 'Godot Engine', 'Bevy'], projectIds: ['colyseus', 'godot', 'bevy'], creatorIds: ['bevy-team', 'godot-foundation'] },
   { id: 'ai-assets', name: 'AI 资产工作流', mark: 'AI', description: '把生成模型和节点流程接进角色、材质与概念设计。', accent: '#f1b6ff', tools: ['ComfyUI', 'Diffusers', 'Blender'], projectIds: ['comfyui', 'diffusers', 'blender'], creatorIds: ['comfyui-team', 'blender-foundation'] },
   { id: 'no-code', name: '无代码原型', mark: 'NO', description: '用可视化事件把想法变成第一个可玩的版本。', accent: '#ffe07d', tools: ['GDevelop', 'Kenney Assets'], projectIds: ['gdevelop', 'kenney'], creatorIds: ['gdevelop-team', 'kenney'] },
+  ...offsyntaxSkills,
 ]
 
-export const technologyOptions = ['2D', '3D', 'Web', 'WebGPU', 'Rust', 'C#', 'Python', '程序化', '多人', 'CC0', 'AI', '体素', 'Blender', 'Godot']
+export const technologyOptions = ['2D', '3D', 'Web', 'WebGPU', 'Shader', 'GLTF', 'Audio', 'UI', 'Rust', 'C#', 'Python', '程序化', '多人', 'CC0', 'AI', '体素', 'Blender', 'Godot']
 export const deploymentOptions = [
   { id: 'web', label: 'Web / 浏览器' },
   { id: 'desktop', label: '桌面端' },
