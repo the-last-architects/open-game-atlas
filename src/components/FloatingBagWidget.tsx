@@ -1,4 +1,6 @@
 import type { CSSProperties, RefObject } from 'react'
+import { messages } from '../i18n'
+import type { Locale } from '../i18n'
 import { FrostedStackPanel } from './FrostedStackPanel'
 import type { Project } from '../types'
 
@@ -13,6 +15,7 @@ export type FlyingCover = {
 }
 
 type FloatingBagWidgetProps = {
+  locale: Locale
   items: Project[]
   open: boolean
   inspectorOpen: boolean
@@ -30,6 +33,7 @@ type FloatingBagWidgetProps = {
 }
 
 export function FloatingBagWidget({
+  locale,
   items,
   open,
   inspectorOpen,
@@ -45,9 +49,10 @@ export function FloatingBagWidget({
   onOpenProject,
   onClear,
 }: FloatingBagWidgetProps) {
+  const t = messages[locale]
+
   return (
     <>
-      {/* Flying project cover thumbnails arcing into the bottom-right bag */}
       {flyingItems.map((fly) => (
         <div
           key={fly.key}
@@ -67,7 +72,6 @@ export function FloatingBagWidget({
         </div>
       ))}
 
-      {/* Bottom-right tactile Frosted Shopping Bag Dock */}
       <div className={`bag-dock ${inspectorOpen ? 'bag-dock--shifted' : ''}`}>
         {toastLabel && !open && (
           <div className="bag-toast" role="status" aria-live="polite">
@@ -82,12 +86,11 @@ export function FloatingBagWidget({
           key={`bag-btn-${pulseTick}`}
           className={`bag-fab ${pulseTick > 0 ? 'bag-fab--catch' : ''} ${open ? 'bag-fab--open' : ''}`}
           onClick={onToggleOpen}
-          aria-label={`打开游戏栈购物袋，当前 ${items.length} 项`}
+          aria-label={t.bagOpenAria(items.length)}
           aria-expanded={open}
         >
           {pulseTick > 0 && <span className="bag-fab__ripple" aria-hidden="true" />}
 
-          {/* Miniature Ref 2 frosted carrier bag preview */}
           <span className="mini-bag" aria-hidden="true">
             <span className="mini-bag__contents">
               {items.slice(0, 3).map((item, idx) => (
@@ -102,23 +105,23 @@ export function FloatingBagWidget({
           </span>
 
           <span className="bag-fab__label">
-            <span>bag</span>
+            <span>{t.bagLabel}</span>
             <strong className="bag-fab__count">{items.length}</strong>
           </span>
         </button>
       </div>
 
-      {/* Expandable Frosted Stack Drawer anchored from bottom-right */}
       {open && (
         <div className="bag-sheet-layer" role="presentation">
           <button
             type="button"
             className="sheet-scrim"
             onClick={onClose}
-            aria-label="关闭购物袋"
+            aria-label={t.closeBag}
           />
-          <aside className="bag-popover" role="dialog" aria-modal="true" aria-label="游戏栈购物袋">
+          <aside className="bag-popover" role="dialog" aria-modal="true" aria-label={t.bagDialogAria}>
             <FrostedStackPanel
+              locale={locale}
               items={items}
               coverPath={coverPath}
               publicPath={publicPath}

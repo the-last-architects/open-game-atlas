@@ -1,22 +1,27 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowUpRight, Check, Copy, PanelRightClose, Plus } from 'lucide-react'
-import { creators, projects, skills } from '../data/projects'
+import { messages } from '../i18n'
+import type { Locale } from '../i18n'
 import { getLaunchOptions } from '../lib/project-actions'
 import type { Creator, Project, ProjectShowcase, Skill } from '../types'
 
-export type InspectorTarget =
-  | { kind: 'project'; item: Project }
-  | { kind: 'creator'; item: Creator }
-  | { kind: 'skill'; item: Skill }
+export type InspectorTargetRef =
+  | { kind: 'project'; id: string }
+  | { kind: 'creator'; id: string }
+  | { kind: 'skill'; id: string }
 
 type InspectorSheetProps = {
-  target: InspectorTarget
+  locale: Locale
+  target: InspectorTargetRef
+  allProjects: Project[]
+  allCreators: Creator[]
+  allSkills: Skill[]
   canGoBack: boolean
   coverPath: (project: Project) => string
   stackIds: string[]
   onBack: () => void
   onClose: () => void
-  onNavigate: (next: InspectorTarget) => void
+  onNavigate: (next: InspectorTargetRef) => void
   onToggleStack: (project: Project, sourceEl?: HTMLElement | null) => void
   onAddManyToStack: (items: Project[], sourceEl?: HTMLElement | null) => void
 }
@@ -28,7 +33,11 @@ const showcaseKindLabel: Record<ProjectShowcase['kind'], string> = {
 }
 
 export function InspectorSheet({
+  locale,
   target,
+  allProjects,
+  allCreators,
+  allSkills,
   canGoBack,
   coverPath,
   stackIds,
@@ -39,6 +48,16 @@ export function InspectorSheet({
   onAddManyToStack,
 }: InspectorSheetProps) {
   const [copiedSetup, setCopiedSetup] = useState(false)
+  const t = messages[locale]
+
+  const projectItem =
+    target.kind === 'project' ? allProjects.find((p) => p.id === target.id) ?? null : null
+  const creatorItem =
+    target.kind === 'creator' ? allCreators.find((c) => c.id === target.id) ?? null : null
+  const skillItem =
+    target.kind === 'skill' ? allSkills.find((s) => s.id === target.id) ?? null : null
+
+  if (!projectItem && !creatorItem && !skillItem) return null
 
   const copySetup = async (text: string) => {
     await navigator.clipboard?.writeText(text)
@@ -52,12 +71,12 @@ export function InspectorSheet({
         type="button"
         className="detail-mobile-scrim"
         onClick={onClose}
-        aria-label="收起详情预览"
+        aria-label={t.closeDetail}
       />
       <aside
         className="detail-pane"
         role="complementary"
-        aria-label="项目详情预览"
+        aria-label={t.detailAria}
         aria-labelledby="inspector-title"
       >
         <div className="detail-pane__bar">
@@ -65,34 +84,34 @@ export function InspectorSheet({
             {canGoBack && (
               <button type="button" className="text-back" onClick={onBack}>
                 <ArrowLeft size={18} strokeWidth={1.7} />
-                <span>返回</span>
+                <span>{t.back}</span>
               </button>
             )}
             <span className="micro-label">
-              {target.kind === 'project'
-                ? target.item.categoryLabel
-                : target.kind === 'creator'
-                  ? `Creator · ${target.item.type}`
-                  : `Skill · ${target.item.mark}`}
+              {projectItem
+                ? projectItem.categoryLabel
+                : creatorItem
+                  ? `Creator · ${creatorItem.type}`
+                  : `Skill · ${skillItem!.mark}`}
             </span>
           </div>
 
           <div className="detail-pane__bar-actions">
-            {target.kind === 'project' && (
+            {projectItem && (
               <button
                 type="button"
-                className={`pill-cta ${stackIds.includes(target.item.id) ? 'pill-cta--muted' : ''}`}
-                onClick={(event) => onToggleStack(target.item, event.currentTarget)}
+                className={`pill-cta ${stackIds.includes(projectItem.id) ? 'pill-cta--muted' : ''}`}
+                onClick={(event) => onToggleStack(projectItem, event.currentTarget)}
               >
-                {stackIds.includes(target.item.id) ? (
+                {stackIds.includes(projectItem.id) ? (
                   <>
                     <Check size={16} strokeWidth={2.2} />
-                    <span>已在购物袋</span>
+                    <span>{t.inBag}</span>
                   </>
                 ) : (
                   <>
                     <Plus size={16} strokeWidth={2} />
-                    <span>加入购物袋</span>
+                    <span>{t.addToBag}</span>
                   </>
                 )}
               </button>
@@ -101,8 +120,8 @@ export function InspectorSheet({
               type="button"
               className="quiet-icon-btn"
               onClick={onClose}
-              aria-label="收起右侧预览栏"
-              title="收起右侧预览栏 (Esc)"
+              aria-label={t.collapseDetail}
+              title={t.collapseDetail}
             >
               <PanelRightClose size={20} strokeWidth={1.7} />
             </button>
@@ -110,9 +129,12 @@ export function InspectorSheet({
         </div>
 
         <div className="detail-pane__scroll">
-          {target.kind === 'project' && (
+          {projectItem && (
             <ProjectSpecimen
-              project={target.item}
+              locale={locale}
+              project={projectItem}
+              allCreators={allCreators}
+              allSkills={allSkills}
               coverPath={coverPath}
               copiedSetup={copiedSetup}
               onCopySetup={copySetup}
@@ -120,17 +142,22 @@ export function InspectorSheet({
             />
           )}
 
-          {target.kind === 'creator' && (
+          {creatorItem && (
             <CreatorSpecimen
-              creator={target.item}
+              locale={locale}
+              creator={creatorItem}
+              allProjects={allProjects}
               coverPath={coverPath}
               onNavigate={onNavigate}
             />
           )}
 
-          {target.kind === 'skill' && (
+          {skillItem && (
             <SkillSpecimen
-              skill={target.item}
+              locale={locale}
+              skill={skillItem}
+              allProjects={allProjects}
+              allCreators={allCreators}
               coverPath={coverPath}
               stackIds={stackIds}
               onNavigate={onNavigate}
@@ -145,23 +172,30 @@ export function InspectorSheet({
 }
 
 function ProjectSpecimen({
+  locale,
   project,
+  allCreators,
+  allSkills,
   coverPath,
   copiedSetup,
   onCopySetup,
   onNavigate,
 }: {
+  locale: Locale
   project: Project
+  allCreators: Creator[]
+  allSkills: Skill[]
   coverPath: (project: Project) => string
   copiedSetup: boolean
   onCopySetup: (text: string) => void
-  onNavigate: (next: InspectorTarget) => void
+  onNavigate: (next: InspectorTargetRef) => void
 }) {
-  const launchOptions = getLaunchOptions(project)
+  const t = messages[locale]
+  const launchOptions = getLaunchOptions(project, locale)
   const projectCreators = (project.creatorIds ?? [])
-    .map((id) => creators.find((creator) => creator.id === id))
+    .map((id) => allCreators.find((creator) => creator.id === id))
     .filter((creator): creator is Creator => Boolean(creator))
-  const projectSkills = skills.filter((skill) => skill.projectIds.includes(project.id))
+  const projectSkills = allSkills.filter((skill) => skill.projectIds.includes(project.id))
 
   return (
     <div className="specimen-body">
@@ -171,7 +205,7 @@ function ProjectSpecimen({
         </div>
         <figcaption className="specimen-plate__caption">
           <span>{project.license}</span>
-          <span>{project.stars} stars</span>
+          <span>{project.stars === 'curated' ? (locale === 'en' ? 'curated' : '精选收录') : `${project.stars} stars`}</span>
           <span>{project.updated}</span>
         </figcaption>
       </figure>
@@ -183,7 +217,7 @@ function ProjectSpecimen({
       </header>
 
       <section className="specimen-section">
-        <h3 className="micro-label">Highlights</h3>
+        <h3 className="micro-label">{t.highlightsHeading}</h3>
         <ul className="editorial-list">
           {project.highlights.map((highlight) => (
             <li key={highlight}>{highlight}</li>
@@ -193,7 +227,7 @@ function ProjectSpecimen({
 
       <section className="specimen-section">
         <div className="specimen-section__head">
-          <h3 className="micro-label">使用了这个项目构建的游戏 / 案例</h3>
+          <h3 className="micro-label">{t.showcasesHeading}</h3>
           <span className="micro-count">{project.showcases?.length ?? 0}</span>
         </div>
         {project.showcases?.length ? (
@@ -219,20 +253,20 @@ function ProjectSpecimen({
             ))}
           </div>
         ) : (
-          <p className="specimen-empty">公开游戏与案例正在收录。</p>
+          <p className="specimen-empty">{t.showcasesEmpty}</p>
         )}
       </section>
 
       {projectCreators.length > 0 && (
         <section className="specimen-section">
-          <h3 className="micro-label">创作者</h3>
+          <h3 className="micro-label">{t.creatorsHeading}</h3>
           <div className="editorial-table">
             {projectCreators.map((creator) => (
               <button
                 type="button"
                 className="editorial-row"
                 key={creator.id}
-                onClick={() => onNavigate({ kind: 'creator', item: creator })}
+                onClick={() => onNavigate({ kind: 'creator', id: creator.id })}
               >
                 <span className="editorial-row__mark">{creator.mark}</span>
                 <span className="editorial-row__main">
@@ -248,14 +282,14 @@ function ProjectSpecimen({
 
       {projectSkills.length > 0 && (
         <section className="specimen-section">
-          <h3 className="micro-label">所属 Skill 路径</h3>
+          <h3 className="micro-label">{t.skillsHeading}</h3>
           <div className="editorial-table">
             {projectSkills.map((skill) => (
               <button
                 type="button"
                 className="editorial-row"
                 key={skill.id}
-                onClick={() => onNavigate({ kind: 'skill', item: skill })}
+                onClick={() => onNavigate({ kind: 'skill', id: skill.id })}
               >
                 <span className="editorial-row__kind">{skill.mark}</span>
                 <span className="editorial-row__main">
@@ -271,11 +305,11 @@ function ProjectSpecimen({
 
       <section className="specimen-section specimen-meta-grid">
         <div>
-          <h3 className="micro-label">适用场景</h3>
+          <h3 className="micro-label">{t.useCasesHeading}</h3>
           <p className="slash-list">{project.useCases.join(' / ')}</p>
         </div>
         <div>
-          <h3 className="micro-label">技术与平台</h3>
+          <h3 className="micro-label">{t.techPlatformsHeading}</h3>
           <p className="slash-list">
             {[...project.technologies, ...project.platforms.slice(0, 3)].join(' / ')}
           </p>
@@ -283,7 +317,7 @@ function ProjectSpecimen({
       </section>
 
       <section className="specimen-section">
-        <h3 className="micro-label">开始与一键部署</h3>
+        <h3 className="micro-label">{t.startDeployHeading}</h3>
         <div className="editorial-table">
           {launchOptions.map((option) => (
             <a
@@ -304,8 +338,8 @@ function ProjectSpecimen({
           <a className="editorial-row" href={project.docs} target="_blank" rel="noreferrer">
             <span className="editorial-row__kind">docs</span>
             <span className="editorial-row__main">
-              <strong>官方文档</strong>
-              <small>API 参考与入门指南</small>
+              <strong>{t.officialDocsTitle}</strong>
+              <small>{t.officialDocsSub}</small>
             </span>
             <ArrowUpRight size={18} strokeWidth={1.6} />
           </a>
@@ -315,12 +349,12 @@ function ProjectSpecimen({
           type="button"
           className="setup-command"
           onClick={() => onCopySetup(project.setup)}
-          title="点击复制安装命令"
+          title={t.copySetupTitle}
         >
           <code>{project.setup}</code>
           <span className="setup-command__action">
             {copiedSetup ? <Check size={16} /> : <Copy size={16} />}
-            <span>{copiedSetup ? '已复制' : '复制'}</span>
+            <span>{copiedSetup ? t.copied : t.copy}</span>
           </span>
         </button>
       </section>
@@ -329,16 +363,21 @@ function ProjectSpecimen({
 }
 
 function CreatorSpecimen({
+  locale,
   creator,
+  allProjects,
   coverPath,
   onNavigate,
 }: {
+  locale: Locale
   creator: Creator
+  allProjects: Project[]
   coverPath: (project: Project) => string
-  onNavigate: (next: InspectorTarget) => void
+  onNavigate: (next: InspectorTargetRef) => void
 }) {
+  const t = messages[locale]
   const creatorProjects = creator.projectIds
-    .map((id) => projects.find((project) => project.id === id))
+    .map((id) => allProjects.find((project) => project.id === id))
     .filter((project): project is Project => Boolean(project))
 
   const creatorGames = creatorProjects.flatMap((project) =>
@@ -371,7 +410,7 @@ function CreatorSpecimen({
 
       <section className="specimen-section">
         <div className="specimen-section__head">
-          <h3 className="micro-label">关联开源项目</h3>
+          <h3 className="micro-label">{t.relatedProjectsHeading}</h3>
           <span className="micro-count">{creatorProjects.length}</span>
         </div>
         <div className="editorial-table">
@@ -380,7 +419,7 @@ function CreatorSpecimen({
               type="button"
               className="editorial-row editorial-row--media"
               key={project.id}
-              onClick={() => onNavigate({ kind: 'project', item: project })}
+              onClick={() => onNavigate({ kind: 'project', id: project.id })}
             >
               <span
                 className="editorial-row__thumb"
@@ -400,7 +439,7 @@ function CreatorSpecimen({
 
       {creatorGames.length > 0 && (
         <section className="specimen-section">
-          <h3 className="micro-label">使用其项目构建的公开游戏</h3>
+          <h3 className="micro-label">{t.publicGamesHeading}</h3>
           <div className="editorial-table">
             {creatorGames.map((game) => (
               <a
@@ -423,7 +462,7 @@ function CreatorSpecimen({
       )}
 
       <section className="specimen-section">
-        <h3 className="micro-label">代表作品与入口</h3>
+        <h3 className="micro-label">{t.publicWorksHeading}</h3>
         <div className="editorial-table">
           {creator.works.map((work) => (
             <a
@@ -448,26 +487,33 @@ function CreatorSpecimen({
 }
 
 function SkillSpecimen({
+  locale,
   skill,
+  allProjects,
+  allCreators,
   coverPath,
   stackIds,
   onNavigate,
   onToggleStack,
   onAddManyToStack,
 }: {
+  locale: Locale
   skill: Skill
+  allProjects: Project[]
+  allCreators: Creator[]
   coverPath: (project: Project) => string
   stackIds: string[]
-  onNavigate: (next: InspectorTarget) => void
+  onNavigate: (next: InspectorTargetRef) => void
   onToggleStack: (project: Project, sourceEl?: HTMLElement | null) => void
   onAddManyToStack: (items: Project[], sourceEl?: HTMLElement | null) => void
 }) {
+  const t = messages[locale]
   const skillProjects = skill.projectIds
-    .map((id) => projects.find((project) => project.id === id))
+    .map((id) => allProjects.find((project) => project.id === id))
     .filter((project): project is Project => Boolean(project))
 
   const skillCreators = (skill.creatorIds ?? [])
-    .map((id) => creators.find((creator) => creator.id === id))
+    .map((id) => allCreators.find((creator) => creator.id === id))
     .filter((creator): creator is Creator => Boolean(creator))
 
   return (
@@ -483,19 +529,19 @@ function SkillSpecimen({
             onClick={(event) => onAddManyToStack(skillProjects, event.currentTarget)}
           >
             <Plus size={16} strokeWidth={2} />
-            <span>整套加入购物袋 ({skillProjects.length})</span>
+            <span>{t.addAllToBag(skillProjects.length)}</span>
           </button>
         </div>
       </header>
 
       <section className="specimen-section">
-        <h3 className="micro-label">路径工具</h3>
+        <h3 className="micro-label">{t.pathToolsHeading}</h3>
         <p className="slash-list">{skill.tools.join(' / ')}</p>
       </section>
 
       <section className="specimen-section">
         <div className="specimen-section__head">
-          <h3 className="micro-label">关联开源项目</h3>
+          <h3 className="micro-label">{t.relatedProjectsHeading}</h3>
           <span className="micro-count">{skillProjects.length}</span>
         </div>
         <div className="editorial-table">
@@ -506,7 +552,7 @@ function SkillSpecimen({
                 <button
                   type="button"
                   className="editorial-row__link-area"
-                  onClick={() => onNavigate({ kind: 'project', item: project })}
+                  onClick={() => onNavigate({ kind: 'project', id: project.id })}
                 >
                   <span
                     className="editorial-row__thumb"
@@ -521,7 +567,7 @@ function SkillSpecimen({
                   type="button"
                   className={`mini-plus ${inStack ? 'mini-plus--active' : ''}`}
                   onClick={(event) => onToggleStack(project, event.currentTarget)}
-                  aria-label={inStack ? `移除 ${project.name}` : `收入 ${project.name}`}
+                  aria-label={inStack ? t.removeFromBagOf(project.name) : t.addToBagOf(project.name)}
                 >
                   {inStack ? <Check size={16} /> : <Plus size={16} />}
                 </button>
@@ -533,14 +579,14 @@ function SkillSpecimen({
 
       {skillCreators.length > 0 && (
         <section className="specimen-section">
-          <h3 className="micro-label">相关创作者</h3>
+          <h3 className="micro-label">{t.relatedCreatorsHeading}</h3>
           <div className="editorial-table">
             {skillCreators.map((creator) => (
               <button
                 type="button"
                 className="editorial-row"
                 key={creator.id}
-                onClick={() => onNavigate({ kind: 'creator', item: creator })}
+                onClick={() => onNavigate({ kind: 'creator', id: creator.id })}
               >
                 <span className="editorial-row__mark">{creator.mark}</span>
                 <span className="editorial-row__main">

@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Check,
   Compass,
+  Globe,
   Layers,
   Menu,
   PanelLeftClose,
@@ -18,8 +19,18 @@ import { FeaturedStage } from './components/FeaturedStage'
 import { FloatingBagWidget } from './components/FloatingBagWidget'
 import type { FlyingCover } from './components/FloatingBagWidget'
 import { InspectorSheet } from './components/InspectorSheet'
-import type { InspectorTarget } from './components/InspectorSheet'
+import type { InspectorTargetRef } from './components/InspectorSheet'
+import { localizeCreator, localizeProject, localizeSkill } from './data/catalog-en'
 import { categories, creators, deploymentOptions, projects, skills, technologyOptions } from './data/projects'
+import {
+  categoryLabels,
+  deploymentLabels,
+  messages,
+  persistLocale,
+  resolveInitialLocale,
+  translateTech,
+} from './i18n'
+import type { Locale } from './i18n'
 import { atlasThemes, pickAtlasTheme } from './themes'
 import type { AtlasTheme } from './themes'
 import type { CategoryId, Creator, Project, Skill } from './types'
@@ -34,6 +45,7 @@ const publicPath = (path: string) => `${import.meta.env.BASE_URL}${path.replace(
 const coverPath = (project: Project) => publicPath(project.cover ?? `covers/${project.id}.webp`)
 
 function App() {
+  const [locale, setLocale] = useState<Locale>(resolveInitialLocale)
   const [theme, setTheme] = useState<AtlasTheme>(pickAtlasTheme)
   const [query, setQuery] = useState('')
   const [activeSection, setActiveSection] = useState<ActiveSection>('projects')
@@ -44,15 +56,13 @@ function App() {
   const [deployment, setDeployment] = useState<string | null>(null)
   const [sort, setSort] = useState<SortOption>('relevance')
 
-  // Left and right sidebars BOTH start collapsed by default
   const [sidebarCollapsed, setSidebarCollapsed] = useState(true)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [bagOpen, setBagOpen] = useState(false)
   const [stackIds, setStackIds] = useState<string[]>(DEFAULT_STACK_IDS)
-  const [inspectorStack, setInspectorStack] = useState<InspectorTarget[]>([])
+  const [inspectorStack, setInspectorStack] = useState<InspectorTargetRef[]>([])
   const [copiedApi, setCopiedApi] = useState(false)
 
-  // Dynamic bag animation states
   const [flyingItems, setFlyingItems] = useState<FlyingCover[]>([])
   const [bagPulseTick, setBagPulseTick] = useState(0)
   const [bagToast, setBagToast] = useState<string | null>(null)
@@ -62,8 +72,13 @@ function App() {
   const flyCounterRef = useRef(0)
   const toastTimerRef = useRef<number | null>(null)
 
+  const t = messages[locale]
   const currentInspector = inspectorStack[inspectorStack.length - 1] ?? null
   const inspectorOpen = Boolean(currentInspector)
+
+  useEffect(() => {
+    persistLocale(locale)
+  }, [locale])
 
   useEffect(() => {
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme.vars['--paper'])
@@ -89,17 +104,44 @@ function App() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [bagOpen, inspectorStack.length, mobileNavOpen])
 
+  const toggleLocale = () => {
+    setLocale((prev) => {
+      const next: Locale = prev === 'en' ? 'zh' : 'en'
+      try {
+        const url = new URL(window.location.href)
+        url.searchParams.set('lang', next)
+        window.history.replaceState({}, '', url.toString())
+      } catch {
+        // Ignore history restrictions.
+      }
+      return next
+    })
+  }
+
   const cycleTheme = () => {
     const currentIdx = atlasThemes.findIndex((item) => item.id === theme.id)
     setTheme(atlasThemes[(currentIdx + 1) % atlasThemes.length])
   }
 
+  const localizedProjects = useMemo(
+    () => projects.map((project) => localizeProject(project, locale)),
+    [locale],
+  )
+  const localizedCreators = useMemo(
+    () => creators.map((creator) => localizeCreator(creator, locale)),
+    [locale],
+  )
+  const localizedSkills = useMemo(
+    () => skills.map((skill) => localizeSkill(skill, locale)),
+    [locale],
+  )
+
   const stackProjects = useMemo(
     () =>
       stackIds
-        .map((id) => projects.find((project) => project.id === id))
+        .map((id) => localizedProjects.find((project) => project.id === id))
         .filter((project): project is Project => Boolean(project)),
-    [stackIds],
+    [localizedProjects, stackIds],
   )
 
   const triggerBagFeedback = (project: Project, sourceEl?: HTMLElement | null, customToast?: string) => {
@@ -133,7 +175,7 @@ function App() {
 
     window.setTimeout(() => {
       setBagPulseTick((prev) => prev + 1)
-      setBagToast(customToast ?? `已加入 ${project.name}`)
+      setBagToast(customToast ?? t.addedToBagToast(project.name))
       if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current)
       toastTimerRef.current = window.setTimeout(() => setBagToast(null), 2000)
     }, sourceRect && bagRect ? 290 : 0)
@@ -156,14 +198,14 @@ function App() {
       for (const item of items) next.add(item.id)
       return Array.from(next)
     })
-    triggerBagFeedback(items[0], sourceEl, `已加入 ${items.length} 个项目`)
+    triggerBagFeedback(items[0], sourceEl, t.addedManyToast(items.length))
   }
 
-  const openInspector = (target: InspectorTarget) => {
+  const openInspector = (target: InspectorTargetRef) => {
     setInspectorStack([target])
   }
 
-  const pushInspector = (target: InspectorTarget) => {
+  const pushInspector = (target: InspectorTargetRef) => {
     setInspectorStack((prev) => [...prev, target])
   }
 
@@ -171,23 +213,32 @@ function App() {
     setInspectorStack((prev) => prev.slice(0, -1))
   }
 
-  const featuredProjects = useMemo(() => projects.filter((project) => project.featured), [])
+  const featuredProjects = useMemo(
+    () => localizedProjects.filter((project) => project.featured),
+    [localizedProjects],
+  )
 
   const filteredProjects = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase()
-    const filtered = projects.filter((project) => {
-      const matchesCategory = activeCategory === 'all' || project.category === activeCategory
+    const filtered = localizedProjects.filter((project, idx) => {
+      const raw = projects[idx]
+      const matchesCategory = activeCategory === 'all' || raw.category === activeCategory
       const matchesTechnology =
-        !technology || project.technologies.includes(technology) || project.tags.includes(technology)
-      const matchesDeployment = !deployment || project.deployment.includes(deployment)
+        !technology || raw.technologies.includes(technology) || raw.tags.includes(technology)
+      const matchesDeployment = !deployment || raw.deployment.includes(deployment)
       const searchable = [
         project.name,
         project.tagline,
         project.description,
         project.categoryLabel,
-        ...project.tags,
         ...project.technologies,
         ...project.useCases,
+        raw.tagline,
+        raw.description,
+        raw.categoryLabel,
+        ...raw.tags,
+        ...raw.technologies,
+        ...raw.useCases,
       ]
         .join(' ')
         .toLowerCase()
@@ -201,34 +252,40 @@ function App() {
 
     return [...filtered].sort((a, b) => {
       if (sort === 'name') return a.name.localeCompare(b.name)
-      if (sort === 'stars') return Number.parseFloat(b.stars) - Number.parseFloat(a.stars)
+      if (sort === 'stars') return (Number.parseFloat(b.stars) || 0) - (Number.parseFloat(a.stars) || 0)
       return Number(Boolean(b.featured)) - Number(Boolean(a.featured))
     })
-  }, [activeCategory, deployment, query, sort, technology])
+  }, [activeCategory, deployment, localizedProjects, query, sort, technology])
 
   const filteredCreators = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase()
-    if (!normalizedQuery) return creators
-    return creators.filter((creator) =>
-      [
+    if (!normalizedQuery) return localizedCreators
+    return localizedCreators.filter((creator, idx) => {
+      const raw = creators[idx]
+      return [
         creator.name,
         creator.bio,
+        raw.bio,
         ...creator.links.map((link) => link.label),
         ...creator.works.map((work) => work.name),
       ]
         .join(' ')
         .toLowerCase()
-        .includes(normalizedQuery),
-    )
-  }, [query])
+        .includes(normalizedQuery)
+    })
+  }, [localizedCreators, query])
 
   const filteredSkills = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase()
-    if (!normalizedQuery) return skills
-    return skills.filter((skill) =>
-      [skill.name, skill.description, ...skill.tools].join(' ').toLowerCase().includes(normalizedQuery),
-    )
-  }, [query])
+    if (!normalizedQuery) return localizedSkills
+    return localizedSkills.filter((skill, idx) => {
+      const raw = skills[idx]
+      return [skill.name, skill.description, raw.name, raw.description, ...skill.tools]
+        .join(' ')
+        .toLowerCase()
+        .includes(normalizedQuery)
+    })
+  }, [localizedSkills, query])
 
   const clearFilters = () => {
     setTechnology(null)
@@ -237,8 +294,10 @@ function App() {
     setActiveCategory('all')
   }
 
+  const apiEndpointPath = locale === 'en' ? 'api/projects.en.json' : 'api/projects.json'
+
   const copyApiEndpoint = async () => {
-    await navigator.clipboard?.writeText(`${window.location.origin}${publicPath('api/projects.json')}`)
+    await navigator.clipboard?.writeText(`${window.location.origin}${publicPath(apiEndpointPath)}`)
     setCopiedApi(true)
     window.setTimeout(() => setCopiedApi(false), 1600)
   }
@@ -276,7 +335,7 @@ function App() {
         ? 'skills'
         : activeCategory === 'all'
           ? 'catalog'
-          : categories.find((c) => c.id === activeCategory)?.label ?? 'catalog'
+          : categoryLabels[locale][activeCategory]
 
   const hasActiveFilters = Boolean(technology || deployment || query.trim())
   const showHeroPoster =
@@ -288,10 +347,10 @@ function App() {
       data-theme={theme.id}
       style={theme.vars as CSSProperties}
     >
-      {/* Left minimalist sticky collapsible sidebar (default collapsed) */}
+      {/* Left minimalist sticky collapsible sidebar */}
       <aside
         className={`nav-rail ${mobileNavOpen ? 'nav-rail--open' : ''} ${sidebarCollapsed ? 'nav-rail--collapsed' : ''}`}
-        aria-label="主导航"
+        aria-label={t.navAria}
       >
         <div className="nav-rail__head">
           <a
@@ -316,9 +375,9 @@ function App() {
             type="button"
             className="quiet-icon-btn nav-rail__collapse"
             onClick={() => setSidebarCollapsed((prev) => !prev)}
-            aria-label={sidebarCollapsed ? '展开侧边栏' : '收起侧边栏'}
+            aria-label={sidebarCollapsed ? t.expandSidebar : t.collapseSidebar}
             aria-expanded={!sidebarCollapsed}
-            title={sidebarCollapsed ? '展开侧边栏' : '收起侧边栏'}
+            title={sidebarCollapsed ? t.expandSidebar : t.collapseSidebar}
           >
             {sidebarCollapsed ? <PanelLeftOpen size={19} strokeWidth={1.6} /> : <PanelLeftClose size={19} strokeWidth={1.6} />}
           </button>
@@ -327,7 +386,7 @@ function App() {
             type="button"
             className="quiet-icon-btn nav-rail__mobile-close"
             onClick={() => setMobileNavOpen(false)}
-            aria-label="关闭导航"
+            aria-label={t.closeNav}
           >
             <X size={20} strokeWidth={1.7} />
           </button>
@@ -338,10 +397,10 @@ function App() {
             type="button"
             className={`nav-item ${activeSection === 'projects' && activeCategory === 'all' ? 'nav-item--active' : ''}`}
             onClick={selectHome}
-            title={sidebarCollapsed ? 'Home' : undefined}
+            title={sidebarCollapsed ? t.home : undefined}
           >
             <span className="nav-item__icon"><Compass size={19} strokeWidth={1.7} /></span>
-            <span className="nav-item__label">Home</span>
+            <span className="nav-item__label">{t.home}</span>
           </button>
 
           <div className="nav-group">
@@ -359,11 +418,11 @@ function App() {
                 }
               }}
               aria-expanded={catalogExpanded}
-              title={sidebarCollapsed ? 'Catalog' : undefined}
+              title={sidebarCollapsed ? t.catalog : undefined}
             >
               <span className="nav-item__icon"><Layers size={19} strokeWidth={1.7} /></span>
               <span className="nav-item__label">
-                Catalog
+                {t.catalog}
                 <span className="nav-item__sign">{catalogExpanded ? '–' : '+'}</span>
               </span>
             </button>
@@ -379,7 +438,7 @@ function App() {
                       className={`nav-subitem ${isActive ? 'nav-subitem--active' : ''}`}
                       onClick={() => selectCategory(category.id)}
                     >
-                      <span>{category.label}</span>
+                      <span>{categoryLabels[locale][category.id]}</span>
                     </button>
                   )
                 })}
@@ -391,20 +450,20 @@ function App() {
             type="button"
             className={`nav-item ${activeSection === 'creators' ? 'nav-item--active' : ''}`}
             onClick={() => selectSection('creators')}
-            title={sidebarCollapsed ? 'Creators' : undefined}
+            title={sidebarCollapsed ? t.creators : undefined}
           >
             <span className="nav-item__icon"><Users size={19} strokeWidth={1.7} /></span>
-            <span className="nav-item__label">Creators</span>
+            <span className="nav-item__label">{t.creators}</span>
           </button>
 
           <button
             type="button"
             className={`nav-item ${activeSection === 'skills' ? 'nav-item--active' : ''}`}
             onClick={() => selectSection('skills')}
-            title={sidebarCollapsed ? 'Skills' : undefined}
+            title={sidebarCollapsed ? t.skills : undefined}
           >
             <span className="nav-item__icon"><Sparkles size={19} strokeWidth={1.7} /></span>
-            <span className="nav-item__label">Skills</span>
+            <span className="nav-item__label">{t.skills}</span>
           </button>
 
           {!sidebarCollapsed && activeSection === 'projects' && (
@@ -415,29 +474,29 @@ function App() {
                 onClick={() => setFiltersExpanded((prev) => !prev)}
                 aria-expanded={filtersExpanded}
               >
-                <span>Filters{technology || deployment ? ' ·' : ''}</span>
+                <span>{t.filters}{technology || deployment ? ' ·' : ''}</span>
                 <span>{filtersExpanded ? '–' : '+'}</span>
               </button>
 
               {filtersExpanded && (
                 <div className="nav-filter-body">
                   <div className="nav-filter-group">
-                    <span className="micro-label">Tech</span>
+                    <span className="micro-label">{t.tech}</span>
                     <div className="nav-filter-list">
-                      {technologyOptions.slice(0, 10).map((option) => (
+                      {technologyOptions.slice(0, 12).map((option) => (
                         <button
                           type="button"
                           key={option}
                           className={`nav-filter-item ${technology === option ? 'nav-filter-item--active' : ''}`}
                           onClick={() => setTechnology(technology === option ? null : option)}
                         >
-                          {option}
+                          {translateTech(option, locale)}
                         </button>
                       ))}
                     </div>
                   </div>
                   <div className="nav-filter-group">
-                    <span className="micro-label">Target</span>
+                    <span className="micro-label">{t.target}</span>
                     <div className="nav-filter-list">
                       {deploymentOptions.map((option) => (
                         <button
@@ -446,7 +505,7 @@ function App() {
                           className={`nav-filter-item ${deployment === option.id ? 'nav-filter-item--active' : ''}`}
                           onClick={() => setDeployment(deployment === option.id ? null : option.id)}
                         >
-                          {option.label}
+                          {deploymentLabels[locale][option.id] ?? option.label}
                         </button>
                       ))}
                     </div>
@@ -460,9 +519,20 @@ function App() {
         <div className="nav-rail__foot">
           <button
             type="button"
+            className="lang-switcher"
+            onClick={toggleLocale}
+            title={t.switchLangTitle}
+            aria-label={t.switchLangTitle}
+          >
+            <Globe size={17} strokeWidth={1.7} />
+            <span>{t.switchLangLabel}</span>
+          </button>
+
+          <button
+            type="button"
             className="theme-switcher"
             onClick={cycleTheme}
-            title={`当前风格：${theme.label}（点击切换，刷新也会自动切换）`}
+            title={t.themeTitle(theme.label)}
           >
             <span className="theme-switcher__dot" />
             {!sidebarCollapsed && (
@@ -471,6 +541,7 @@ function App() {
               </span>
             )}
           </button>
+
           <a
             className="nav-foot-link"
             href="https://github.com/the-last-architects/open-game-atlas"
@@ -489,13 +560,12 @@ function App() {
           type="button"
           className="mobile-scrim"
           onClick={() => setMobileNavOpen(false)}
-          aria-label="关闭导航"
+          aria-label={t.closeNav}
         />
       )}
 
       {/* Full-bleed Main Editorial Canvas */}
       <div className="studio-main" id="top">
-        {/* Mobile header bar */}
         <header className="mobile-bar">
           <button
             type="button"
@@ -504,7 +574,7 @@ function App() {
               setSidebarCollapsed(false)
               setMobileNavOpen(true)
             }}
-            aria-label="打开菜单"
+            aria-label={t.openMenu}
           >
             <Menu size={21} strokeWidth={1.7} />
           </button>
@@ -518,22 +588,28 @@ function App() {
           >
             open game atlas<span>::</span>
           </a>
-          <span className="mobile-bar__spacer" aria-hidden="true" />
+          <button
+            type="button"
+            className="mobile-lang-btn"
+            onClick={toggleLocale}
+            aria-label={t.switchLangTitle}
+          >
+            {t.switchLangLabel}
+          </button>
         </header>
 
         <main className="studio-stream">
-          {/* Full-bleed Viewport Hero Poster (Ref 1) */}
           {showHeroPoster && (
             <FeaturedStage
+              locale={locale}
               projects={featuredProjects}
               coverPath={coverPath}
               stackIds={stackIds}
-              onOpenProject={(project) => openInspector({ kind: 'project', item: project })}
+              onOpenProject={(project) => openInspector({ kind: 'project', id: project.id })}
               onToggleStack={toggleStack}
             />
           )}
 
-          {/* Full-bleed Pinterest Wall Catalog / Creators / Skills */}
           <section className="catalog-section" id="catalog" aria-labelledby="catalog-heading">
             <div className="catalog-topbar">
               <div className="catalog-head__left">
@@ -555,15 +631,15 @@ function App() {
                   ref={searchRef}
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="搜索开源引擎、3D 技术、创作者或 Skill…"
-                  aria-label="搜索项目"
+                  placeholder={t.searchPlaceholder}
+                  aria-label={t.searchAria}
                 />
                 {query ? (
                   <button
                     type="button"
                     className="quiet-icon-btn"
                     onClick={() => setQuery('')}
-                    aria-label="清除搜索"
+                    aria-label={t.clearSearch}
                   >
                     <X size={17} />
                   </button>
@@ -576,18 +652,18 @@ function App() {
                 <div className="catalog-head__right">
                   {hasActiveFilters && (
                     <button type="button" className="text-muted-btn" onClick={clearFilters}>
-                      清除
+                      {t.clearFilters}
                     </button>
                   )}
                   <label className="quiet-select">
                     <select
                       value={sort}
                       onChange={(event) => setSort(event.target.value as SortOption)}
-                      aria-label="排序方式"
+                      aria-label={t.sortAria}
                     >
-                      <option value="relevance">精选优先</option>
-                      <option value="stars">社区热度</option>
-                      <option value="name">名称 A–Z</option>
+                      <option value="relevance">{t.sortRelevance}</option>
+                      <option value="stars">{t.sortStars}</option>
+                      <option value="name">{t.sortName}</option>
                     </select>
                   </label>
                 </div>
@@ -598,13 +674,13 @@ function App() {
               <div className="active-filter-strip">
                 {technology && (
                   <button type="button" className="filter-tag" onClick={() => setTechnology(null)}>
-                    <span>{technology}</span>
+                    <span>{translateTech(technology, locale)}</span>
                     <X size={15} />
                   </button>
                 )}
                 {deployment && (
                   <button type="button" className="filter-tag" onClick={() => setDeployment(null)}>
-                    <span>{deploymentOptions.find((o) => o.id === deployment)?.label}</span>
+                    <span>{deploymentLabels[locale][deployment] ?? deployment}</span>
                     <X size={15} />
                   </button>
                 )}
@@ -617,49 +693,51 @@ function App() {
                   {filteredProjects.map((project, index) => (
                     <PinterestCard
                       key={project.id}
+                      locale={locale}
                       project={project}
                       aspectRatio={MASONRY_RATIOS[index % MASONRY_RATIOS.length]}
                       inStack={stackIds.includes(project.id)}
                       selected={
-                        currentInspector?.kind === 'project' && currentInspector.item.id === project.id
+                        currentInspector?.kind === 'project' && currentInspector.id === project.id
                       }
-                      onOpen={() => openInspector({ kind: 'project', item: project })}
+                      onOpen={() => openInspector({ kind: 'project', id: project.id })}
                       onToggleStack={(el) => toggleStack(project, el)}
                     />
                   ))}
                 </div>
               ) : (
                 <div className="empty-editorial">
-                  <p>没有找到匹配的开源项目。</p>
+                  <p>{t.emptyProjects}</p>
                   <button type="button" className="pill-cta" onClick={clearFilters}>
-                    重置全部条件
+                    {t.resetAll}
                   </button>
                 </div>
               )
             ) : activeSection === 'creators' ? (
               <CreatorGrid
+                locale={locale}
                 items={filteredCreators}
-                selectedId={currentInspector?.kind === 'creator' ? currentInspector.item.id : null}
-                onOpen={(creator) => openInspector({ kind: 'creator', item: creator })}
+                selectedId={currentInspector?.kind === 'creator' ? currentInspector.id : null}
+                onOpen={(creator) => openInspector({ kind: 'creator', id: creator.id })}
               />
             ) : (
               <SkillGrid
+                locale={locale}
                 items={filteredSkills}
-                selectedId={currentInspector?.kind === 'skill' ? currentInspector.item.id : null}
-                onOpen={(skill) => openInspector({ kind: 'skill', item: skill })}
+                selectedId={currentInspector?.kind === 'skill' ? currentInspector.id : null}
+                onOpen={(skill) => openInspector({ kind: 'skill', id: skill.id })}
               />
             )}
           </section>
 
-          {/* Quiet editorial Open Data & MCP footer */}
           <footer className="editorial-footer" id="open-data">
             <div className="editorial-footer__lead">
               <h2 className="editorial-heading">open data &amp; mcp</h2>
-              <p>同一份开放目录，供人浏览，也供 AI Agent 通过 JSON 或 MCP 直接检索。</p>
+              <p>{t.footerLead}</p>
             </div>
             <div className="editorial-footer__links">
-              <a href={publicPath('api/projects.json')} target="_blank" rel="noreferrer">
-                projects.json <ArrowUpRight size={16} />
+              <a href={publicPath(apiEndpointPath)} target="_blank" rel="noreferrer">
+                {locale === 'en' ? 'projects.en.json' : 'projects.json'} <ArrowUpRight size={16} />
               </a>
               <a href={publicPath('llms.txt')} target="_blank" rel="noreferrer">
                 llms.txt <ArrowUpRight size={16} />
@@ -668,17 +746,20 @@ function App() {
                 mcp.json <ArrowUpRight size={16} />
               </a>
               <button type="button" onClick={copyApiEndpoint}>
-                {copiedApi ? '已复制 API' : '复制 API'}
+                {copiedApi ? t.copiedApi : t.copyApi}
               </button>
             </div>
           </footer>
         </main>
       </div>
 
-      {/* Right Wide Collapsible Project Detail Preview Sidebar (default collapsed) */}
       {currentInspector && (
         <InspectorSheet
+          locale={locale}
           target={currentInspector}
+          allProjects={localizedProjects}
+          allCreators={localizedCreators}
+          allSkills={localizedSkills}
           canGoBack={inspectorStack.length > 1}
           coverPath={coverPath}
           stackIds={stackIds}
@@ -690,8 +771,8 @@ function App() {
         />
       )}
 
-      {/* Bottom-Right Floating Frosted Shopping Bag with Flying Add Animation */}
       <FloatingBagWidget
+        locale={locale}
         items={stackProjects}
         open={bagOpen}
         inspectorOpen={inspectorOpen}
@@ -704,7 +785,7 @@ function App() {
         onToggleOpen={() => setBagOpen((prev) => !prev)}
         onClose={() => setBagOpen(false)}
         onRemove={(id) => setStackIds((prev) => prev.filter((item) => item !== id))}
-        onOpenProject={(project) => openInspector({ kind: 'project', item: project })}
+        onOpenProject={(project) => openInspector({ kind: 'project', id: project.id })}
         onClear={() => setStackIds([])}
       />
     </div>
@@ -712,6 +793,7 @@ function App() {
 }
 
 function PinterestCard({
+  locale,
   project,
   aspectRatio,
   inStack,
@@ -719,6 +801,7 @@ function PinterestCard({
   onOpen,
   onToggleStack,
 }: {
+  locale: Locale
   project: Project
   aspectRatio: string
   inStack: boolean
@@ -726,6 +809,8 @@ function PinterestCard({
   onOpen: () => void
   onToggleStack: (el: HTMLElement | null) => void
 }) {
+  const t = messages[locale]
+
   return (
     <article
       className={`pin-card ${selected ? 'pin-card--selected' : ''}`}
@@ -735,13 +820,12 @@ function PinterestCard({
         type="button"
         className="pin-card__surface"
         onClick={onOpen}
-        aria-label={`预览 ${project.name} 详情`}
+        aria-label={t.viewDetailsOf(project.name)}
       >
         <div className="pin-card__media" style={{ aspectRatio }}>
           <img src={coverPath(project)} alt={project.name} loading="lazy" />
           <div className="pin-card__tint" aria-hidden="true" />
 
-          {/* Desktop hover smooth editorial title fade-in */}
           <div className="pin-card__hover">
             <span className="pin-card__cat">{project.categoryLabel}</span>
             <h3>{project.name}</h3>
@@ -749,14 +833,12 @@ function PinterestCard({
           </div>
         </div>
 
-        {/* Mobile / touch visible caption */}
         <div className="pin-card__caption">
           <strong>{project.name}</strong>
           <span>{project.categoryLabel}</span>
         </div>
       </button>
 
-      {/* Tactile '+' corner button triggering fly-to-bag animation */}
       <button
         type="button"
         className={`tile-add-btn ${inStack ? 'tile-add-btn--added' : ''}`}
@@ -764,8 +846,8 @@ function PinterestCard({
           event.stopPropagation()
           onToggleStack(event.currentTarget)
         }}
-        aria-label={inStack ? `从购物袋移除 ${project.name}` : `将 ${project.name} 加入购物袋`}
-        title={inStack ? '已在购物袋中' : '加入购物袋'}
+        aria-label={inStack ? t.removeFromBagOf(project.name) : t.addToBagOf(project.name)}
+        title={inStack ? t.inBag : t.addToBag}
       >
         {inStack ? <Check size={17} strokeWidth={2.2} /> : <Plus size={17} strokeWidth={2} />}
       </button>
@@ -774,18 +856,21 @@ function PinterestCard({
 }
 
 function CreatorGrid({
+  locale,
   items,
   selectedId,
   onOpen,
 }: {
+  locale: Locale
   items: Creator[]
   selectedId: string | null
   onOpen: (creator: Creator) => void
 }) {
+  const t = messages[locale]
   if (!items.length) {
     return (
       <div className="empty-editorial">
-        <p>没有匹配的创作者。</p>
+        <p>{t.emptyCreators}</p>
       </div>
     )
   }
@@ -807,7 +892,9 @@ function CreatorGrid({
               <p>{creator.bio}</p>
             </div>
             <div className="specimen-tile__foot">
-              <span>{creator.projectIds.length} 项目</span>
+              <span>
+                {creator.projectIds.length} {t.projectCountUnit}
+              </span>
               <span>{creator.links.map((link) => link.label).join(' · ')}</span>
               <ArrowUpRight size={17} strokeWidth={1.6} />
             </div>
@@ -819,18 +906,21 @@ function CreatorGrid({
 }
 
 function SkillGrid({
+  locale,
   items,
   selectedId,
   onOpen,
 }: {
+  locale: Locale
   items: Skill[]
   selectedId: string | null
   onOpen: (skill: Skill) => void
 }) {
+  const t = messages[locale]
   if (!items.length) {
     return (
       <div className="empty-editorial">
-        <p>没有匹配的 Skill 路径。</p>
+        <p>{t.emptySkills}</p>
       </div>
     )
   }
@@ -845,7 +935,9 @@ function SkillGrid({
           <button type="button" className="specimen-tile__button" onClick={() => onOpen(skill)}>
             <div className="specimen-tile__top">
               <span className="specimen-tile__tag">{skill.mark}</span>
-              <span className="micro-label">{skill.projectIds.length} projects</span>
+              <span className="micro-label">
+                {skill.projectIds.length} {t.projectsUnitUpper}
+              </span>
             </div>
             <div className="specimen-tile__body">
               <h3>{skill.name}</h3>

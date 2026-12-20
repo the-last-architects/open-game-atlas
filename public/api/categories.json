@@ -1,47 +1,58 @@
 {
   "schemaVersion": "0.1.0",
+  "locales": [
+    "en",
+    "zh"
+  ],
   "categories": [
     {
       "id": "all",
       "label": "全部项目",
       "description": "浏览整个开源游戏栈",
-      "accent": "#c9f768"
+      "accent": "#c9f768",
+      "labelEn": "All Projects"
     },
     {
       "id": "engines",
       "label": "游戏引擎",
       "description": "从 2D 到 3D 的运行时与编辑器",
-      "accent": "#8bb8ff"
+      "accent": "#8bb8ff",
+      "labelEn": "Game Engines"
     },
     {
       "id": "tools",
       "label": "创作工具",
       "description": "建模、关卡、动画与内容管线",
-      "accent": "#ffb86b"
+      "accent": "#ffb86b",
+      "labelEn": "Creation Tools"
     },
     {
       "id": "assets",
       "label": "资产资源",
       "description": "可直接用于项目的模型、材质与声音",
-      "accent": "#d8ef87"
+      "accent": "#d8ef87",
+      "labelEn": "Assets & Refs"
     },
     {
       "id": "worlds",
       "label": "世界与模拟",
       "description": "开放世界、体素与程序化生成",
-      "accent": "#c69aff"
+      "accent": "#c69aff",
+      "labelEn": "Worlds & Shaders"
     },
     {
       "id": "infra",
       "label": "联机与基础设施",
       "description": "服务器、同步、部署与可观测性",
-      "accent": "#ff9bb4"
+      "accent": "#ff9bb4",
+      "labelEn": "Infra & Pipeline"
     },
     {
       "id": "ai",
       "label": "AI 工作流",
       "description": "让 AI 更好地理解和构建游戏",
-      "accent": "#8fe6d4"
+      "accent": "#8fe6d4",
+      "labelEn": "AI Workflows"
     }
   ],
   "creators": [
@@ -881,22 +892,46 @@
     "Blender",
     "Godot"
   ],
+  "technologyOptionsEn": [
+    "2D",
+    "3D",
+    "Web",
+    "WebGPU",
+    "Shader",
+    "GLTF",
+    "Audio",
+    "UI",
+    "Rust",
+    "C#",
+    "Python",
+    "Procedural",
+    "Multiplayer",
+    "CC0",
+    "AI",
+    "Voxel",
+    "Blender",
+    "Godot"
+  ],
   "deploymentOptions": [
     {
       "id": "web",
-      "label": "Web / 浏览器"
+      "label": "Web / 浏览器",
+      "labelEn": "Web / Browser"
     },
     {
       "id": "desktop",
-      "label": "桌面端"
+      "label": "桌面端",
+      "labelEn": "Desktop"
     },
     {
       "id": "mobile",
-      "label": "移动端"
+      "label": "移动端",
+      "labelEn": "Mobile"
     },
     {
       "id": "server",
-      "label": "服务器"
+      "label": "服务器",
+      "labelEn": "Server / CLI"
     }
   ]
 }

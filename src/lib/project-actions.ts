@@ -1,3 +1,5 @@
+import { messages } from '../i18n'
+import type { Locale } from '../i18n'
 import type { LaunchOption, Project } from '../types'
 
 const githubRepo = (project: Project) => {
@@ -5,41 +7,42 @@ const githubRepo = (project: Project) => {
   return project.repository.replace('https://github.com/', '').replace(/\/$/, '')
 }
 
-export function getLaunchOptions(project: Project): LaunchOption[] {
+export function getLaunchOptions(project: Project, locale: Locale = 'zh'): LaunchOption[] {
   const options: LaunchOption[] = []
   const repo = githubRepo(project)
+  const labels = messages[locale].launchLabels
 
   if (repo) {
     options.push({
       id: 'codespaces',
-      label: 'Codespaces',
+      label: labels.codespaces.label,
       href: `https://codespaces.new/${repo}?quickstart=1`,
-      description: '在浏览器中打开开发环境',
+      description: labels.codespaces.description,
     })
   }
 
   if (repo && project.deployment.includes('web') && project.category !== 'assets') {
     options.push({
       id: 'vercel',
-      label: 'Deploy to Vercel',
+      label: labels.vercel.label,
       href: `https://vercel.com/new/clone?repository-url=${encodeURIComponent(project.repository)}`,
-      description: '直接部署一个 Web 预览',
+      description: labels.vercel.description,
     })
   }
 
   options.push({
     id: 'repository',
-    label: project.category === 'assets' ? '打开资源库' : '打开源码',
+    label: project.category === 'assets' ? labels.repository.assetLabel : labels.repository.label,
     href: project.repository,
-    description: '查看项目与版本信息',
+    description: labels.repository.description,
   })
 
   if (project.category === 'assets' || project.category === 'engines') {
     options.push({
       id: 'browser',
-      label: '项目主页',
+      label: labels.browser.label,
       href: project.homepage,
-      description: '查看在线预览与下载入口',
+      description: labels.browser.description,
     })
   }
 

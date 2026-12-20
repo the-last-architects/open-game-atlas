@@ -1,9 +1,10 @@
 {
   "schemaVersion": "0.1.0",
+  "locale": "zh",
   "name": "open-game-atlas",
   "title": "Open Game Atlas project catalog",
   "description": "A human- and agent-friendly directory of open-source game development projects.",
-  "snapshot": "2026-12-18",
+  "snapshot": "2026-12-20",
   "count": 73,
   "creatorCount": 14,
   "skillCount": 11,

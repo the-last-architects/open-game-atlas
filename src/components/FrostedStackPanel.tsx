@@ -1,9 +1,12 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowUpRight, Check, Copy, X } from 'lucide-react'
+import { messages } from '../i18n'
+import type { Locale } from '../i18n'
 import { getLaunchOptions } from '../lib/project-actions'
 import type { Project } from '../types'
 
 type FrostedStackPanelProps = {
+  locale: Locale
   items: Project[]
   coverPath: (project: Project) => string
   publicPath: (path: string) => string
@@ -22,6 +25,7 @@ const BAG_SLOTS = [
 ]
 
 export function FrostedStackPanel({
+  locale,
   items,
   coverPath,
   publicPath,
@@ -32,22 +36,22 @@ export function FrostedStackPanel({
 }: FrostedStackPanelProps) {
   const [exportOpen, setExportOpen] = useState(false)
   const [copiedMode, setCopiedMode] = useState<'prompt' | 'json' | null>(null)
+  const t = messages[locale]
 
   const uniqueCategories = new Set(items.map((item) => item.category)).size
-  const summaryLabel = items.length
-    ? `${uniqueCategories} 类 · ${items.length} 项`
-    : '0 项'
+  const summaryLabel = items.length ? t.stackMetric(uniqueCategories, items.length) : t.stackMetricEmpty
+  const apiPath = locale === 'en' ? 'api/projects.en.json' : 'api/projects.json'
 
   const buildPrompt = () => {
     const lines = [
-      '请基于以下从 Open Game Atlas 选择的开源游戏开发栈帮我规划并搭建项目骨架：',
+      t.promptHeader,
       '',
       ...items.map(
         (item, index) =>
           `${index + 1}. ${item.name} (${item.categoryLabel} / ${item.license}) — ${item.tagline}\n   Repo: ${item.repository}\n   Setup: ${item.setup}`,
       ),
       '',
-      `Catalog API: ${window.location.origin}${publicPath('api/projects.json')}`,
+      `Catalog API: ${window.location.origin}${publicPath(apiPath)}`,
     ]
     return lines.join('\n')
   }
@@ -56,6 +60,7 @@ export function FrostedStackPanel({
     JSON.stringify(
       {
         source: 'open-game-atlas',
+        locale,
         count: items.length,
         stack: items.map((item) => ({
           id: item.id,
@@ -86,7 +91,7 @@ export function FrostedStackPanel({
               type="button"
               className="quiet-icon-btn stack-panel__close"
               onClick={onCloseSheet}
-              aria-label="关闭游戏栈"
+              aria-label={t.closeBag}
             >
               <X size={20} strokeWidth={1.7} />
             </button>
@@ -104,7 +109,7 @@ export function FrostedStackPanel({
             disabled={!items.length}
             onClick={() => setExportOpen((prev) => !prev)}
           >
-            {exportOpen ? 'canvas' : 'export'}
+            {exportOpen ? t.canvasBtn : t.exportBtn}
           </button>
         </div>
       </div>
@@ -114,31 +119,29 @@ export function FrostedStackPanel({
           <div className="stack-export__bar">
             <button type="button" className="text-back" onClick={() => setExportOpen(false)}>
               <ArrowLeft size={16} strokeWidth={1.8} />
-              <span>返回栈画布</span>
+              <span>{t.backToCanvas}</span>
             </button>
             {items.length > 0 && (
               <button type="button" className="text-muted-btn" onClick={onClear}>
-                清空
+                {t.clearBag}
               </button>
             )}
           </div>
 
-          <p className="stack-export__intro">
-            将当前 {items.length} 个项目一键交给 AI 代理、MCP 客户端，或直接启动云端环境。
-          </p>
+          <p className="stack-export__intro">{t.exportIntro(items.length)}</p>
 
           <div className="stack-export__actions">
             <button type="button" className="export-row" onClick={() => copyPayload('prompt')}>
               <span>
-                <strong>复制 AI / Agent 提示词</strong>
-                <small>适用于 OpenCode / Claude / Cursor</small>
+                <strong>{t.copyPromptTitle}</strong>
+                <small>{t.copyPromptSub}</small>
               </span>
               {copiedMode === 'prompt' ? <Check size={18} /> : <Copy size={18} />}
             </button>
             <button type="button" className="export-row" onClick={() => copyPayload('json')}>
               <span>
-                <strong>复制 Stack JSON</strong>
-                <small>结构化清单与仓库入口</small>
+                <strong>{t.copyJsonTitle}</strong>
+                <small>{t.copyJsonSub}</small>
               </span>
               {copiedMode === 'json' ? <Check size={18} /> : <Copy size={18} />}
             </button>
@@ -149,29 +152,29 @@ export function FrostedStackPanel({
               rel="noreferrer"
             >
               <span>
-                <strong>llms.txt 索引</strong>
-                <small>面向 LLM 的轻量目录入口</small>
+                <strong>{t.llmsTitle}</strong>
+                <small>{t.llmsSub}</small>
               </span>
               <ArrowUpRight size={18} />
             </a>
             <a
               className="export-row"
-              href={publicPath('api/projects.json')}
+              href={publicPath(apiPath)}
               target="_blank"
               rel="noreferrer"
             >
               <span>
-                <strong>Catalog JSON API</strong>
-                <small>全量项目 · 创作者 · Skills · Showcases</small>
+                <strong>{t.apiTitle}</strong>
+                <small>{t.apiSub}</small>
               </span>
               <ArrowUpRight size={18} />
             </a>
           </div>
 
           <div className="stack-export__launches">
-            <span className="micro-label">一键启动入口</span>
+            <span className="micro-label">{t.launchHeading}</span>
             {items.map((item) => {
-              const primaryLaunch = getLaunchOptions(item)[0]
+              const primaryLaunch = getLaunchOptions(item, locale)[0]
               return (
                 <div className="stack-launch-row" key={item.id}>
                   <button
@@ -199,8 +202,7 @@ export function FrostedStackPanel({
         </div>
       ) : (
         <>
-          {/* Iconic translucent frosted vessel inspired by Ref 2 */}
-          <div className="frosted-vessel" aria-label="已选项目视觉袋">
+          <div className="frosted-vessel" aria-label={t.vesselAria}>
             <div className="frosted-vessel__stage">
               <div className="frosted-vessel__contents">
                 {items.slice(0, 5).map((item, idx) => {
@@ -221,30 +223,28 @@ export function FrostedStackPanel({
                 })}
               </div>
 
-              {/* Translucent matte carrier bag shell with cutout handles */}
               <div className="frosted-vessel__bag" aria-hidden="true">
                 <div className="frosted-vessel__sheen" />
               </div>
 
               {!items.length && (
                 <p className="frosted-vessel__empty">
-                  点击目录卡片上的 <strong>+</strong>
+                  {t.vesselEmptyPrefix} <strong>+</strong>
                   <br />
-                  组合你的开源游戏栈
+                  {t.vesselEmptySuffix}
                 </p>
               )}
             </div>
           </div>
 
-          {/* Crisp bottom miniature specimen chips (mirrors Ref 2's bottom row) */}
-          <div className="stack-chips" aria-label="当前已选项目">
+          <div className="stack-chips" aria-label={t.selectedItemsAria}>
             {items.map((item) => (
               <div className="stack-chip" key={item.id}>
                 <button
                   type="button"
                   className="stack-chip__remove"
                   onClick={() => onRemove(item.id)}
-                  aria-label={`从游戏栈移除 ${item.name}`}
+                  aria-label={t.removeFromBagOf(item.name)}
                 >
                   <X size={14} strokeWidth={2} />
                 </button>

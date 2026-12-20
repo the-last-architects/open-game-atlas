@@ -4,7 +4,8 @@ Open Game Atlas is a structured directory of open-source game development projec
 
 ## Canonical machine-readable resources
 
-- Catalog: `https://the-last-architects.github.io/open-game-atlas/api/projects.json`
+- Catalog (default): `https://the-last-architects.github.io/open-game-atlas/api/projects.json`
+- Catalog (English): `https://the-last-architects.github.io/open-game-atlas/api/projects.en.json`
 - Facets: `https://the-last-architects.github.io/open-game-atlas/api/categories.json`
 - Creator schema: `https://the-last-architects.github.io/open-game-atlas/schemas/creator.schema.json`
 - Skill schema: `https://the-last-architects.github.io/open-game-atlas/schemas/skill.schema.json`
@@ -12,6 +13,7 @@ Open Game Atlas is a structured directory of open-source game development projec
 - MCP manifest: `https://the-last-architects.github.io/open-game-atlas/mcp/manifest.json`
 - Deployment manifest: `https://the-last-architects.github.io/open-game-atlas/deploy.json`
 - Human landing page: `https://the-last-architects.github.io/open-game-atlas/`
+- English landing page: `https://the-last-architects.github.io/open-game-atlas/en/`
 
 ## How to use the catalog
 

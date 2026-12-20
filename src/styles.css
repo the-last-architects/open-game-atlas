@@ -412,6 +412,35 @@ img {
   align-items: center;
 }
 
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+  transition: color 0.18s ease;
+}
+
+.lang-switcher:hover {
+  color: var(--accent);
+}
+
+.nav-rail--collapsed .lang-switcher {
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nav-rail--collapsed .lang-switcher svg {
+  display: none;
+}
+
 .theme-switcher {
   display: inline-flex;
   align-items: center;
@@ -2514,8 +2543,15 @@ img {
     color: var(--accent);
   }
 
-  .mobile-bar__spacer {
-    width: 38px;
+  .mobile-lang-btn {
+    padding: 4px 10px;
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 500;
   }
 
   .poster-sky__line em {
