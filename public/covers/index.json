@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-18",
+  "snapshot": "2026-12-20",
   "covers": {
     "godot": {
       "path": "covers/godot.webp",
@@ -173,6 +173,12 @@
       "path": "covers/vibe-texture-designer.webp",
       "source": "https://raw.githubusercontent.com/ViniCortez/VibeTextureDesigner/main/docs/brand/banner.png",
       "project": "https://github.com/ViniCortez/VibeTextureDesigner",
+      "kind": "curated-project-showcase"
+    },
+    "eteru-threejs-vfx": {
+      "path": "covers/eteru-threejs-vfx.webp",
+      "source": "https://raw.githubusercontent.com/SunneV/Eteru-ThreeJS-VFX/main/docs/media/combat-mist.webp",
+      "project": "https://github.com/SunneV/Eteru-ThreeJS-VFX",
       "kind": "curated-project-showcase"
     },
     "handcraft": {

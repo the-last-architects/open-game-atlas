@@ -726,6 +726,31 @@ export const projects: Project[] = [
     deployment: ['desktop', 'server'],
     featured: true,
   },
+  {
+    id: 'eteru-threejs-vfx',
+    name: 'Eteru-ThreeJS-VFX',
+    mark: 'ET',
+    tagline: '4,800+ 程序化 Three.js 特效预设，浏览器实时微调与多端导出',
+    description: 'Apache-2.0 开源的浏览器端程序化 VFX 工作室（Three.js + WebGL 2）。免安装免登录即可浏览 4,800+ 可交互预设，导出前实时调整运动、光照、摄像机与阶段时序，保存带随机种子的 JSON 工程并导出 Three.js 模块、着色器图集或视频。',
+    category: 'tools',
+    categoryLabel: '创作工具',
+    accent: '#3b9eff',
+    status: 'rising',
+    license: 'Apache-2.0',
+    stars: 'curated',
+    updated: '活跃开发',
+    repository: 'https://github.com/SunneV/Eteru-ThreeJS-VFX',
+    docs: 'https://github.com/SunneV/Eteru-ThreeJS-VFX/blob/main/docs/STUDIO.md',
+    homepage: 'https://sunnev.github.io/Eteru-ThreeJS-VFX/',
+    tags: ['程序化特效', 'VFX', 'Three.js'],
+    technologies: ['3D', 'Web', 'Shader', '程序化'],
+    platforms: ['Web', 'Windows', 'macOS', 'Linux'],
+    setup: '直接打开 sunnev.github.io/Eteru-ThreeJS-VFX/ 免登录使用',
+    highlights: ['内置 4,800+ 确定性程序化粒子与技能预设，浏览器免登录即时试玩', '总时长不变下精细重平衡相邻阶段，JSON 工程保留随机种子与时序', '支持导出实时 Three.js 模块、着色器图集（Atlas）、序列图与视频'],
+    useCases: ['Web 3D 技能与打击特效', '零安装特效预设调参', '导出图集供 Godot / Unity / Unreal 使用'],
+    deployment: ['web', 'desktop'],
+    featured: true,
+  },
   ...offsyntaxProjects,
 ]
 
@@ -834,6 +859,10 @@ const showcaseByProject: Record<string, ProjectShowcase[]> = {
   'vibe-texture-designer': [
     { name: 'Jerrycan / Road Barrier / Wooden Crate PBR Demos', kind: 'demo', url: 'https://github.com/ViniCortez/VibeTextureDesigner#the-examples', note: '以 Poly Haven 扫描资产校准的做旧油桶、路障与木箱 2K/4K 案例', stack: ['VibeTextureDesigner', 'Blender', 'Poly Haven'] },
     { name: 'Agent Texturing Skills', kind: 'showcase', url: 'https://github.com/ViniCortez/VibeTextureDesigner/blob/main/skills/README.md', note: '面向 AI 代理的材质规则与配方指南' },
+  ],
+  'eteru-threejs-vfx': [
+    { name: 'Eteru Online VFX Studio', kind: 'demo', url: 'https://sunnev.github.io/Eteru-ThreeJS-VFX/', note: '免安装免登录浏览器在线交互工作室（4,825 套预设）', stack: ['Eteru-ThreeJS-VFX', 'three.js'] },
+    { name: 'Fireball vs. Hex Dome Preset', kind: 'demo', url: 'https://sunnev.github.io/Eteru-ThreeJS-VFX/?combat=orb&variant=direct&camera=cinema&shell=hex&motion=dash&protector=1&fortitude=1&aim=focus&impact=push&force=140&skin=fire&seed=179&mist=true', note: '官方交互预设直链，支持实时调参并导出', stack: ['Eteru-ThreeJS-VFX', 'three.js'] },
   ],
   ...offsyntaxShowcases,
 }
@@ -1019,7 +1048,7 @@ export const creators: Creator[] = [
 ]
 
 export const skills: Skill[] = [
-  { id: 'web-3d', name: 'Web 3D 原型', mark: '3D', description: '在浏览器里快速搭出可分享的实时 3D 场景。', accent: '#98e5d7', tools: ['PlayCanvas Engine', 'three.js', 'Babylon.js'], projectIds: ['playcanvas', 'threejs', 'babylonjs'], creatorIds: ['playcanvas-team', 'threejs-team'] },
+  { id: 'web-3d', name: 'Web 3D 原型', mark: '3D', description: '在浏览器里快速搭出可分享的实时 3D 场景。', accent: '#98e5d7', tools: ['PlayCanvas Engine', 'three.js', 'Babylon.js', 'Eteru-ThreeJS-VFX'], projectIds: ['playcanvas', 'threejs', 'babylonjs', 'eteru-threejs-vfx'], creatorIds: ['playcanvas-team', 'threejs-team'] },
   { id: 'procedural-worlds', name: '程序化世界', mark: 'PCG', description: '用规则、地形和体素系统生成可探索的世界。', accent: '#c69aff', tools: ['Terrain3D', 'Voxel Tools', 'Luanti'], projectIds: ['terrain3d', 'godot-voxel', 'luanti'], creatorIds: ['godot-foundation'] },
   { id: 'asset-pipeline', name: '游戏资产管线', mark: 'ART', description: '从建模、材质到导出，把资产稳定送进引擎。', accent: '#ff976f', tools: ['Blender', 'VibeTextureDesigner', 'Kenney Assets', 'Poly Haven'], projectIds: ['blender', 'vibe-texture-designer', 'kenney', 'polyhaven'], creatorIds: ['blender-foundation', 'vini-cortez', 'kenney'] },
   { id: 'multiplayer', name: '多人房间', mark: 'NET', description: '从房间、同步到服务端部署，搭出可玩的多人基础。', accent: '#ff9bb4', tools: ['Colyseus', 'Godot Engine', 'Bevy'], projectIds: ['colyseus', 'godot', 'bevy'], creatorIds: ['bevy-team', 'godot-foundation'] },

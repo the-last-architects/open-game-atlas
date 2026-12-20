@@ -5,7 +5,7 @@
   "title": "Open Game Atlas project catalog",
   "description": "A human- and agent-friendly directory of open-source game development projects.",
   "snapshot": "2026-12-20",
-  "count": 73,
+  "count": 74,
   "creatorCount": 14,
   "skillCount": 11,
   "creators": [
@@ -566,12 +566,14 @@
       "tools": [
         "PlayCanvas Engine",
         "three.js",
-        "Babylon.js"
+        "Babylon.js",
+        "Eteru-ThreeJS-VFX"
       ],
       "projectIds": [
         "playcanvas",
         "threejs",
-        "babylonjs"
+        "babylonjs",
+        "eteru-threejs-vfx"
       ],
       "creatorIds": [
         "playcanvas-team",
@@ -745,14 +747,15 @@
         "Clearwater",
         "Speedball GI",
         "OpenEmber",
-        "Effekseer",
-        "Inigo Quilez"
+        "Eteru-ThreeJS-VFX",
+        "Effekseer"
       ],
       "projectIds": [
         "tidewater",
         "clearwater",
         "speedball-gi",
         "openember",
+        "eteru-threejs-vfx",
         "shadertoy",
         "godot-shaders",
         "effekseer",
@@ -3370,6 +3373,105 @@
           "id": "repository",
           "label": "打开源码",
           "href": "https://github.com/ViniCortez/VibeTextureDesigner",
+          "description": "查看项目与版本信息"
+        }
+      ]
+    },
+    {
+      "id": "eteru-threejs-vfx",
+      "name": "Eteru-ThreeJS-VFX",
+      "mark": "ET",
+      "tagline": "4,800+ 程序化 Three.js 特效预设，浏览器实时微调与多端导出",
+      "description": "Apache-2.0 开源的浏览器端程序化 VFX 工作室（Three.js + WebGL 2）。免安装免登录即可浏览 4,800+ 可交互预设，导出前实时调整运动、光照、摄像机与阶段时序，保存带随机种子的 JSON 工程并导出 Three.js 模块、着色器图集或视频。",
+      "category": "tools",
+      "categoryLabel": "创作工具",
+      "accent": "#3b9eff",
+      "status": "rising",
+      "license": "Apache-2.0",
+      "stars": "curated",
+      "updated": "活跃开发",
+      "repository": "https://github.com/SunneV/Eteru-ThreeJS-VFX",
+      "docs": "https://github.com/SunneV/Eteru-ThreeJS-VFX/blob/main/docs/STUDIO.md",
+      "homepage": "https://sunnev.github.io/Eteru-ThreeJS-VFX/",
+      "tags": [
+        "程序化特效",
+        "VFX",
+        "Three.js"
+      ],
+      "technologies": [
+        "3D",
+        "Web",
+        "Shader",
+        "程序化"
+      ],
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "setup": "直接打开 sunnev.github.io/Eteru-ThreeJS-VFX/ 免登录使用",
+      "highlights": [
+        "内置 4,800+ 确定性程序化粒子与技能预设，浏览器免登录即时试玩",
+        "总时长不变下精细重平衡相邻阶段，JSON 工程保留随机种子与时序",
+        "支持导出实时 Three.js 模块、着色器图集（Atlas）、序列图与视频"
+      ],
+      "useCases": [
+        "Web 3D 技能与打击特效",
+        "零安装特效预设调参",
+        "导出图集供 Godot / Unity / Unreal 使用"
+      ],
+      "deployment": [
+        "web",
+        "desktop"
+      ],
+      "featured": true,
+      "showcases": [
+        {
+          "name": "Eteru Online VFX Studio",
+          "kind": "demo",
+          "url": "https://sunnev.github.io/Eteru-ThreeJS-VFX/",
+          "note": "免安装免登录浏览器在线交互工作室（4,825 套预设）",
+          "stack": [
+            "Eteru-ThreeJS-VFX",
+            "three.js"
+          ]
+        },
+        {
+          "name": "Fireball vs. Hex Dome Preset",
+          "kind": "demo",
+          "url": "https://sunnev.github.io/Eteru-ThreeJS-VFX/?combat=orb&variant=direct&camera=cinema&shell=hex&motion=dash&protector=1&fortitude=1&aim=focus&impact=push&force=140&skin=fire&seed=179&mist=true",
+          "note": "官方交互预设直链，支持实时调参并导出",
+          "stack": [
+            "Eteru-ThreeJS-VFX",
+            "three.js"
+          ]
+        }
+      ],
+      "creatorIds": [],
+      "skillIds": [
+        "web-3d",
+        "shaders-vfx"
+      ],
+      "cover": "covers/eteru-threejs-vfx.webp",
+      "coverSource": "https://raw.githubusercontent.com/SunneV/Eteru-ThreeJS-VFX/main/docs/media/combat-mist.webp",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/SunneV/Eteru-ThreeJS-VFX?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "vercel",
+          "label": "Deploy to Vercel",
+          "href": "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FSunneV%2FEteru-ThreeJS-VFX",
+          "description": "直接部署一个 Web 预览"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/SunneV/Eteru-ThreeJS-VFX",
           "description": "查看项目与版本信息"
         }
       ]

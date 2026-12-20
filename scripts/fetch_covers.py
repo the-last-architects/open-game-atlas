@@ -63,6 +63,7 @@ COVER_OVERRIDES = {
     "blendergis": "https://raw.githubusercontent.com/wiki/domlysz/blenderGIS/Blender28x/gif/bgis_demo_delaunay.gif",
     "openember": "https://raw.githubusercontent.com/opencodepers/openember/main/assets/screenshots/ui_layout_1600x900.png",
     "vibe-texture-designer": "https://raw.githubusercontent.com/ViniCortez/VibeTextureDesigner/main/docs/brand/banner.png",
+    "eteru-threejs-vfx": "https://raw.githubusercontent.com/SunneV/Eteru-ThreeJS-VFX/main/docs/media/combat-mist.webp",
 }
 
 

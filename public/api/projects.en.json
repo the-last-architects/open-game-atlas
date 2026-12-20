@@ -5,7 +5,7 @@
   "title": "Open Game Atlas project catalog",
   "description": "A human- and agent-friendly directory of open-source game development projects.",
   "snapshot": "2026-12-20",
-  "count": 73,
+  "count": 74,
   "creatorCount": 14,
   "skillCount": 11,
   "creators": [
@@ -566,12 +566,14 @@
       "tools": [
         "PlayCanvas Engine",
         "three.js",
-        "Babylon.js"
+        "Babylon.js",
+        "Eteru-ThreeJS-VFX"
       ],
       "projectIds": [
         "playcanvas",
         "threejs",
-        "babylonjs"
+        "babylonjs",
+        "eteru-threejs-vfx"
       ],
       "creatorIds": [
         "playcanvas-team",
@@ -745,14 +747,15 @@
         "Clearwater",
         "Speedball GI",
         "OpenEmber",
-        "Effekseer",
-        "Inigo Quilez"
+        "Eteru-ThreeJS-VFX",
+        "Effekseer"
       ],
       "projectIds": [
         "tidewater",
         "clearwater",
         "speedball-gi",
         "openember",
+        "eteru-threejs-vfx",
         "shadertoy",
         "godot-shaders",
         "effekseer",
@@ -3370,6 +3373,105 @@
           "id": "repository",
           "label": "Open Source",
           "href": "https://github.com/ViniCortez/VibeTextureDesigner",
+          "description": "View source code and releases"
+        }
+      ]
+    },
+    {
+      "id": "eteru-threejs-vfx",
+      "name": "Eteru-ThreeJS-VFX",
+      "mark": "ET",
+      "tagline": "4,800+ procedural Three.js VFX presets tuned & exported in browser",
+      "description": "Apache-2.0 open-source browser VFX studio built on Three.js and WebGL 2. Explore 4,800+ interactive presets with zero install or sign-in, tune motion, lighting, cameras, and phase timing while keeping total duration intact, save seeded JSON projects, and export live Three.js modules, shader atlases, or video.",
+      "category": "tools",
+      "categoryLabel": "Creation Tools",
+      "accent": "#3b9eff",
+      "status": "rising",
+      "license": "Apache-2.0",
+      "stars": "curated",
+      "updated": "Active development",
+      "repository": "https://github.com/SunneV/Eteru-ThreeJS-VFX",
+      "docs": "https://github.com/SunneV/Eteru-ThreeJS-VFX/blob/main/docs/STUDIO.md",
+      "homepage": "https://sunnev.github.io/Eteru-ThreeJS-VFX/",
+      "tags": [
+        "程序化特效",
+        "VFX",
+        "Three.js"
+      ],
+      "technologies": [
+        "3D",
+        "Web",
+        "Shader",
+        "Procedural"
+      ],
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "setup": "Open sunnev.github.io/Eteru-ThreeJS-VFX/ directly in browser",
+      "highlights": [
+        "4,800+ deterministic procedural VFX presets with zero-install browser demo",
+        "Rebalance adjacent effect phases at fixed duration and save seeded JSON projects",
+        "Export live Three.js modules, shader sprite atlases, image sequences, or video"
+      ],
+      "useCases": [
+        "Web 3D combat & spell VFX",
+        "Browser-based VFX preset tuning",
+        "Baked shader atlases for Godot / Unity / Unreal"
+      ],
+      "deployment": [
+        "web",
+        "desktop"
+      ],
+      "featured": true,
+      "showcases": [
+        {
+          "name": "Eteru Online VFX Studio",
+          "kind": "demo",
+          "url": "https://sunnev.github.io/Eteru-ThreeJS-VFX/",
+          "note": "Zero-install browser studio with 4,825 interactive presets",
+          "stack": [
+            "Eteru-ThreeJS-VFX",
+            "three.js"
+          ]
+        },
+        {
+          "name": "Fireball vs. Hex Dome Preset",
+          "kind": "demo",
+          "url": "https://sunnev.github.io/Eteru-ThreeJS-VFX/?combat=orb&variant=direct&camera=cinema&shell=hex&motion=dash&protector=1&fortitude=1&aim=focus&impact=push&force=140&skin=fire&seed=179&mist=true",
+          "note": "Live interactive preset link ready to tweak and export",
+          "stack": [
+            "Eteru-ThreeJS-VFX",
+            "three.js"
+          ]
+        }
+      ],
+      "creatorIds": [],
+      "skillIds": [
+        "web-3d",
+        "shaders-vfx"
+      ],
+      "cover": "covers/eteru-threejs-vfx.webp",
+      "coverSource": "https://raw.githubusercontent.com/SunneV/Eteru-ThreeJS-VFX/main/docs/media/combat-mist.webp",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/SunneV/Eteru-ThreeJS-VFX?quickstart=1",
+          "description": "Open a browser dev environment"
+        },
+        {
+          "id": "vercel",
+          "label": "Deploy to Vercel",
+          "href": "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FSunneV%2FEteru-ThreeJS-VFX",
+          "description": "Launch an instant web preview"
+        },
+        {
+          "id": "repository",
+          "label": "Open Source",
+          "href": "https://github.com/SunneV/Eteru-ThreeJS-VFX",
           "description": "View source code and releases"
         }
       ]

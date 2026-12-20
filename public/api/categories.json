@@ -613,12 +613,14 @@
       "tools": [
         "PlayCanvas Engine",
         "three.js",
-        "Babylon.js"
+        "Babylon.js",
+        "Eteru-ThreeJS-VFX"
       ],
       "projectIds": [
         "playcanvas",
         "threejs",
-        "babylonjs"
+        "babylonjs",
+        "eteru-threejs-vfx"
       ],
       "creatorIds": [
         "playcanvas-team",
@@ -792,14 +794,15 @@
         "Clearwater",
         "Speedball GI",
         "OpenEmber",
-        "Effekseer",
-        "Inigo Quilez"
+        "Eteru-ThreeJS-VFX",
+        "Effekseer"
       ],
       "projectIds": [
         "tidewater",
         "clearwater",
         "speedball-gi",
         "openember",
+        "eteru-threejs-vfx",
         "shadertoy",
         "godot-shaders",
         "effekseer",

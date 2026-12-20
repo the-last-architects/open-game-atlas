@@ -335,6 +335,17 @@ export const projectEn: Record<string, ProjectTranslation> = {
       'Agent Texturing Skills': 'Production texturing rules written for AI coding agents',
     },
   },
+  'eteru-threejs-vfx': {
+    tagline: '4,800+ procedural Three.js VFX presets tuned & exported in browser',
+    description: 'Apache-2.0 open-source browser VFX studio built on Three.js and WebGL 2. Explore 4,800+ interactive presets with zero install or sign-in, tune motion, lighting, cameras, and phase timing while keeping total duration intact, save seeded JSON projects, and export live Three.js modules, shader atlases, or video.',
+    setup: 'Open sunnev.github.io/Eteru-ThreeJS-VFX/ directly in browser',
+    highlights: ['4,800+ deterministic procedural VFX presets with zero-install browser demo', 'Rebalance adjacent effect phases at fixed duration and save seeded JSON projects', 'Export live Three.js modules, shader sprite atlases, image sequences, or video'],
+    useCases: ['Web 3D combat & spell VFX', 'Browser-based VFX preset tuning', 'Baked shader atlases for Godot / Unity / Unreal'],
+    showcaseNotes: {
+      'Eteru Online VFX Studio': 'Zero-install browser studio with 4,825 interactive presets',
+      'Fireball vs. Hex Dome Preset': 'Live interactive preset link ready to tweak and export',
+    },
+  },
   handcraft: {
     tagline: '64 reusable 60fps hand animations for Blender, glTF, Unreal & AI',
     description: 'MIT-licensed collection of 64 clean 60fps hand animations ready for Blender, glTF, Unreal Engine, and AI character workflows.',
