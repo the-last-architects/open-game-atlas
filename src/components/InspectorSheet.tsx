@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowLeft, ArrowUpRight, Check, Copy, Plus, X } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Check, Copy, PanelRightClose, Plus } from 'lucide-react'
 import { creators, projects, skills } from '../data/projects'
 import { getLaunchOptions } from '../lib/project-actions'
 import type { Creator, Project, ProjectShowcase, Skill } from '../types'
@@ -17,8 +17,8 @@ type InspectorSheetProps = {
   onBack: () => void
   onClose: () => void
   onNavigate: (next: InspectorTarget) => void
-  onToggleStack: (project: Project) => void
-  onAddManyToStack: (items: Project[]) => void
+  onToggleStack: (project: Project, sourceEl?: HTMLElement | null) => void
+  onAddManyToStack: (items: Project[], sourceEl?: HTMLElement | null) => void
 }
 
 const showcaseKindLabel: Record<ProjectShowcase['kind'], string> = {
@@ -47,24 +47,24 @@ export function InspectorSheet({
   }
 
   return (
-    <div className="sheet-layer" role="presentation">
+    <>
       <button
         type="button"
-        className="sheet-scrim"
+        className="detail-mobile-scrim"
         onClick={onClose}
-        aria-label="关闭详情页"
+        aria-label="收起详情预览"
       />
       <aside
-        className="inspector-sheet"
-        role="dialog"
-        aria-modal="true"
+        className="detail-pane"
+        role="complementary"
+        aria-label="项目详情预览"
         aria-labelledby="inspector-title"
       >
-        <div className="inspector-sheet__bar">
-          <div className="inspector-sheet__crumb">
+        <div className="detail-pane__bar">
+          <div className="detail-pane__crumb">
             {canGoBack && (
               <button type="button" className="text-back" onClick={onBack}>
-                <ArrowLeft size={14} strokeWidth={1.7} />
+                <ArrowLeft size={18} strokeWidth={1.7} />
                 <span>返回</span>
               </button>
             )}
@@ -77,22 +77,22 @@ export function InspectorSheet({
             </span>
           </div>
 
-          <div className="inspector-sheet__bar-actions">
+          <div className="detail-pane__bar-actions">
             {target.kind === 'project' && (
               <button
                 type="button"
-                className={`pill-cta pill-cta--sm ${stackIds.includes(target.item.id) ? 'pill-cta--muted' : ''}`}
-                onClick={() => onToggleStack(target.item)}
+                className={`pill-cta ${stackIds.includes(target.item.id) ? 'pill-cta--muted' : ''}`}
+                onClick={(event) => onToggleStack(target.item, event.currentTarget)}
               >
                 {stackIds.includes(target.item.id) ? (
                   <>
-                    <Check size={12} strokeWidth={2.2} />
-                    <span>已在栈中</span>
+                    <Check size={16} strokeWidth={2.2} />
+                    <span>已在购物袋</span>
                   </>
                 ) : (
                   <>
-                    <Plus size={12} strokeWidth={2} />
-                    <span>收入游戏栈</span>
+                    <Plus size={16} strokeWidth={2} />
+                    <span>加入购物袋</span>
                   </>
                 )}
               </button>
@@ -101,14 +101,15 @@ export function InspectorSheet({
               type="button"
               className="quiet-icon-btn"
               onClick={onClose}
-              aria-label="关闭详情"
+              aria-label="收起右侧预览栏"
+              title="收起右侧预览栏 (Esc)"
             >
-              <X size={17} strokeWidth={1.7} />
+              <PanelRightClose size={20} strokeWidth={1.7} />
             </button>
           </div>
         </div>
 
-        <div className="inspector-sheet__scroll">
+        <div className="detail-pane__scroll">
           {target.kind === 'project' && (
             <ProjectSpecimen
               project={target.item}
@@ -139,7 +140,7 @@ export function InspectorSheet({
           )}
         </div>
       </aside>
-    </div>
+    </>
   )
 }
 
@@ -213,7 +214,7 @@ function ProjectSpecimen({
                     <span className="editorial-row__stack">{showcase.stack.join(' · ')}</span>
                   ) : null}
                 </span>
-                <ArrowUpRight size={14} strokeWidth={1.6} />
+                <ArrowUpRight size={18} strokeWidth={1.6} />
               </a>
             ))}
           </div>
@@ -238,7 +239,7 @@ function ProjectSpecimen({
                   <strong>{creator.name}</strong>
                   <small>{creator.links.map((link) => link.label).join(' · ')}</small>
                 </span>
-                <ArrowUpRight size={14} strokeWidth={1.6} />
+                <ArrowUpRight size={18} strokeWidth={1.6} />
               </button>
             ))}
           </div>
@@ -261,7 +262,7 @@ function ProjectSpecimen({
                   <strong>{skill.name}</strong>
                   <small>{skill.description}</small>
                 </span>
-                <ArrowUpRight size={14} strokeWidth={1.6} />
+                <ArrowUpRight size={18} strokeWidth={1.6} />
               </button>
             ))}
           </div>
@@ -297,7 +298,7 @@ function ProjectSpecimen({
                 <strong>{option.label}</strong>
                 <small>{option.description}</small>
               </span>
-              <ArrowUpRight size={14} strokeWidth={1.6} />
+              <ArrowUpRight size={18} strokeWidth={1.6} />
             </a>
           ))}
           <a className="editorial-row" href={project.docs} target="_blank" rel="noreferrer">
@@ -306,7 +307,7 @@ function ProjectSpecimen({
               <strong>官方文档</strong>
               <small>API 参考与入门指南</small>
             </span>
-            <ArrowUpRight size={14} strokeWidth={1.6} />
+            <ArrowUpRight size={18} strokeWidth={1.6} />
           </a>
         </div>
 
@@ -318,7 +319,7 @@ function ProjectSpecimen({
         >
           <code>{project.setup}</code>
           <span className="setup-command__action">
-            {copiedSetup ? <Check size={13} /> : <Copy size={13} />}
+            {copiedSetup ? <Check size={16} /> : <Copy size={16} />}
             <span>{copiedSetup ? '已复制' : '复制'}</span>
           </span>
         </button>
@@ -362,7 +363,7 @@ function CreatorSpecimen({
               className={idx === 0 ? 'accent-link-block' : 'quiet-external-link'}
             >
               <span>{link.label}</span>
-              <ArrowUpRight size={13} strokeWidth={1.7} />
+              <ArrowUpRight size={16} strokeWidth={1.7} />
             </a>
           ))}
         </div>
@@ -391,7 +392,7 @@ function CreatorSpecimen({
                   {project.categoryLabel} · {project.tagline}
                 </small>
               </span>
-              <ArrowUpRight size={14} strokeWidth={1.6} />
+              <ArrowUpRight size={18} strokeWidth={1.6} />
             </button>
           ))}
         </div>
@@ -414,7 +415,7 @@ function CreatorSpecimen({
                   <strong>{game.name}</strong>
                   <small>{game.projectName}</small>
                 </span>
-                <ArrowUpRight size={14} strokeWidth={1.6} />
+                <ArrowUpRight size={18} strokeWidth={1.6} />
               </a>
             ))}
           </div>
@@ -437,7 +438,7 @@ function CreatorSpecimen({
                 <strong>{work.name}</strong>
                 {work.note && <small>{work.note}</small>}
               </span>
-              <ArrowUpRight size={14} strokeWidth={1.6} />
+              <ArrowUpRight size={18} strokeWidth={1.6} />
             </a>
           ))}
         </div>
@@ -458,8 +459,8 @@ function SkillSpecimen({
   coverPath: (project: Project) => string
   stackIds: string[]
   onNavigate: (next: InspectorTarget) => void
-  onToggleStack: (project: Project) => void
-  onAddManyToStack: (items: Project[]) => void
+  onToggleStack: (project: Project, sourceEl?: HTMLElement | null) => void
+  onAddManyToStack: (items: Project[], sourceEl?: HTMLElement | null) => void
 }) {
   const skillProjects = skill.projectIds
     .map((id) => projects.find((project) => project.id === id))
@@ -478,11 +479,11 @@ function SkillSpecimen({
         <div className="skill-header-action">
           <button
             type="button"
-            className="pill-cta pill-cta--sm"
-            onClick={() => onAddManyToStack(skillProjects)}
+            className="pill-cta"
+            onClick={(event) => onAddManyToStack(skillProjects, event.currentTarget)}
           >
-            <Plus size={12} strokeWidth={2} />
-            <span>整套收入游戏栈 ({skillProjects.length})</span>
+            <Plus size={16} strokeWidth={2} />
+            <span>整套加入购物袋 ({skillProjects.length})</span>
           </button>
         </div>
       </header>
@@ -519,10 +520,10 @@ function SkillSpecimen({
                 <button
                   type="button"
                   className={`mini-plus ${inStack ? 'mini-plus--active' : ''}`}
-                  onClick={() => onToggleStack(project)}
+                  onClick={(event) => onToggleStack(project, event.currentTarget)}
                   aria-label={inStack ? `移除 ${project.name}` : `收入 ${project.name}`}
                 >
-                  {inStack ? <Check size={12} /> : <Plus size={12} />}
+                  {inStack ? <Check size={16} /> : <Plus size={16} />}
                 </button>
               </div>
             )
@@ -546,7 +547,7 @@ function SkillSpecimen({
                   <strong>{creator.name}</strong>
                   <small>{creator.bio}</small>
                 </span>
-                <ArrowUpRight size={14} strokeWidth={1.6} />
+                <ArrowUpRight size={18} strokeWidth={1.6} />
               </button>
             ))}
           </div>

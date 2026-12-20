@@ -7,7 +7,7 @@ type FeaturedStageProps = {
   coverPath: (project: Project) => string
   stackIds: string[]
   onOpenProject: (project: Project) => void
-  onToggleStack: (project: Project) => void
+  onToggleStack: (project: Project, sourceEl?: HTMLElement | null) => void
 }
 
 const shortHost = (url: string) => {
@@ -64,7 +64,7 @@ export function FeaturedStage({
             onClick={() => scrollToSlide(activeIndex - 1)}
             aria-label="上一个精选项目"
           >
-            <ArrowLeft size={14} strokeWidth={1.7} />
+            <ArrowLeft size={18} strokeWidth={1.7} />
           </button>
           <span className="poster-sky__counter">
             {String(activeIndex + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
@@ -75,7 +75,7 @@ export function FeaturedStage({
             onClick={() => scrollToSlide(activeIndex + 1)}
             aria-label="下一个精选项目"
           >
-            <ArrowRight size={14} strokeWidth={1.7} />
+            <ArrowRight size={18} strokeWidth={1.7} />
           </button>
         </div>
       </div>
@@ -134,16 +134,16 @@ export function FeaturedStage({
                       className="poster-text-action"
                       onClick={() => onOpenProject(project)}
                     >
-                      <span>查看展陈</span>
-                      <ArrowUpRight size={13} strokeWidth={1.8} />
+                      <span>右侧预览详情</span>
+                      <ArrowUpRight size={17} strokeWidth={1.8} />
                     </button>
                     <button
                       type="button"
                       className={`poster-text-action ${inStack ? 'poster-text-action--active' : ''}`}
-                      onClick={() => onToggleStack(project)}
+                      onClick={(event) => onToggleStack(project, event.currentTarget)}
                     >
-                      {inStack ? <Check size={13} strokeWidth={2} /> : <Plus size={13} strokeWidth={1.8} />}
-                      <span>{inStack ? '已在游戏栈' : '收入游戏栈'}</span>
+                      {inStack ? <Check size={17} strokeWidth={2} /> : <Plus size={17} strokeWidth={1.8} />}
+                      <span>{inStack ? '已在购物袋' : '加入购物袋'}</span>
                     </button>
                   </div>
                 </div>

@@ -88,7 +88,7 @@ export function FrostedStackPanel({
               onClick={onCloseSheet}
               aria-label="关闭游戏栈"
             >
-              <X size={16} strokeWidth={1.7} />
+              <X size={20} strokeWidth={1.7} />
             </button>
           )}
           <h2 className="editorial-heading">
@@ -113,7 +113,7 @@ export function FrostedStackPanel({
         <div className="stack-export">
           <div className="stack-export__bar">
             <button type="button" className="text-back" onClick={() => setExportOpen(false)}>
-              <ArrowLeft size={13} strokeWidth={1.8} />
+              <ArrowLeft size={16} strokeWidth={1.8} />
               <span>返回栈画布</span>
             </button>
             {items.length > 0 && (
@@ -133,14 +133,14 @@ export function FrostedStackPanel({
                 <strong>复制 AI / Agent 提示词</strong>
                 <small>适用于 OpenCode / Claude / Cursor</small>
               </span>
-              {copiedMode === 'prompt' ? <Check size={14} /> : <Copy size={14} />}
+              {copiedMode === 'prompt' ? <Check size={18} /> : <Copy size={18} />}
             </button>
             <button type="button" className="export-row" onClick={() => copyPayload('json')}>
               <span>
                 <strong>复制 Stack JSON</strong>
                 <small>结构化清单与仓库入口</small>
               </span>
-              {copiedMode === 'json' ? <Check size={14} /> : <Copy size={14} />}
+              {copiedMode === 'json' ? <Check size={18} /> : <Copy size={18} />}
             </button>
             <a
               className="export-row"
@@ -152,7 +152,7 @@ export function FrostedStackPanel({
                 <strong>llms.txt 索引</strong>
                 <small>面向 LLM 的轻量目录入口</small>
               </span>
-              <ArrowUpRight size={14} />
+              <ArrowUpRight size={18} />
             </a>
             <a
               className="export-row"
@@ -162,9 +162,9 @@ export function FrostedStackPanel({
             >
               <span>
                 <strong>Catalog JSON API</strong>
-                <small>27 项目 · 创作者 · Skills · Showcases</small>
+                <small>全量项目 · 创作者 · Skills · Showcases</small>
               </span>
-              <ArrowUpRight size={14} />
+              <ArrowUpRight size={18} />
             </a>
           </div>
 
@@ -189,7 +189,7 @@ export function FrostedStackPanel({
                       rel="noreferrer"
                     >
                       <span>{primaryLaunch.label}</span>
-                      <ArrowUpRight size={12} />
+                      <ArrowUpRight size={16} />
                     </a>
                   )}
                 </div>
@@ -246,7 +246,7 @@ export function FrostedStackPanel({
                   onClick={() => onRemove(item.id)}
                   aria-label={`从游戏栈移除 ${item.name}`}
                 >
-                  <X size={11} strokeWidth={2} />
+                  <X size={14} strokeWidth={2} />
                 </button>
                 <button
                   type="button"
