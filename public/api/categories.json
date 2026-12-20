@@ -383,6 +383,38 @@
       ]
     },
     {
+      "id": "vini-cortez",
+      "name": "ViniCortez",
+      "mark": "VC",
+      "type": "person",
+      "bio": "拥有十余年游戏材质与贴图制作经验的美术开发者，打造了面向 AI 编程代理的开源 PBR 工具 VibeTextureDesigner。",
+      "accent": "#c97b4b",
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/ViniCortez"
+        },
+        {
+          "label": "VibeTextureDesigner",
+          "href": "https://github.com/ViniCortez/VibeTextureDesigner"
+        }
+      ],
+      "projectIds": [
+        "vibe-texture-designer"
+      ],
+      "works": [
+        {
+          "name": "VibeTextureDesigner",
+          "kind": "project",
+          "url": "https://github.com/ViniCortez/VibeTextureDesigner",
+          "projectIds": [
+            "vibe-texture-designer"
+          ],
+          "note": "Agent-first 开源 PBR 贴图工具链与材质 Skills"
+        }
+      ]
+    },
+    {
       "id": "offsyntax",
       "name": "offsyntax",
       "mark": "OS",
@@ -610,16 +642,19 @@
       "accent": "#ff976f",
       "tools": [
         "Blender",
+        "VibeTextureDesigner",
         "Kenney Assets",
         "Poly Haven"
       ],
       "projectIds": [
         "blender",
+        "vibe-texture-designer",
         "kenney",
         "polyhaven"
       ],
       "creatorIds": [
         "blender-foundation",
+        "vini-cortez",
         "kenney"
       ]
     },
@@ -652,16 +687,19 @@
       "accent": "#f1b6ff",
       "tools": [
         "ComfyUI",
+        "VibeTextureDesigner",
         "Diffusers",
         "Blender"
       ],
       "projectIds": [
         "comfyui",
+        "vibe-texture-designer",
         "diffusers",
         "blender"
       ],
       "creatorIds": [
         "comfyui-team",
+        "vini-cortez",
         "blender-foundation"
       ]
     },
@@ -742,14 +780,15 @@
         "Tidewater",
         "Clearwater",
         "Speedball GI",
+        "OpenEmber",
         "Effekseer",
-        "Inigo Quilez",
-        "The Book of Shaders"
+        "Inigo Quilez"
       ],
       "projectIds": [
         "tidewater",
         "clearwater",
         "speedball-gi",
+        "openember",
         "shadertoy",
         "godot-shaders",
         "effekseer",

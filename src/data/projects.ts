@@ -676,6 +676,56 @@ export const projects: Project[] = [
     useCases: ['城市模拟', '建筑可视化', '真实地形'],
     deployment: ['desktop'],
   },
+  {
+    id: 'openember',
+    name: 'OpenEmber',
+    mark: 'OE',
+    tagline: '开源实时 GPU 火焰与烟雾节点模拟器（EmberGen 开源替代）',
+    description: '用 Rust 与 wgpu 构建的免费开源桌面流体特效工具，节点图实时驱动视口更新，支持 `.ember` 工程并导出 PNG 序列、翻页图、GIF、MP4、EXR 与 VDB 体积至 Blender、Houdini 和 Unreal。',
+    category: 'tools',
+    categoryLabel: '创作工具',
+    accent: '#ff7b3b',
+    status: 'rising',
+    license: 'MIT',
+    stars: 'curated',
+    updated: '活跃开发',
+    repository: 'https://github.com/opencodepers/openember',
+    docs: 'https://github.com/opencodepers/openember#readme',
+    homepage: 'https://github.com/opencodepers/openember/releases/latest',
+    tags: ['火焰烟雾', 'VDB', '节点图'],
+    technologies: ['3D', 'Rust', 'WebGPU', 'Shader', 'Blender'],
+    platforms: ['Windows', 'macOS', 'Linux'],
+    setup: 'cargo run --release -p openember-app',
+    highlights: ['节点图实时更新 GPU 火焰与烟雾视口，内置 63 套预设与 11 个渲染通道', '节点图、时间轴、摄像机与视口状态一并保存至 .ember 工程文件', '支持导出 PNG 序列、翻页图、GIF、MP4、EXR 或 VDB 体积及无头 CLI 渲染'],
+    useCases: ['游戏火焰与烟雾特效', '翻页图序列帧烘焙', 'Blender / Houdini / Unreal VDB 资产'],
+    deployment: ['desktop'],
+    featured: true,
+  },
+  {
+    id: 'vibe-texture-designer',
+    name: 'VibeTextureDesigner',
+    mark: 'VT',
+    tagline: '面向 AI 编程智能体的开源 PBR 材质生成工具',
+    description: 'MIT 开源的 Agent-first 3D PBR 贴图工具链（Rust CLI + Python 合成 + Blender 烘焙 + CC0 扫描）。AI 代理通过简短 JSON 配方，依据网格几何与物体历史生成符合物理规律的锈迹、划痕、污垢与漆面磨损，并无头输出 4K 游戏就绪贴图。',
+    category: 'ai',
+    categoryLabel: 'AI 工作流',
+    accent: '#c97b4b',
+    status: 'rising',
+    license: 'MIT',
+    stars: 'curated',
+    updated: '活跃开发',
+    repository: 'https://github.com/ViniCortez/VibeTextureDesigner',
+    docs: 'https://github.com/ViniCortez/VibeTextureDesigner/blob/main/skills/README.md',
+    homepage: 'https://github.com/ViniCortez/VibeTextureDesigner',
+    tags: ['PBR 材质', 'AI Agent', '智能遮罩'],
+    technologies: ['3D', 'AI', 'Rust', 'Python', 'Blender', 'CC0'],
+    platforms: ['Windows', 'macOS', 'Linux'],
+    setup: 'git clone https://github.com/ViniCortez/VibeTextureDesigner',
+    highlights: ['基于网格边缘、凹陷、朝向与高度生成真实物理磨损与锈迹遮罩', '全流程无头运行：从网格烘焙、4K PBR 合成到转台预览一键完成', '内置面向 AI 编程代理的 skills/ 规则库与 CC0 扫描材质校准'],
+    useCases: ['AI 代理自动做旧与贴图', '游戏道具 4K PBR 生产', '批量程序化材质管线'],
+    deployment: ['desktop', 'server'],
+    featured: true,
+  },
   ...offsyntaxProjects,
 ]
 
@@ -778,6 +828,13 @@ const showcaseByProject: Record<string, ProjectShowcase[]> = {
   blendergis: [
     { name: 'BlenderGIS Demos', kind: 'demo', url: 'https://github.com/domlysz/BlenderGIS/wiki', note: '官方 Wiki 中的地图与地形示例' },
   ],
+  openember: [
+    { name: 'OpenEmber Releases & 63 Presets', kind: 'demo', url: 'https://github.com/opencodepers/openember/releases/latest', note: '桌面版安装包，内置 63 套火焰烟雾预设与各节点示例', stack: ['OpenEmber', 'Blender'] },
+  ],
+  'vibe-texture-designer': [
+    { name: 'Jerrycan / Road Barrier / Wooden Crate PBR Demos', kind: 'demo', url: 'https://github.com/ViniCortez/VibeTextureDesigner#the-examples', note: '以 Poly Haven 扫描资产校准的做旧油桶、路障与木箱 2K/4K 案例', stack: ['VibeTextureDesigner', 'Blender', 'Poly Haven'] },
+    { name: 'Agent Texturing Skills', kind: 'showcase', url: 'https://github.com/ViniCortez/VibeTextureDesigner/blob/main/skills/README.md', note: '面向 AI 代理的材质规则与配方指南' },
+  ],
   ...offsyntaxShowcases,
 }
 
@@ -790,6 +847,7 @@ const creatorIdsByProject: Record<string, string[]> = {
   kenney: ['kenney'],
   threejs: ['threejs-team'],
   comfyui: ['comfyui-team'],
+  'vibe-texture-designer': ['vini-cortez'],
   ...offsyntaxCreatorIdsByProject,
 }
 
@@ -941,15 +999,31 @@ export const creators: Creator[] = [
       { name: 'ComfyUI Examples', kind: 'showcase', url: 'https://comfyanonymous.github.io/ComfyUI_examples/', projectIds: ['comfyui'] },
     ],
   },
+  {
+    id: 'vini-cortez',
+    name: 'ViniCortez',
+    mark: 'VC',
+    type: 'person',
+    bio: '拥有十余年游戏材质与贴图制作经验的美术开发者，打造了面向 AI 编程代理的开源 PBR 工具 VibeTextureDesigner。',
+    accent: '#c97b4b',
+    links: [
+      { label: 'GitHub', href: 'https://github.com/ViniCortez' },
+      { label: 'VibeTextureDesigner', href: 'https://github.com/ViniCortez/VibeTextureDesigner' },
+    ],
+    projectIds: ['vibe-texture-designer'],
+    works: [
+      { name: 'VibeTextureDesigner', kind: 'project', url: 'https://github.com/ViniCortez/VibeTextureDesigner', projectIds: ['vibe-texture-designer'], note: 'Agent-first 开源 PBR 贴图工具链与材质 Skills' },
+    ],
+  },
   ...offsyntaxCreators,
 ]
 
 export const skills: Skill[] = [
   { id: 'web-3d', name: 'Web 3D 原型', mark: '3D', description: '在浏览器里快速搭出可分享的实时 3D 场景。', accent: '#98e5d7', tools: ['PlayCanvas Engine', 'three.js', 'Babylon.js'], projectIds: ['playcanvas', 'threejs', 'babylonjs'], creatorIds: ['playcanvas-team', 'threejs-team'] },
   { id: 'procedural-worlds', name: '程序化世界', mark: 'PCG', description: '用规则、地形和体素系统生成可探索的世界。', accent: '#c69aff', tools: ['Terrain3D', 'Voxel Tools', 'Luanti'], projectIds: ['terrain3d', 'godot-voxel', 'luanti'], creatorIds: ['godot-foundation'] },
-  { id: 'asset-pipeline', name: '游戏资产管线', mark: 'ART', description: '从建模、材质到导出，把资产稳定送进引擎。', accent: '#ff976f', tools: ['Blender', 'Kenney Assets', 'Poly Haven'], projectIds: ['blender', 'kenney', 'polyhaven'], creatorIds: ['blender-foundation', 'kenney'] },
+  { id: 'asset-pipeline', name: '游戏资产管线', mark: 'ART', description: '从建模、材质到导出，把资产稳定送进引擎。', accent: '#ff976f', tools: ['Blender', 'VibeTextureDesigner', 'Kenney Assets', 'Poly Haven'], projectIds: ['blender', 'vibe-texture-designer', 'kenney', 'polyhaven'], creatorIds: ['blender-foundation', 'vini-cortez', 'kenney'] },
   { id: 'multiplayer', name: '多人房间', mark: 'NET', description: '从房间、同步到服务端部署，搭出可玩的多人基础。', accent: '#ff9bb4', tools: ['Colyseus', 'Godot Engine', 'Bevy'], projectIds: ['colyseus', 'godot', 'bevy'], creatorIds: ['bevy-team', 'godot-foundation'] },
-  { id: 'ai-assets', name: 'AI 资产工作流', mark: 'AI', description: '把生成模型和节点流程接进角色、材质与概念设计。', accent: '#f1b6ff', tools: ['ComfyUI', 'Diffusers', 'Blender'], projectIds: ['comfyui', 'diffusers', 'blender'], creatorIds: ['comfyui-team', 'blender-foundation'] },
+  { id: 'ai-assets', name: 'AI 资产工作流', mark: 'AI', description: '把生成模型和节点流程接进角色、材质与概念设计。', accent: '#f1b6ff', tools: ['ComfyUI', 'VibeTextureDesigner', 'Diffusers', 'Blender'], projectIds: ['comfyui', 'vibe-texture-designer', 'diffusers', 'blender'], creatorIds: ['comfyui-team', 'vini-cortez', 'blender-foundation'] },
   { id: 'no-code', name: '无代码原型', mark: 'NO', description: '用可视化事件把想法变成第一个可玩的版本。', accent: '#ffe07d', tools: ['GDevelop', 'Kenney Assets'], projectIds: ['gdevelop', 'kenney'], creatorIds: ['gdevelop-team', 'kenney'] },
   ...offsyntaxSkills,
 ]

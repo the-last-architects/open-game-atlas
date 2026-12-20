@@ -61,6 +61,8 @@ COVER_OVERRIDES = {
     "diffusers": "https://raw.githubusercontent.com/huggingface/diffusers/main/docs/source/en/imgs/diffusers_library.jpg",
     "makehuman": "https://static.makehumancommunity.org/top50.jpg",
     "blendergis": "https://raw.githubusercontent.com/wiki/domlysz/blenderGIS/Blender28x/gif/bgis_demo_delaunay.gif",
+    "openember": "https://raw.githubusercontent.com/opencodepers/openember/main/assets/screenshots/ui_layout_1600x900.png",
+    "vibe-texture-designer": "https://raw.githubusercontent.com/ViniCortez/VibeTextureDesigner/main/docs/brand/banner.png",
 }
 
 

@@ -4,8 +4,8 @@
   "title": "Open Game Atlas project catalog",
   "description": "A human- and agent-friendly directory of open-source game development projects.",
   "snapshot": "2026-12-18",
-  "count": 71,
-  "creatorCount": 13,
+  "count": 73,
+  "creatorCount": 14,
   "skillCount": 11,
   "creators": [
     {
@@ -346,6 +346,38 @@
       ]
     },
     {
+      "id": "vini-cortez",
+      "name": "ViniCortez",
+      "mark": "VC",
+      "type": "person",
+      "bio": "拥有十余年游戏材质与贴图制作经验的美术开发者，打造了面向 AI 编程代理的开源 PBR 工具 VibeTextureDesigner。",
+      "accent": "#c97b4b",
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/ViniCortez"
+        },
+        {
+          "label": "VibeTextureDesigner",
+          "href": "https://github.com/ViniCortez/VibeTextureDesigner"
+        }
+      ],
+      "projectIds": [
+        "vibe-texture-designer"
+      ],
+      "works": [
+        {
+          "name": "VibeTextureDesigner",
+          "kind": "project",
+          "url": "https://github.com/ViniCortez/VibeTextureDesigner",
+          "projectIds": [
+            "vibe-texture-designer"
+          ],
+          "note": "Agent-first 开源 PBR 贴图工具链与材质 Skills"
+        }
+      ]
+    },
+    {
       "id": "offsyntax",
       "name": "offsyntax",
       "mark": "OS",
@@ -573,16 +605,19 @@
       "accent": "#ff976f",
       "tools": [
         "Blender",
+        "VibeTextureDesigner",
         "Kenney Assets",
         "Poly Haven"
       ],
       "projectIds": [
         "blender",
+        "vibe-texture-designer",
         "kenney",
         "polyhaven"
       ],
       "creatorIds": [
         "blender-foundation",
+        "vini-cortez",
         "kenney"
       ]
     },
@@ -615,16 +650,19 @@
       "accent": "#f1b6ff",
       "tools": [
         "ComfyUI",
+        "VibeTextureDesigner",
         "Diffusers",
         "Blender"
       ],
       "projectIds": [
         "comfyui",
+        "vibe-texture-designer",
         "diffusers",
         "blender"
       ],
       "creatorIds": [
         "comfyui-team",
+        "vini-cortez",
         "blender-foundation"
       ]
     },
@@ -705,14 +743,15 @@
         "Tidewater",
         "Clearwater",
         "Speedball GI",
+        "OpenEmber",
         "Effekseer",
-        "Inigo Quilez",
-        "The Book of Shaders"
+        "Inigo Quilez"
       ],
       "projectIds": [
         "tidewater",
         "clearwater",
         "speedball-gi",
+        "openember",
         "shadertoy",
         "godot-shaders",
         "effekseer",
@@ -3156,6 +3195,180 @@
           "id": "repository",
           "label": "打开源码",
           "href": "https://github.com/domlysz/BlenderGIS",
+          "description": "查看项目与版本信息"
+        }
+      ]
+    },
+    {
+      "id": "openember",
+      "name": "OpenEmber",
+      "mark": "OE",
+      "tagline": "开源实时 GPU 火焰与烟雾节点模拟器（EmberGen 开源替代）",
+      "description": "用 Rust 与 wgpu 构建的免费开源桌面流体特效工具，节点图实时驱动视口更新，支持 `.ember` 工程并导出 PNG 序列、翻页图、GIF、MP4、EXR 与 VDB 体积至 Blender、Houdini 和 Unreal。",
+      "category": "tools",
+      "categoryLabel": "创作工具",
+      "accent": "#ff7b3b",
+      "status": "rising",
+      "license": "MIT",
+      "stars": "curated",
+      "updated": "活跃开发",
+      "repository": "https://github.com/opencodepers/openember",
+      "docs": "https://github.com/opencodepers/openember#readme",
+      "homepage": "https://github.com/opencodepers/openember/releases/latest",
+      "tags": [
+        "火焰烟雾",
+        "VDB",
+        "节点图"
+      ],
+      "technologies": [
+        "3D",
+        "Rust",
+        "WebGPU",
+        "Shader",
+        "Blender"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "setup": "cargo run --release -p openember-app",
+      "highlights": [
+        "节点图实时更新 GPU 火焰与烟雾视口，内置 63 套预设与 11 个渲染通道",
+        "节点图、时间轴、摄像机与视口状态一并保存至 .ember 工程文件",
+        "支持导出 PNG 序列、翻页图、GIF、MP4、EXR 或 VDB 体积及无头 CLI 渲染"
+      ],
+      "useCases": [
+        "游戏火焰与烟雾特效",
+        "翻页图序列帧烘焙",
+        "Blender / Houdini / Unreal VDB 资产"
+      ],
+      "deployment": [
+        "desktop"
+      ],
+      "featured": true,
+      "showcases": [
+        {
+          "name": "OpenEmber Releases & 63 Presets",
+          "kind": "demo",
+          "url": "https://github.com/opencodepers/openember/releases/latest",
+          "note": "桌面版安装包，内置 63 套火焰烟雾预设与各节点示例",
+          "stack": [
+            "OpenEmber",
+            "Blender"
+          ]
+        }
+      ],
+      "creatorIds": [],
+      "skillIds": [
+        "shaders-vfx"
+      ],
+      "cover": "covers/openember.webp",
+      "coverSource": "https://raw.githubusercontent.com/opencodepers/openember/main/assets/screenshots/ui_layout_1600x900.png",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/opencodepers/openember?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/opencodepers/openember",
+          "description": "查看项目与版本信息"
+        }
+      ]
+    },
+    {
+      "id": "vibe-texture-designer",
+      "name": "VibeTextureDesigner",
+      "mark": "VT",
+      "tagline": "面向 AI 编程智能体的开源 PBR 材质生成工具",
+      "description": "MIT 开源的 Agent-first 3D PBR 贴图工具链（Rust CLI + Python 合成 + Blender 烘焙 + CC0 扫描）。AI 代理通过简短 JSON 配方，依据网格几何与物体历史生成符合物理规律的锈迹、划痕、污垢与漆面磨损，并无头输出 4K 游戏就绪贴图。",
+      "category": "ai",
+      "categoryLabel": "AI 工作流",
+      "accent": "#c97b4b",
+      "status": "rising",
+      "license": "MIT",
+      "stars": "curated",
+      "updated": "活跃开发",
+      "repository": "https://github.com/ViniCortez/VibeTextureDesigner",
+      "docs": "https://github.com/ViniCortez/VibeTextureDesigner/blob/main/skills/README.md",
+      "homepage": "https://github.com/ViniCortez/VibeTextureDesigner",
+      "tags": [
+        "PBR 材质",
+        "AI Agent",
+        "智能遮罩"
+      ],
+      "technologies": [
+        "3D",
+        "AI",
+        "Rust",
+        "Python",
+        "Blender",
+        "CC0"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "setup": "git clone https://github.com/ViniCortez/VibeTextureDesigner",
+      "highlights": [
+        "基于网格边缘、凹陷、朝向与高度生成真实物理磨损与锈迹遮罩",
+        "全流程无头运行：从网格烘焙、4K PBR 合成到转台预览一键完成",
+        "内置面向 AI 编程代理的 skills/ 规则库与 CC0 扫描材质校准"
+      ],
+      "useCases": [
+        "AI 代理自动做旧与贴图",
+        "游戏道具 4K PBR 生产",
+        "批量程序化材质管线"
+      ],
+      "deployment": [
+        "desktop",
+        "server"
+      ],
+      "featured": true,
+      "showcases": [
+        {
+          "name": "Jerrycan / Road Barrier / Wooden Crate PBR Demos",
+          "kind": "demo",
+          "url": "https://github.com/ViniCortez/VibeTextureDesigner#the-examples",
+          "note": "以 Poly Haven 扫描资产校准的做旧油桶、路障与木箱 2K/4K 案例",
+          "stack": [
+            "VibeTextureDesigner",
+            "Blender",
+            "Poly Haven"
+          ]
+        },
+        {
+          "name": "Agent Texturing Skills",
+          "kind": "showcase",
+          "url": "https://github.com/ViniCortez/VibeTextureDesigner/blob/main/skills/README.md",
+          "note": "面向 AI 代理的材质规则与配方指南"
+        }
+      ],
+      "creatorIds": [
+        "vini-cortez"
+      ],
+      "skillIds": [
+        "asset-pipeline",
+        "ai-assets"
+      ],
+      "cover": "covers/vibe-texture-designer.webp",
+      "coverSource": "https://raw.githubusercontent.com/ViniCortez/VibeTextureDesigner/main/docs/brand/banner.png",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/ViniCortez/VibeTextureDesigner?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/ViniCortez/VibeTextureDesigner",
           "description": "查看项目与版本信息"
         }
       ]

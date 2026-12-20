@@ -1289,8 +1289,8 @@ export const offsyntaxSkills: Skill[] = [
     mark: 'VFX',
     description: '以真实的 WebGPU 水体、DDGI 全局光照、SDF 数学与粒子编辑器替代 AI 盲写的基础材质。',
     accent: '#59a6e8',
-    tools: ['Tidewater', 'Clearwater', 'Speedball GI', 'Effekseer', 'Inigo Quilez', 'The Book of Shaders'],
-    projectIds: ['tidewater', 'clearwater', 'speedball-gi', 'shadertoy', 'godot-shaders', 'effekseer', 'keijiro-repos', 'inigo-quilez', 'book-of-shaders'],
+    tools: ['Tidewater', 'Clearwater', 'Speedball GI', 'OpenEmber', 'Effekseer', 'Inigo Quilez'],
+    projectIds: ['tidewater', 'clearwater', 'speedball-gi', 'openember', 'shadertoy', 'godot-shaders', 'effekseer', 'keijiro-repos', 'inigo-quilez', 'book-of-shaders'],
     creatorIds: ['norio', 'keijiro', 'inigo-quilez'],
   },
   {
