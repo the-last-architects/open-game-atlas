@@ -181,6 +181,12 @@
       "project": "https://github.com/SunneV/Eteru-ThreeJS-VFX",
       "kind": "curated-project-showcase"
     },
+    "threadfit": {
+      "path": "covers/threadfit.webp",
+      "source": "https://raw.githubusercontent.com/ycwdjb599-hub/ThreadFit/main/examples/ac03/sample/motion-preview.gif",
+      "project": "https://github.com/ycwdjb599-hub/ThreadFit",
+      "kind": "curated-project-showcase"
+    },
     "handcraft": {
       "path": "covers/handcraft.webp",
       "source": "https://raw.githubusercontent.com/kevintngo/handcraft/main/preview/cover.jpg",

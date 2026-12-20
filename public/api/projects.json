@@ -5,7 +5,7 @@
   "title": "Open Game Atlas project catalog",
   "description": "A human- and agent-friendly directory of open-source game development projects.",
   "snapshot": "2026-12-20",
-  "count": 74,
+  "count": 75,
   "creatorCount": 14,
   "skillCount": 11,
   "creators": [
@@ -567,13 +567,15 @@
         "PlayCanvas Engine",
         "three.js",
         "Babylon.js",
-        "Eteru-ThreeJS-VFX"
+        "Eteru-ThreeJS-VFX",
+        "ThreadFit"
       ],
       "projectIds": [
         "playcanvas",
         "threejs",
         "babylonjs",
-        "eteru-threejs-vfx"
+        "eteru-threejs-vfx",
+        "threadfit"
       ],
       "creatorIds": [
         "playcanvas-team",
@@ -719,14 +721,15 @@
       "tools": [
         "Handcraft",
         "Humanoit",
+        "ThreadFit",
         "SkinTokens",
         "Mesh2Motion",
-        "AccuRIG",
-        "Mixamo"
+        "AccuRIG"
       ],
       "projectIds": [
         "handcraft",
         "humanoit",
+        "threadfit",
         "skintokens",
         "mesh2motion",
         "accurig",
@@ -3472,6 +3475,104 @@
           "id": "repository",
           "label": "打开源码",
           "href": "https://github.com/SunneV/Eteru-ThreeJS-VFX",
+          "description": "查看项目与版本信息"
+        }
+      ]
+    },
+    {
+      "id": "threadfit",
+      "name": "ThreadFit",
+      "mark": "TF",
+      "tagline": "C++ 与 WebAssembly 驱动的浏览器实时布料与多层服装模拟",
+      "description": "MIT 开源的交互式实时布料模拟引擎（C++ + WebAssembly），支持浏览器内自由裁布、多层服装防穿模、风场与走跑急停惯性，并内置 AGENTS.md 方便 AI 编程代理直接接入你的角色与动作。",
+      "category": "worlds",
+      "categoryLabel": "世界与模拟",
+      "accent": "#d95d5d",
+      "status": "rising",
+      "license": "MIT",
+      "stars": "curated",
+      "updated": "活跃开发",
+      "repository": "https://github.com/ycwdjb599-hub/ThreadFit",
+      "docs": "https://github.com/ycwdjb599-hub/ThreadFit/blob/main/GUIDE.md",
+      "homepage": "https://threadfit-emi.pages.dev/",
+      "tags": [
+        "布料模拟",
+        "WebAssembly",
+        "AGENTS.md"
+      ],
+      "technologies": [
+        "3D",
+        "Web",
+        "AI"
+      ],
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "setup": "git clone https://github.com/ycwdjb599-hub/ThreadFit",
+      "highlights": [
+        "浏览器实时运行 C++ / WebAssembly 布料物理、风场与走跑惯性",
+        "支持自由裁切布面、多层外套长裙模拟与穿模检查",
+        "内置 AGENTS.md 与试衣间示例，可直接交给 AI 代理接入自有模型"
+      ],
+      "useCases": [
+        "角色多层服装物理",
+        "浏览器交互裁布与试衣",
+        "AI 代理一键接入布料模拟"
+      ],
+      "deployment": [
+        "web",
+        "desktop"
+      ],
+      "featured": true,
+      "showcases": [
+        {
+          "name": "ThreadFit · Online Run & Wind Demo",
+          "kind": "demo",
+          "url": "https://threadfit-emi.pages.dev/run",
+          "note": "在线体验多层服装走跑、急停转身与风场模拟",
+          "stack": [
+            "ThreadFit",
+            "WebAssembly"
+          ]
+        },
+        {
+          "name": "ThreadFit · Online Cloth Cutting Demo",
+          "kind": "demo",
+          "url": "https://threadfit-emi.pages.dev/cut",
+          "note": "浏览器自由斜切布面、实时网格分离与布片下落",
+          "stack": [
+            "ThreadFit",
+            "WebAssembly"
+          ]
+        }
+      ],
+      "creatorIds": [],
+      "skillIds": [
+        "web-3d",
+        "characters-rigging"
+      ],
+      "cover": "covers/threadfit.webp",
+      "coverSource": "https://raw.githubusercontent.com/ycwdjb599-hub/ThreadFit/main/examples/ac03/sample/motion-preview.gif",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/ycwdjb599-hub/ThreadFit?quickstart=1",
+          "description": "在浏览器中打开开发环境"
+        },
+        {
+          "id": "vercel",
+          "label": "Deploy to Vercel",
+          "href": "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fycwdjb599-hub%2FThreadFit",
+          "description": "直接部署一个 Web 预览"
+        },
+        {
+          "id": "repository",
+          "label": "打开源码",
+          "href": "https://github.com/ycwdjb599-hub/ThreadFit",
           "description": "查看项目与版本信息"
         }
       ]

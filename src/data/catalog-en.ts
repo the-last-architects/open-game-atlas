@@ -346,6 +346,16 @@ export const projectEn: Record<string, ProjectTranslation> = {
       'Fireball vs. Hex Dome Preset': 'Live interactive preset link ready to tweak and export',
     },
   },
+  threadfit: {
+    tagline: 'Interactive C++ & WebAssembly real-time cloth & multilayer clothing sim',
+    description: 'MIT open-source real-time cloth simulation engine compiled from C++ to WebAssembly. Try freehand cloth cutting, multilayer jackets and skirts, wind fields, and run/stop inertia directly in the browser, with built-in AGENTS.md instructions for AI coding agents to wire it into your own character models.',
+    highlights: ['Real-time C++ / WebAssembly cloth solver with wind & motion inertia', 'Freehand mesh cutting and multilayer garment clipping checks', 'Ships with AGENTS.md and fitting-room demos for agent-driven integration'],
+    useCases: ['Multilayer character clothing physics', 'Interactive browser cloth cutting & fitting', 'Agent-assisted cloth sim integration'],
+    showcaseNotes: {
+      'ThreadFit · Online Run & Wind Demo': 'Interactive browser multilayer clothing run, stop, turn & wind demo',
+      'ThreadFit · Online Cloth Cutting Demo': 'Interactive browser freehand cloth cutting & mesh separation demo',
+    },
+  },
   handcraft: {
     tagline: '64 reusable 60fps hand animations for Blender, glTF, Unreal & AI',
     description: 'MIT-licensed collection of 64 clean 60fps hand animations ready for Blender, glTF, Unreal Engine, and AI character workflows.',

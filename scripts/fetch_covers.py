@@ -64,6 +64,7 @@ COVER_OVERRIDES = {
     "openember": "https://raw.githubusercontent.com/opencodepers/openember/main/assets/screenshots/ui_layout_1600x900.png",
     "vibe-texture-designer": "https://raw.githubusercontent.com/ViniCortez/VibeTextureDesigner/main/docs/brand/banner.png",
     "eteru-threejs-vfx": "https://raw.githubusercontent.com/SunneV/Eteru-ThreeJS-VFX/main/docs/media/combat-mist.webp",
+    "threadfit": "https://raw.githubusercontent.com/ycwdjb599-hub/ThreadFit/main/examples/ac03/sample/motion-preview.gif",
 }
 
 

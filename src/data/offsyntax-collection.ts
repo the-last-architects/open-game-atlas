@@ -1279,8 +1279,8 @@ export const offsyntaxSkills: Skill[] = [
     mark: 'RIG',
     description: '结合自动绑定、手部动作库与 AI 蒙皮模型，快速将静态 3D 角色变成可玩动画资产。',
     accent: '#e6b87d',
-    tools: ['Handcraft', 'Humanoit', 'SkinTokens', 'Mesh2Motion', 'AccuRIG', 'Mixamo'],
-    projectIds: ['handcraft', 'humanoit', 'skintokens', 'mesh2motion', 'accurig', 'mixamo'],
+    tools: ['Handcraft', 'Humanoit', 'ThreadFit', 'SkinTokens', 'Mesh2Motion', 'AccuRIG'],
+    projectIds: ['handcraft', 'humanoit', 'threadfit', 'skintokens', 'mesh2motion', 'accurig', 'mixamo'],
     creatorIds: ['offsyntax'],
   },
   {

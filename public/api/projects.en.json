@@ -5,7 +5,7 @@
   "title": "Open Game Atlas project catalog",
   "description": "A human- and agent-friendly directory of open-source game development projects.",
   "snapshot": "2026-12-20",
-  "count": 74,
+  "count": 75,
   "creatorCount": 14,
   "skillCount": 11,
   "creators": [
@@ -567,13 +567,15 @@
         "PlayCanvas Engine",
         "three.js",
         "Babylon.js",
-        "Eteru-ThreeJS-VFX"
+        "Eteru-ThreeJS-VFX",
+        "ThreadFit"
       ],
       "projectIds": [
         "playcanvas",
         "threejs",
         "babylonjs",
-        "eteru-threejs-vfx"
+        "eteru-threejs-vfx",
+        "threadfit"
       ],
       "creatorIds": [
         "playcanvas-team",
@@ -719,14 +721,15 @@
       "tools": [
         "Handcraft",
         "Humanoit",
+        "ThreadFit",
         "SkinTokens",
         "Mesh2Motion",
-        "AccuRIG",
-        "Mixamo"
+        "AccuRIG"
       ],
       "projectIds": [
         "handcraft",
         "humanoit",
+        "threadfit",
         "skintokens",
         "mesh2motion",
         "accurig",
@@ -3472,6 +3475,104 @@
           "id": "repository",
           "label": "Open Source",
           "href": "https://github.com/SunneV/Eteru-ThreeJS-VFX",
+          "description": "View source code and releases"
+        }
+      ]
+    },
+    {
+      "id": "threadfit",
+      "name": "ThreadFit",
+      "mark": "TF",
+      "tagline": "Interactive C++ & WebAssembly real-time cloth & multilayer clothing sim",
+      "description": "MIT open-source real-time cloth simulation engine compiled from C++ to WebAssembly. Try freehand cloth cutting, multilayer jackets and skirts, wind fields, and run/stop inertia directly in the browser, with built-in AGENTS.md instructions for AI coding agents to wire it into your own character models.",
+      "category": "worlds",
+      "categoryLabel": "Worlds & Shaders",
+      "accent": "#d95d5d",
+      "status": "rising",
+      "license": "MIT",
+      "stars": "curated",
+      "updated": "Active development",
+      "repository": "https://github.com/ycwdjb599-hub/ThreadFit",
+      "docs": "https://github.com/ycwdjb599-hub/ThreadFit/blob/main/GUIDE.md",
+      "homepage": "https://threadfit-emi.pages.dev/",
+      "tags": [
+        "布料模拟",
+        "WebAssembly",
+        "AGENTS.md"
+      ],
+      "technologies": [
+        "3D",
+        "Web",
+        "AI"
+      ],
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "setup": "git clone https://github.com/ycwdjb599-hub/ThreadFit",
+      "highlights": [
+        "Real-time C++ / WebAssembly cloth solver with wind & motion inertia",
+        "Freehand mesh cutting and multilayer garment clipping checks",
+        "Ships with AGENTS.md and fitting-room demos for agent-driven integration"
+      ],
+      "useCases": [
+        "Multilayer character clothing physics",
+        "Interactive browser cloth cutting & fitting",
+        "Agent-assisted cloth sim integration"
+      ],
+      "deployment": [
+        "web",
+        "desktop"
+      ],
+      "featured": true,
+      "showcases": [
+        {
+          "name": "ThreadFit · Online Run & Wind Demo",
+          "kind": "demo",
+          "url": "https://threadfit-emi.pages.dev/run",
+          "note": "Interactive browser multilayer clothing run, stop, turn & wind demo",
+          "stack": [
+            "ThreadFit",
+            "WebAssembly"
+          ]
+        },
+        {
+          "name": "ThreadFit · Online Cloth Cutting Demo",
+          "kind": "demo",
+          "url": "https://threadfit-emi.pages.dev/cut",
+          "note": "Interactive browser freehand cloth cutting & mesh separation demo",
+          "stack": [
+            "ThreadFit",
+            "WebAssembly"
+          ]
+        }
+      ],
+      "creatorIds": [],
+      "skillIds": [
+        "web-3d",
+        "characters-rigging"
+      ],
+      "cover": "covers/threadfit.webp",
+      "coverSource": "https://raw.githubusercontent.com/ycwdjb599-hub/ThreadFit/main/examples/ac03/sample/motion-preview.gif",
+      "launches": [
+        {
+          "id": "codespaces",
+          "label": "Codespaces",
+          "href": "https://codespaces.new/ycwdjb599-hub/ThreadFit?quickstart=1",
+          "description": "Open a browser dev environment"
+        },
+        {
+          "id": "vercel",
+          "label": "Deploy to Vercel",
+          "href": "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fycwdjb599-hub%2FThreadFit",
+          "description": "Launch an instant web preview"
+        },
+        {
+          "id": "repository",
+          "label": "Open Source",
+          "href": "https://github.com/ycwdjb599-hub/ThreadFit",
           "description": "View source code and releases"
         }
       ]

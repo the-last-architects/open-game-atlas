@@ -751,6 +751,31 @@ export const projects: Project[] = [
     deployment: ['web', 'desktop'],
     featured: true,
   },
+  {
+    id: 'threadfit',
+    name: 'ThreadFit',
+    mark: 'TF',
+    tagline: 'C++ 与 WebAssembly 驱动的浏览器实时布料与多层服装模拟',
+    description: 'MIT 开源的交互式实时布料模拟引擎（C++ + WebAssembly），支持浏览器内自由裁布、多层服装防穿模、风场与走跑急停惯性，并内置 AGENTS.md 方便 AI 编程代理直接接入你的角色与动作。',
+    category: 'worlds',
+    categoryLabel: '世界与模拟',
+    accent: '#d95d5d',
+    status: 'rising',
+    license: 'MIT',
+    stars: 'curated',
+    updated: '活跃开发',
+    repository: 'https://github.com/ycwdjb599-hub/ThreadFit',
+    docs: 'https://github.com/ycwdjb599-hub/ThreadFit/blob/main/GUIDE.md',
+    homepage: 'https://threadfit-emi.pages.dev/',
+    tags: ['布料模拟', 'WebAssembly', 'AGENTS.md'],
+    technologies: ['3D', 'Web', 'AI'],
+    platforms: ['Web', 'Windows', 'macOS', 'Linux'],
+    setup: 'git clone https://github.com/ycwdjb599-hub/ThreadFit',
+    highlights: ['浏览器实时运行 C++ / WebAssembly 布料物理、风场与走跑惯性', '支持自由裁切布面、多层外套长裙模拟与穿模检查', '内置 AGENTS.md 与试衣间示例，可直接交给 AI 代理接入自有模型'],
+    useCases: ['角色多层服装物理', '浏览器交互裁布与试衣', 'AI 代理一键接入布料模拟'],
+    deployment: ['web', 'desktop'],
+    featured: true,
+  },
   ...offsyntaxProjects,
 ]
 
@@ -863,6 +888,10 @@ const showcaseByProject: Record<string, ProjectShowcase[]> = {
   'eteru-threejs-vfx': [
     { name: 'Eteru Online VFX Studio', kind: 'demo', url: 'https://sunnev.github.io/Eteru-ThreeJS-VFX/', note: '免安装免登录浏览器在线交互工作室（4,825 套预设）', stack: ['Eteru-ThreeJS-VFX', 'three.js'] },
     { name: 'Fireball vs. Hex Dome Preset', kind: 'demo', url: 'https://sunnev.github.io/Eteru-ThreeJS-VFX/?combat=orb&variant=direct&camera=cinema&shell=hex&motion=dash&protector=1&fortitude=1&aim=focus&impact=push&force=140&skin=fire&seed=179&mist=true', note: '官方交互预设直链，支持实时调参并导出', stack: ['Eteru-ThreeJS-VFX', 'three.js'] },
+  ],
+  threadfit: [
+    { name: 'ThreadFit · Online Run & Wind Demo', kind: 'demo', url: 'https://threadfit-emi.pages.dev/run', note: '在线体验多层服装走跑、急停转身与风场模拟', stack: ['ThreadFit', 'WebAssembly'] },
+    { name: 'ThreadFit · Online Cloth Cutting Demo', kind: 'demo', url: 'https://threadfit-emi.pages.dev/cut', note: '浏览器自由斜切布面、实时网格分离与布片下落', stack: ['ThreadFit', 'WebAssembly'] },
   ],
   ...offsyntaxShowcases,
 }
@@ -1048,7 +1077,7 @@ export const creators: Creator[] = [
 ]
 
 export const skills: Skill[] = [
-  { id: 'web-3d', name: 'Web 3D 原型', mark: '3D', description: '在浏览器里快速搭出可分享的实时 3D 场景。', accent: '#98e5d7', tools: ['PlayCanvas Engine', 'three.js', 'Babylon.js', 'Eteru-ThreeJS-VFX'], projectIds: ['playcanvas', 'threejs', 'babylonjs', 'eteru-threejs-vfx'], creatorIds: ['playcanvas-team', 'threejs-team'] },
+  { id: 'web-3d', name: 'Web 3D 原型', mark: '3D', description: '在浏览器里快速搭出可分享的实时 3D 场景。', accent: '#98e5d7', tools: ['PlayCanvas Engine', 'three.js', 'Babylon.js', 'Eteru-ThreeJS-VFX', 'ThreadFit'], projectIds: ['playcanvas', 'threejs', 'babylonjs', 'eteru-threejs-vfx', 'threadfit'], creatorIds: ['playcanvas-team', 'threejs-team'] },
   { id: 'procedural-worlds', name: '程序化世界', mark: 'PCG', description: '用规则、地形和体素系统生成可探索的世界。', accent: '#c69aff', tools: ['Terrain3D', 'Voxel Tools', 'Luanti'], projectIds: ['terrain3d', 'godot-voxel', 'luanti'], creatorIds: ['godot-foundation'] },
   { id: 'asset-pipeline', name: '游戏资产管线', mark: 'ART', description: '从建模、材质到导出，把资产稳定送进引擎。', accent: '#ff976f', tools: ['Blender', 'VibeTextureDesigner', 'Kenney Assets', 'Poly Haven'], projectIds: ['blender', 'vibe-texture-designer', 'kenney', 'polyhaven'], creatorIds: ['blender-foundation', 'vini-cortez', 'kenney'] },
   { id: 'multiplayer', name: '多人房间', mark: 'NET', description: '从房间、同步到服务端部署，搭出可玩的多人基础。', accent: '#ff9bb4', tools: ['Colyseus', 'Godot Engine', 'Bevy'], projectIds: ['colyseus', 'godot', 'bevy'], creatorIds: ['bevy-team', 'godot-foundation'] },

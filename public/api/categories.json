@@ -614,13 +614,15 @@
         "PlayCanvas Engine",
         "three.js",
         "Babylon.js",
-        "Eteru-ThreeJS-VFX"
+        "Eteru-ThreeJS-VFX",
+        "ThreadFit"
       ],
       "projectIds": [
         "playcanvas",
         "threejs",
         "babylonjs",
-        "eteru-threejs-vfx"
+        "eteru-threejs-vfx",
+        "threadfit"
       ],
       "creatorIds": [
         "playcanvas-team",
@@ -766,14 +768,15 @@
       "tools": [
         "Handcraft",
         "Humanoit",
+        "ThreadFit",
         "SkinTokens",
         "Mesh2Motion",
-        "AccuRIG",
-        "Mixamo"
+        "AccuRIG"
       ],
       "projectIds": [
         "handcraft",
         "humanoit",
+        "threadfit",
         "skintokens",
         "mesh2motion",
         "accurig",
